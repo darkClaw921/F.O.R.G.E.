@@ -1,0 +1,3 @@
+# forge_sites::state::session_start
+
+Starts JPEG screencast on the owned headless target after Page.bringToFront. Preview creation and viewer connect/reconnect may both request a start. Treat only CdpError::Protocol with method Page.startScreencast, code -32000 and exact message Screencast is already active as idempotent success: Chrome has confirmed the existing stream, so frames are not interrupted with stop/restart. All unrelated protocol errors propagate. The separate known Not attached to an active page startup-renderer race retains its bounded three-second retry; timeouts and other transport failures remain visible. Verified by real Chromium acceptance that repeats visible true,true,false,false,true,true then edits DOM and receives a screencast frame.

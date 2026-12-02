@@ -67,6 +67,7 @@ import { initB24Theme, teardownB24Theme } from '../bitrix/theme.js';
 // открытии вкладки — см. js/tabs/tabs.js. Тема статична намеренно: разметка
 // #tracker есть в index.html всегда, и без раннего применения панель мелькала
 // бы чёрной на светлой теме приложения.
+import { initSitesGate } from '../terminal/site-links.js';
 import { initTrackerGate } from '../tracker/gate.js';
 import { initTrackerTheme, teardownTrackerTheme } from '../tracker/theme.js';
 import * as meetApi from '../meet/api.js';
@@ -206,6 +207,10 @@ export async function bootstrap() {
         $bitrixToggle.addEventListener('click', () => switchTab('bitrix'));
     }
 
+    const sitesToggle = document.getElementById('sites-toggle');
+    if (sitesToggle) sitesToggle.addEventListener('click', () => switchTab('sites'));
+    void initSitesGate();
+
     if ($trackerToggle) {
         $trackerToggle.addEventListener('click', () => switchTab('tracker'));
     }
@@ -312,6 +317,7 @@ export async function bootstrap() {
 
     if (isRemoteMode()) {
         fetchRemoteServers().then(() => {
+            void initSitesGate();
             loadActiveOriginFromStorage();
             renderSidebar();
         });

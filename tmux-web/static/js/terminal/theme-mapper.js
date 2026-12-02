@@ -7,7 +7,29 @@
 // Остальные поля совпадают (foreground/background/cursor/black/red/green/
 // yellow/blue/magenta/cyan/white/brightBlack/.../brightWhite).
 //
-// Pure leaf-module — никаких импортов.
+// Leaf-module — никаких импортов.
+
+const tuiPalettesBeforeGlass = new WeakMap();
+
+export function isSmokyGlassTheme(theme) {
+    return theme?.id === 'smoky-glass';
+}
+
+/**
+ * TUI-вкладки исторически держат свою палитру между сменами темы.
+ * Подменяем её только на время «Дымчатого стекла» и возвращаем при выходе.
+ */
+export function applyTuiGlassPalette(term, theme) {
+    if (isSmokyGlassTheme(theme)) {
+        if (!tuiPalettesBeforeGlass.has(term)) {
+            tuiPalettesBeforeGlass.set(term, term.options.theme);
+        }
+        term.options.theme = mapTermTheme(theme.term);
+    } else if (tuiPalettesBeforeGlass.has(term)) {
+        term.options.theme = tuiPalettesBeforeGlass.get(term);
+        tuiPalettesBeforeGlass.delete(term);
+    }
+}
 
 /**
  * Маппит нашу TermColors-палитру в xterm.js ITheme.

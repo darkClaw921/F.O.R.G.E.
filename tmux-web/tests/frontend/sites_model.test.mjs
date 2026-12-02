@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+const source = await readFile(new URL('../../static/js/sites/model.js', import.meta.url), 'utf8');
+const m = await import(`data:text/javascript;base64,${Buffer.from(source).toString('base64')}`);
+assert.equal(m.siteUrl('localhost:3000'), 'http://localhost:3000/');
+assert.equal(m.siteUrl('https://example.com/page'), 'https://example.com/page');
+for (const url of ['javascript:alert(1)', 'file:///etc/passwd', 'https://user:secret@example.com']) assert.throws(() => m.siteUrl(url));
+assert.deepEqual(m.pagePoint({ clientX: 150, clientY: 100 }, { left: 50, top: 20, width: 200, height: 160 }, 1280, 800), { x: 640, y: 400 });
+assert.equal(m.pagePoint({}, { width: 0, height: 0 }, 1280, 800), null);
+assert.deepEqual(m.regionBetween({x: 90, y: 80}, {x: 20, y: 30}), {x: 20, y: 30, width: 70, height: 50});
+assert.equal(m.dirtyPreview({changes: []}, ' '), false);
+assert.equal(m.dirtyPreview({changes: [{}]}, ''), true);
+assert.equal(m.dirtyPreview(null, 'comment'), true);
+assert.match(m.originLabel({session: 'source', pane_id: '%4'}), /source.*%4/);
+assert.match(m.changeLabel({kind: 'reorder', element: {selector: '#title'}}), /Перестановка.*#title/);
+console.log('sites_model: URL validation, scaled coordinates, regions, drafts and origin helpers PASS');

@@ -16,7 +16,7 @@ import { state } from '../core/state.js';
 import { withWsToken } from '../core/auth.js';
 import { isRemoteMode } from '../remote/healthz.js';
 import { detectClientOS, copyToClipboardSafe, fallbackCopy } from '../core/utils.js';
-import { mapTermTheme } from '../terminal/theme-mapper.js';
+import { applyTuiGlassPalette, mapTermTheme } from '../terminal/theme-mapper.js';
 import {
     $gitTermEl, $gitPlaceholder, $gitError, $gitErrorText,
     $gitErrorRetry, $gitErrorClose, $gitInstallHelp, $gitInstallList,
@@ -81,6 +81,7 @@ export function createTuiTab(opts) {
             rightClickSelectsWord: true,
             theme: termTheme || fallbackTheme,
         });
+        applyTuiGlassPalette(term, state.activeTheme);
         const fit = new FitAddon();
         term.loadAddon(fit);
         term.open(refs.termEl);

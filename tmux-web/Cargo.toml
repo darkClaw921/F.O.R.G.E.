@@ -1,6 +1,6 @@
 [package]
 name = "devforge"
-version = "0.1.75"
+version = "0.1.76"
 edition = "2021"
 description = "Web-viewer для tmux сессий через WebSocket + xterm.js"
 license = "MIT"
@@ -117,6 +117,7 @@ forge-meet = { path = "../plugins/meet" }
 # `tracker-host-api` нет — как у Telegram, VK, Bitrix24 и meet. Авторизацию
 # роутов обеспечивает порядок регистрации в `main.rs` (до `.layer(...)`).
 forge-tracker = { path = "../plugins/tracker" }
+forge-sites = { path = "../plugins/sites" }
 # Атомарная запись приватного файла (`temp` + `fsync` + `rename` + 0600) —
 # ей пишется снимок индекса аналитики `~/.forge/analytics-cache.json`
 # (`analytics::cache::save`). Самый листовой крейт workspace: единственная
@@ -149,13 +150,13 @@ async-trait = "0.1"
 # web-push НЕ подключаем; VapidStore реализован на p256 напрямую
 # (генерация пары, base64url-хранение приватника, ES256-подпись для JWT).
 #
-# p256 0.13 (features `ecdsa` для подписи, `jwk`/`pem` не нужны):
+# p256 0.13: ecdsa для подписей; pem для приватного APNs PKCS#8 P8 ключа:
 #   - SigningKey::random(OsRng) → VAPID-приватник (raw 32-байт скаляр);
 #   - VerifyingKey::to_encoded_point(false) → 65-байт uncompressed pubkey
 #     (формат applicationServerKey для браузерного pushManager.subscribe).
 # Фаза 3 добавляет фичу `ecdh` — server↔subscription Diffie-Hellman
 # (`p256::ecdh::diffie_hellman`) для RFC 8291 key-derivation в push.rs.
-p256 = { version = "0.13", features = ["ecdsa", "ecdh"] }
+p256 = { version = "0.13", features = ["ecdsa", "ecdh", "pem"] }
 # rand_core 0.6 с `getrandom` — источник OsRng для p256 SigningKey::random.
 # Версия 0.6 совместима с RNG-трейтами, которые ожидает p256 0.13.
 rand_core = { version = "0.6", features = ["getrandom"] }

@@ -83,6 +83,8 @@ pub struct ServerConfig {
     /// env > default). `None`/`Some(false)` ⇒ файл не настаивает.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub tracker: Option<bool>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub sites: Option<bool>,
 }
 
 
@@ -138,6 +140,7 @@ pub struct EffectiveConfig {
     /// `GET /api/tracker/status` отдаёт 404 — это и есть контракт фронтового
     /// гейта: кнопка вкладки «Мои задачи» не рисуется вовсе.
     pub tracker_enabled: bool,
+    pub sites_enabled: bool,
 }
 
 /// Имя env-переменной, включающей PWA-режим (низший приоритет после CLI и
@@ -162,6 +165,7 @@ pub const ENV_MEET: &str = "DEVFORGE_MEET";
 
 /// Имя env-переменной, включающей плагин личного трекера (низший приоритет
 /// после CLI и файла). Принимает те же truthy-значения, что и [`ENV_PWA`].
+pub const ENV_SITES: &str = "DEVFORGE_SITES";
 pub const ENV_TRACKER: &str = "DEVFORGE_TRACKER";
 
 /// Парсинг truthy-значения env-флага: `1`/`true`/`yes`/`on` (любой регистр)
@@ -382,6 +386,10 @@ pub fn resolve_with_env(
             .map(|v| env_flag_is_truthy(&v))
             .unwrap_or(false);
 
+    let sites_enabled = cli_opts.sites
+        || file_cfg.and_then(|f| f.sites).unwrap_or(false)
+        || lookup(ENV_SITES).map(|v| env_flag_is_truthy(&v)).unwrap_or(false);
+
     EffectiveConfig {
         bind,
         port,
@@ -393,6 +401,7 @@ pub fn resolve_with_env(
         bitrix_enabled,
         meet_enabled,
         tracker_enabled,
+        sites_enabled,
     }
 }
 
@@ -1605,6 +1614,7 @@ mod tests {
             bitrix_enabled: false,
             meet_enabled: false,
             tracker_enabled: false,
+            sites_enabled: false,
         };
         let got = finalize_token_at(&eff, &path);
         assert!(got.is_none(), "non-remote → no token");
@@ -1626,6 +1636,7 @@ mod tests {
             bitrix_enabled: false,
             meet_enabled: false,
             tracker_enabled: false,
+            sites_enabled: false,
         };
         let got = finalize_token_at(&eff, &path).expect("token preserved");
         assert_eq!(got, "existing-token");
@@ -1648,6 +1659,7 @@ mod tests {
             bitrix_enabled: false,
             meet_enabled: false,
             tracker_enabled: false,
+            sites_enabled: false,
         };
         let token = finalize_token_at(&eff, &path).expect("token generated");
         assert_eq!(token.len(), 64);
@@ -1684,6 +1696,7 @@ mod tests {
             bitrix_enabled: false,
             meet_enabled: false,
             tracker_enabled: false,
+            sites_enabled: false,
         };
         let token = finalize_token_at(&eff, &path).expect("token generated");
 
@@ -2075,5 +2088,21 @@ mod tests {
         print_public_bind_warning("192.168.1.5", 65535, Some("7"), true);
         // ровно 8 символов — граница len>=8.
         print_public_bind_warning("0.0.0.0", 1, Some("12345678"), true);
+    }
+}
+
+#[cfg(test)]
+mod sites_config_tests {
+    use super::*;
+    #[test]
+    fn sites_can_be_enabled_independently_from_cli_file_or_environment(){
+        let no_env=|_:&str|None;
+        assert!(!resolve_with_env(&RunOptions::default(),None,&no_env).sites_enabled);
+        assert!(resolve_with_env(&RunOptions{sites:true,..Default::default()},None,&no_env).sites_enabled);
+        assert!(resolve_with_env(&RunOptions::default(),Some(&ServerConfig{sites:Some(true),..Default::default()}),&no_env).sites_enabled);
+        let env=|key:&str|(key==ENV_SITES).then(||"1".into());
+        let effective=resolve_with_env(&RunOptions::default(),None,&env);
+        assert!(effective.sites_enabled);
+        assert!(!effective.meet_enabled&&!effective.tracker_enabled&&!effective.telegram_enabled);
     }
 }

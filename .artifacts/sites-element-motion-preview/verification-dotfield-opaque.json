@@ -1,0 +1,75 @@
+{
+  "revision": 4,
+  "direction": "Living dot fields selected by user",
+  "url": "http://127.0.0.1:58905/",
+  "verified_at": "2026-10-29T16:27:28.492195+00:00",
+  "html_sha256": "81412e7d368d793456e2522005e1b26b043d928ce4db4b769e17408b8e7307b0",
+  "browser": "Chrome extension through native CUA",
+  "production_changed": false,
+  "choice": null,
+  "server_left_running": true,
+  "references": "references/research.json",
+  "screenshots": [
+    "dotfield-comparison.jpg",
+    "dotfield-focus-a.jpg",
+    "dotfield-desktop-1100.jpg"
+  ],
+  "checks": [
+    {
+      "name": "rendered_dot_material",
+      "status": "pass",
+      "evidence": "All ten regular circular point fields rendered in actual Chrome. A shows soft lavender drifting light areas on black; J keeps original content visible. Full-page screenshot visually reviewed, no blank canvases or compatibility labels seen."
+    },
+    {
+      "name": "observed_evolution",
+      "status": "pass",
+      "evidence": "Initial full-cycle analysis frame0.2 and work frame4.2 showed different continuous cloud configurations. Paused work clock0.2/3.0 and material stayed fixed across observations; resume advanced0.3/3.0."
+    },
+    {
+      "name": "full_cycle_result",
+      "status": "pass",
+      "evidence": "Normal full cycle ended8.3/8.3 with new Create a calmer workspace content and no remaining field overlay."
+    },
+    {
+      "name": "apply_transition",
+      "status": "pass",
+      "evidence": "Native Apply showed0.1/1.3 and was paused0.2/1.3. Points dissolve and new content is revealed within unchanged card geometry."
+    },
+    {
+      "name": "repeat_preserves_layout",
+      "status": "pass",
+      "evidence": "Per-card Repeat A restarted current phase while focused A stayed focused. Returning to comparison and Repeat A kept all ten cards at grid size."
+    },
+    {
+      "name": "focus_resize_while_paused",
+      "status": "pass",
+      "evidence": "Focused A on paused work: field correctly resized/redrew, clock remained0.2/3.0, no selection was made."
+    },
+    {
+      "name": "waiting_and_error",
+      "status": "pass",
+      "evidence": "Native controls froze each at5.5/8.3, explicit waiting/error text replaced working label, material motion stopped."
+    },
+    {
+      "name": "desktop_resize",
+      "status": "pass",
+      "evidence": "Actual Chrome checked at default1577px and1100x850. Fields resize without blank content, controls fit, override reset."
+    },
+    {
+      "name": "choice_untouched",
+      "status": "pass",
+      "evidence": "Native summary remains Вариант не выбран, all ten radio values0."
+    },
+    {
+      "name": "reference_provenance",
+      "status": "pass",
+      "evidence": "Source study inspected in native Chrome and explicitly labeled a third-party reconstruction; no claim of official OpenAI implementation."
+    }
+  ],
+  "static_verification": "Implementation agent checks source syntax, clock and material functions; final results recorded in br forge-a4xnz.",
+  "limits": [
+    "No actual agent task or image generation was executed. These are simulated UI animations in a standalone preview.",
+    "Screenshots prove visible states, not measured frame rate. Hardware GPU backend, forced compatibility path and OS reduced-motion preference were not independently exercised.",
+    "Earlier scanner review is archived separately as verification-scanners.json and previous-scanners.html."
+  ]
+}

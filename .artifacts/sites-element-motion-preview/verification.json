@@ -1,0 +1,70 @@
+{
+  "revision": 5,
+  "direction": "Transparent living dot overlays, requested by user",
+  "url": "http://127.0.0.1:58905/",
+  "verified_at": "2026-10-29T18:19:01.589968+00:00",
+  "html_sha256": "3aa04415a58530c6b2ec0f3b65570a2182a77be09d8aa936a0f0bbd4f2f7ebec",
+  "browser": "Chrome extension through native CUA",
+  "production_changed": false,
+  "choice": null,
+  "server_left_running": true,
+  "opacity": {
+    "min": 0,
+    "default": 24,
+    "max": 60,
+    "current": 24
+  },
+  "screenshots": [
+    "dotfield-alpha-comparison.jpg",
+    "dotfield-alpha-focus-a.jpg",
+    "dotfield-alpha-desktop-1100.jpg"
+  ],
+  "checks": [
+    {
+      "name": "all_variants_transparent",
+      "status": "pass",
+      "evidence": "Native full-page comparison at24% visually reviewed: headings, descriptions and buttons visible beneath A–J point fields; no dark rectangular underlay."
+    },
+    {
+      "name": "zero_opacity",
+      "status": "pass",
+      "evidence": "Native slider0% on paused focused A removed all points; original white card and original text stayed visible, no residual fill."
+    },
+    {
+      "name": "maximum_opacity",
+      "status": "pass",
+      "evidence": "Native slider60% immediately redrew stronger point circles. Content remained visible; no solid background."
+    },
+    {
+      "name": "default_restored",
+      "status": "pass",
+      "evidence": "Native slider restored24%; time remained0.2/3.0 and focus remainedA while slider changed."
+    },
+    {
+      "name": "apply_alpha",
+      "status": "pass",
+      "evidence": "Native apply sampled paused0.1/1.3 then running0.4/1.3: transparent dots over visible content, no opaque fill. Stage later completed1.3/1.3."
+    },
+    {
+      "name": "focus_and_desktop_layout",
+      "status": "pass",
+      "evidence": "Focused A and full grid viewed, ordinary1100x850 window checked after adding slider, no clipping or blank canvases. Viewport restored."
+    },
+    {
+      "name": "choice_untouched",
+      "status": "pass",
+      "evidence": "All radio options remain unselected. User-facing tab retained with grid and opacity24%."
+    }
+  ],
+  "static_checks": {
+    "html_js_css": "PASS by implementation agent",
+    "alpha_pipeline": "WebGL transparent clear/premultiplied output/blending assertions PASS",
+    "fallback": "Canvas mocks exercised two frames for each variant: clearRect + rgba circles, no fillRect",
+    "arhit": "build/analyze PASS"
+  },
+  "limits": [
+    "Standalone simulated preview only; production FORGE not modified.",
+    "No hardware GPU benchmark or forced native browser fallback test. Actual WebGL visual path reviewed; compatibility path checked separately by implementation agent.",
+    "Earlier opaque-field verification retained as verification-dotfield-opaque.json."
+  ]
+}

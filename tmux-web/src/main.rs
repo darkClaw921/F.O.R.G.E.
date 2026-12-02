@@ -10,6 +10,7 @@
 pub mod agents;
 mod analytics;
 mod attention;
+mod capabilities;
 mod capacity_recovery;
 mod auth;
 // Авто-апрув интерактивных prompt'ов Claude Code в tmux-сессиях (opt-in,
@@ -19,6 +20,7 @@ mod auto_approve;
 // AutoChainMap используются `AppState.auto_chain` и `promote_todo_core`
 // (Фаза 3); фоновый воркер `run` добавит Фаза 4b.
 mod auto_promote;
+mod sites_host;
 mod claude_memory;
 mod codex_memory;
 mod cli;
@@ -61,10 +63,12 @@ mod vapid;
 mod pwa;
 mod push;
 mod push_store;
+mod native_push;
 mod server_config;
 mod session_files;
 mod session_history;
 mod static_embed;
+mod terminal_artifacts;
 mod tasks;
 mod tasks_watcher;
 mod themes;
@@ -339,6 +343,7 @@ async fn main() -> anyhow::Result<()> {
     // `GET /api/tracker/status` отдаёт 404, и фронт по этому 404 держит кнопку
     // вкладки «Мои задачи» скрытой.
     let tracker_enabled = effective.tracker_enabled;
+    let sites_enabled = effective.sites_enabled;
 
     // Инициализация логирования. По умолчанию пишутся ТОЛЬКО ошибки.
     //
@@ -792,6 +797,7 @@ async fn main() -> anyhow::Result<()> {
     // Никакой зависимости от cwd или каталога рядом с бинарём — это позволяет
     // ставить devforge через Homebrew/`cargo install` и запускать откуда угодно.
     tracing::info!("serving embedded static assets");
+    let artifact_previews = terminal_artifacts::ArtifactPreviews::new(app_state.clone());
 
     let mut app = Router::new()
         .route("/healthz", get(healthz))
@@ -1140,7 +1146,52 @@ async fn main() -> anyhow::Result<()> {
         app
     };
 
+    let mut sites_state = None;
+    let app = if sites_enabled {
+        let host = std::sync::Arc::new(sites_host::SitesHostAdapter::new(app_state.clone()));
+        match forge_sites::init(forge_sites::SitesConfig::default(), host) {
+            Ok(state) => {
+                let routes = forge_sites::register_routes(axum::Router::new(), state.clone())
+                    .route_layer(axum::middleware::from_fn_with_state(app_state.clone(), sites_host::proxy));
+                forge_sites::spawn_workers(&state).await;
+                sites_state = Some(state);
+                app.merge(routes)
+            }
+            Err(error) => { tracing::warn!(%error, "forge-sites: init failed"); app }
+        }
+    } else { app };
+
+    let native_push_state = match native_push::initialize(app_state.auth_token.as_ref().clone()) {
+        Ok(state) => {
+            state.start_worker();
+            tokio::spawn(native_push::watch_attention(state.clone(), app_state.attention.clone()));
+            tokio::spawn(native_push::watch_echo(state.clone(), echo_state.clone()));
+            if let Some(telegram) = telegram_state.as_ref() { tokio::spawn(native_push::watch_telegram(state.clone(), telegram.clone())); }
+            if let Some(vk) = vk_state.as_ref() { tokio::spawn(native_push::watch_vk(state.clone(), vk.clone())); }
+            if let Some(bitrix) = bitrix_state.as_ref() { tokio::spawn(native_push::watch_bitrix(state.clone(), bitrix.clone())); }
+            Some(state)
+        }
+        Err(_) => { tracing::warn!("Native notifications unavailable: private store initialization failed"); None }
+    };
+    let app = if let Some(state) = native_push_state.as_ref() { app.merge(native_push::router(state.clone())) } else { app };
+
+    let plugin_capabilities = std::collections::BTreeMap::from([
+        ("echo", capabilities::PluginCapability::new(true, true)),
+        ("nativePush", capabilities::PluginCapability::new(true, native_push_state.is_some())),
+        ("telegram", capabilities::PluginCapability::new(telegram_enabled, telegram_state.is_some())),
+        ("vk", capabilities::PluginCapability::new(vk_enabled, vk_state.is_some())),
+        ("bitrix", capabilities::PluginCapability::new(bitrix_enabled, bitrix_state.is_some())),
+        ("meet", capabilities::PluginCapability::new(meet_enabled, meet_state.is_some())),
+        ("tracker", capabilities::PluginCapability::new(tracker_enabled, tracker_state.is_some())),
+        ("sites", capabilities::PluginCapability::new(sites_enabled, sites_state.is_some())),
+    ]);
+    let app = app.merge(capabilities::router(capabilities::Capabilities::new(
+        remote_mode,
+        plugin_capabilities,
+    )));
+
     let mut app = app
+        .merge(artifact_previews.api())
         // Embedded static fallback: serve_static резолвит "/" → index.html и
         // отдаёт остальные ассеты с правильным Content-Type из bytes-секции
         // бинаря. Используется .fallback() (Handler), а не .fallback_service().
@@ -1166,7 +1217,9 @@ async fn main() -> anyhow::Result<()> {
     // последним .layer(...) → становится самым внешним слоем и отбивает
     // cross-origin WebSocket-апгрейды (/ws/attach drive-by RCE) и мутирующие
     // /api/* до того, как они дойдут до хендлеров.
-    app = app.layer(axum::middleware::from_fn(auth::csrf_guard));
+    app = app
+        .merge(artifact_previews.content())
+        .layer(axum::middleware::from_fn(auth::csrf_guard));
 
     // Phase 1 — финальный bind:
     // - remote_mode=false → 127.0.0.1:<port> (legacy, hardcoded — гарант
@@ -1220,6 +1273,7 @@ async fn main() -> anyhow::Result<()> {
     let bitrix_for_shutdown = bitrix_state.clone();
     let meet_for_shutdown = meet_state.clone();
     let tracker_for_shutdown = tracker_state.clone();
+    let sites_for_shutdown = sites_state.clone();
     let history_for_shutdown = app_state.history.clone();
     let agents_for_shutdown = app_state.agents.clone();
     let shutdown_signal = async move {
@@ -1254,6 +1308,7 @@ async fn main() -> anyhow::Result<()> {
         // Личный трекер: гасит сторожа забытых таймеров и WS-циклы. Стор
         // сохранять не нужно — каждая мутация уже записана атомарно к моменту
         // ответа роута.
+        if let Some(sites) = sites_for_shutdown { forge_sites::shutdown(&sites).await; }
         if let Some(tracker) = tracker_for_shutdown {
             forge_tracker::shutdown(&tracker).await;
         }

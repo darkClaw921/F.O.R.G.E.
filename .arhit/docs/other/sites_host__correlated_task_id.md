@@ -1,0 +1,3 @@
+# sites_host::correlated_task_id
+
+Pure candidate selector for Sites delivery correlation. Inputs are a Correlation containing pinned origin, pre-send task ID set, UTC millisecond anchor captured before terminal IO, and optional observed ID, plus current task list. It tolerates only second-level source timestamp precision by flooring the anchor to the beginning of its UTC second. Filters out pre-send IDs, earlier windows and mismatched session/physical pane/agent PID/start identity, then chooses the earliest newly seen matching epoch. This accepts an agent starting before send-keys subprocess acknowledgement without treating older known tasks as this submission.

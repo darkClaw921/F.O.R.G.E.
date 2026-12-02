@@ -19,7 +19,6 @@
  * NICE-TO-HAVE:
  *   • App Badge — navigator.setAppBadge(count), count = число сессий с
  *     needs_attention (лёгкий поллинг /api/sessions);
- *   • Screen Wake Lock — тоггл «Не гасить экран», re-acquire на visibilitychange;
  *   • online/offline баннер — navigator.onLine + события online/offline,
  *     синхронизируется со status-dot.
  *   • vibrate — уже реализован в sw.js (push-уведомления), здесь НЕ дублируется.
@@ -46,7 +45,6 @@ export function initMobile() {
 
     safe(initKeyboardViewport);
     safe(initAppBadge);
-    safe(initWakeLock);
     safe(initOnlineBanner);
 }
 
@@ -174,80 +172,7 @@ function updateBadge(count) {
     } catch (_) { /* Badging может быть запрещён политикой */ }
 }
 
-// ───────────────────────── 3. Screen Wake Lock ─────────────────────────
-
-let wakeLock = null;
-let wakeLockWanted = false;
-
-/**
- * Screen Wake Lock: тоггл «Не гасить экран» (полезно при мониторинге сессий на
- * телефоне). Кнопка добавляется в #settings-bar. Wake Lock автоматически
- * снимается ОС при скрытии вкладки, поэтому re-acquire на visibilitychange,
- * если пользователь его включал.
- */
-function initWakeLock() {
-    if (!('wakeLock' in navigator)) return; // нет Wake Lock API.
-
-    const bar = document.getElementById('settings-bar');
-    if (!bar) return;
-    if (document.getElementById('pwa-wakelock-toggle')) return;
-
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.id = 'pwa-wakelock-toggle';
-    btn.className = 'pwa-wakelock-toggle';
-    btn.title = 'Не гасить экран';
-    btn.setAttribute('aria-label', 'Не гасить экран');
-    btn.setAttribute('aria-pressed', 'false');
-    btn.textContent = '☀';
-    bar.appendChild(btn);
-
-    const reflect = () => {
-        const on = wakeLockWanted;
-        btn.classList.toggle('active', on);
-        btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-        btn.title = on ? 'Экран не гаснет (нажмите чтобы выключить)' : 'Не гасить экран';
-    };
-
-    btn.addEventListener('click', async () => {
-        wakeLockWanted = !wakeLockWanted;
-        reflect();
-        if (wakeLockWanted) {
-            await acquireWakeLock();
-        } else {
-            await releaseWakeLock();
-        }
-    });
-
-    // Re-acquire при возврате вкладки в фокус (ОС снимает lock при скрытии).
-    document.addEventListener('visibilitychange', async () => {
-        if (!document.hidden && wakeLockWanted && wakeLock === null) {
-            await acquireWakeLock();
-        }
-    });
-}
-
-async function acquireWakeLock() {
-    try {
-        wakeLock = await navigator.wakeLock.request('screen');
-        wakeLock.addEventListener('release', () => {
-            wakeLock = null;
-        });
-    } catch (err) {
-        // Может упасть, если вкладка не видима / батарея low-power.
-        wakeLock = null;
-        console.warn('[pwa] wakeLock request failed:', err);
-    }
-}
-
-async function releaseWakeLock() {
-    try {
-        if (wakeLock) await wakeLock.release();
-    } catch (_) { /* уже снят */ }
-    wakeLock = null;
-}
-
-// ───────────────────────── 4. online/offline баннер ────────────────────
+// ───────────────────────── 3. online/offline баннер ────────────────────
 
 let offlineBanner = null;
 

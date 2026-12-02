@@ -1,3 +1,3 @@
 # tmux-web/static/js/core/bootstrap.js
 
-Bootstrap entry. Импортирует все feature-модули, монтирует click-handlers на tabs (terminal/tasks/git/docker/telescope/echo), стартует polling/WS соединений, обрабатывает beforeunload (cleanup all) и visibilitychange (pause/resume). Phase 5c добавлен Echo: import initEcho/connectEchoWs/disconnectEchoWs/teardownEcho из echo/main.js, eager initEcho() для preload chats, teardownEcho в beforeunload, disconnect/reconnect Echo в visibilitychange.
+Wires the Sites navigation button and initial plugin availability probe. After configured remote-server discovery, repeats capability discovery so a plugin enabled only upstream remains visible. Actual browser/editor initialization remains lazy through the tab dispatcher. Existing bootstrap plugins and auth setup are preserved.

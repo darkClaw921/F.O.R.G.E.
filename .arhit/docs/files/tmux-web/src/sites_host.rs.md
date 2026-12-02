@@ -1,0 +1,3 @@
+# tmux-web/src/sites_host.rs
+
+Host boundary for the opt-in Sites visual browser plugin. SitesHostAdapter owns AppState references but exposes only SitesHost methods to the leaf plugin. It lists verified controlling native agent panes, pins physical pane/root and agent PID start identities, delivers user-approved batches using a named tmux buffer and one final Enter, and correlates only newly started journal tasks with completion. The proxy route middleware forwards typed Sites HTTP/WebSocket requests to the selected registered remote with its stored bearer token and strips server/token query routing fields. It never treats browser content as a tmux destination. Tests use isolated fixtures and a private tmux socket, not live agents.

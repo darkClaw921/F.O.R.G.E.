@@ -1,0 +1,3 @@
+# interferenceAt
+
+Pure scalar field for the selected production E Interference material. Parameters normalized x/y, elapsed seconds and rectangle aspect. Computes two spatial waves centered at(.28,.35) and(.74,.67) with the same opposing temporal phases/frequencies as selected demo E, clamps energy to0..1, and never randomizes pixels. Canvas renderer maps energy to regular round-dot radius and blue rgba opacity. CPU numerical regressions verify finite bounded energy and continuity. GPU shader implements the matching equations directly; rendering is clock-bound rather than based on an invented task duration.

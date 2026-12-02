@@ -1,0 +1,3 @@
+# tmux_attach_preserves_unicode_without_utf8_locale
+
+Регрессионный тест pty::tests в tmux-web/src/pty.rs создаёт отдельный tempfile-каталог, tmux -S <private socket> -f /dev/null сервер и fixture Привет мир • — с ASCII-маркерами. Production tmux_attach_command запускается в настоящем portable-pty с LC_ALL=C, удалёнными LANG/LC_CTYPE/TMUX и приватными socket/config аргументами. Проверяются реальные байты PTY на полную UTF-8 fixture, а не только список аргументов. Чтение ограничено пятью секундами; клиент завершается/reap, private server убирается RAII даже при ошибке. Пользовательский сервер/сессии/конфигурация не используются. Требует установленный tmux; удаление production -u должно проваливать проверку.

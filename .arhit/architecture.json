@@ -1,6 +1,6 @@
 {
   "root": "/Users/igorgerasimov/claudeWorkspace/F.O.R.G.E.",
-  "generatedAt": "2026-10-29T09:37:26.371Z",
+  "generatedAt": "2026-12-02T14:06:59.085Z",
   "nodes": [
     {
       "id": "tmux-web/static/app.js",
@@ -9385,7 +9385,7 @@
           "name": "bootstrap",
           "type": "function",
           "path": "tmux-web/static/js/core/bootstrap.js",
-          "line": 146,
+          "line": 147,
           "signature": "bootstrap()",
           "exports": [
             "bootstrap"
@@ -9804,7 +9804,9 @@
         "$trkMsClose",
         "$trkMsCancel",
         "$trkMsDelete",
-        "$trkMsOk"
+        "$trkMsOk",
+        "$sitesToggle",
+        "$sitesView"
       ],
       "children": [
         {
@@ -13865,6 +13867,26 @@
           "line": 626,
           "exports": [
             "$trkMsOk"
+          ]
+        },
+        {
+          "id": "tmux-web/static/js/core/dom.js:$sitesToggle",
+          "name": "$sitesToggle",
+          "type": "variable",
+          "path": "tmux-web/static/js/core/dom.js",
+          "line": 629,
+          "exports": [
+            "$sitesToggle"
+          ]
+        },
+        {
+          "id": "tmux-web/static/js/core/dom.js:$sitesView",
+          "name": "$sitesView",
+          "type": "variable",
+          "path": "tmux-web/static/js/core/dom.js",
+          "line": 630,
+          "exports": [
+            "$sitesView"
           ]
         }
       ]
@@ -20172,7 +20194,7 @@
           "name": "initMobile",
           "type": "function",
           "path": "tmux-web/static/js/pwa/mobile.js",
-          "line": 37,
+          "line": 36,
           "signature": "initMobile()",
           "docComment": "Точка входа. Вызывается из bootstrap.js. Инициализирует все мобильные фичи;\nкаждая — в своём try/catch. Идемпотентна.",
           "exports": [
@@ -20184,7 +20206,7 @@
           "name": "safe",
           "type": "function",
           "path": "tmux-web/static/js/pwa/mobile.js",
-          "line": 54,
+          "line": 52,
           "signature": "safe(fn)",
           "docComment": "Обёртка: запускает фичу, глуша любые ошибки (изоляция фич).",
           "exports": []
@@ -20194,7 +20216,7 @@
           "name": "initKeyboardViewport",
           "type": "function",
           "path": "tmux-web/static/js/pwa/mobile.js",
-          "line": 69,
+          "line": 67,
           "signature": "initKeyboardViewport()",
           "docComment": "Слушает visualViewport resize/scroll. При появлении экранной клавиатуры\n(visualViewport.height < layout height) выставляет --pwa-keyboard-height и\nпересчитывает раскладку xterm, чтобы строка ввода была видна над клавиатурой.",
           "exports": []
@@ -20204,7 +20226,7 @@
           "name": "refitTerminal",
           "type": "function",
           "path": "tmux-web/static/js/pwa/mobile.js",
-          "line": 105,
+          "line": 103,
           "signature": "refitTerminal()",
           "docComment": "Пересчитывает раскладку xterm под новый размер вьюпорта.",
           "exports": []
@@ -20214,7 +20236,7 @@
           "name": "initAppBadge",
           "type": "function",
           "path": "tmux-web/static/js/pwa/mobile.js",
-          "line": 125,
+          "line": 123,
           "signature": "initAppBadge()",
           "docComment": "App Badge API: число на иконке установленного приложения = количество сессий\nс needs_attention. Источник — /api/sessions (тот же, что у сайдбара). Лёгкий\nсамостоятельный поллинг (раз в 5с), чтобы не завязываться на app-модули.\nОстанавливается, когда вкладка скрыта (экономия), возобновляется на показе.",
           "exports": []
@@ -20224,36 +20246,8 @@
           "name": "updateBadge",
           "type": "function",
           "path": "tmux-web/static/js/pwa/mobile.js",
-          "line": 163,
+          "line": 161,
           "signature": "updateBadge(count)",
-          "exports": []
-        },
-        {
-          "id": "tmux-web/static/js/pwa/mobile.js:initWakeLock",
-          "name": "initWakeLock",
-          "type": "function",
-          "path": "tmux-web/static/js/pwa/mobile.js",
-          "line": 188,
-          "signature": "initWakeLock()",
-          "docComment": "Screen Wake Lock: тоггл «Не гасить экран» (полезно при мониторинге сессий на\nтелефоне). Кнопка добавляется в #settings-bar. Wake Lock автоматически\nснимается ОС при скрытии вкладки, поэтому re-acquire на visibilitychange,\nесли пользователь его включал.",
-          "exports": []
-        },
-        {
-          "id": "tmux-web/static/js/pwa/mobile.js:acquireWakeLock",
-          "name": "acquireWakeLock",
-          "type": "function",
-          "path": "tmux-web/static/js/pwa/mobile.js",
-          "line": 230,
-          "signature": "acquireWakeLock()",
-          "exports": []
-        },
-        {
-          "id": "tmux-web/static/js/pwa/mobile.js:releaseWakeLock",
-          "name": "releaseWakeLock",
-          "type": "function",
-          "path": "tmux-web/static/js/pwa/mobile.js",
-          "line": 243,
-          "signature": "releaseWakeLock()",
           "exports": []
         },
         {
@@ -20261,7 +20255,7 @@
           "name": "initOnlineBanner",
           "type": "function",
           "path": "tmux-web/static/js/pwa/mobile.js",
-          "line": 259,
+          "line": 184,
           "signature": "initOnlineBanner()",
           "docComment": "Тонкий баннер «Офлайн — показаны сохранённые данные» (вверху), управляемый\nnavigator.onLine + события online/offline. Синхронизируется со status-dot:\nпри офлайне добавляет ему класс .pwa-offline (визуальная согласованность).",
           "exports": []
@@ -20271,7 +20265,7 @@
           "name": "badgePollTimer",
           "type": "variable",
           "path": "tmux-web/static/js/pwa/mobile.js",
-          "line": 116,
+          "line": 114,
           "exports": []
         },
         {
@@ -20279,23 +20273,7 @@
           "name": "lastBadgeCount",
           "type": "variable",
           "path": "tmux-web/static/js/pwa/mobile.js",
-          "line": 117,
-          "exports": []
-        },
-        {
-          "id": "tmux-web/static/js/pwa/mobile.js:wakeLock",
-          "name": "wakeLock",
-          "type": "variable",
-          "path": "tmux-web/static/js/pwa/mobile.js",
-          "line": 179,
-          "exports": []
-        },
-        {
-          "id": "tmux-web/static/js/pwa/mobile.js:wakeLockWanted",
-          "name": "wakeLockWanted",
-          "type": "variable",
-          "path": "tmux-web/static/js/pwa/mobile.js",
-          "line": 180,
+          "line": 115,
           "exports": []
         },
         {
@@ -20303,7 +20281,7 @@
           "name": "offlineBanner",
           "type": "variable",
           "path": "tmux-web/static/js/pwa/mobile.js",
-          "line": 252,
+          "line": 177,
           "exports": []
         }
       ]
@@ -23304,6 +23282,487 @@
       ]
     },
     {
+      "id": "tmux-web/static/js/sites/address.js",
+      "name": "address.js",
+      "type": "file",
+      "path": "tmux-web/static/js/sites/address.js",
+      "exports": [
+        "submitSiteAddress"
+      ],
+      "children": [
+        {
+          "id": "tmux-web/static/js/sites/address.js:submitSiteAddress",
+          "name": "submitSiteAddress",
+          "type": "function",
+          "path": "tmux-web/static/js/sites/address.js",
+          "line": 4,
+          "signature": "submitSiteAddress(value, { hasPreview, getContext, chooseContext, open, navigate })",
+          "docComment": "Open an empty workbench in the submit-time terminal, or navigate its pinned preview.",
+          "exports": [
+            "submitSiteAddress"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tmux-web/static/js/sites/api.js",
+      "name": "api.js",
+      "type": "file",
+      "path": "tmux-web/static/js/sites/api.js",
+      "exports": [
+        "getStatus",
+        "listPreviews",
+        "openPreview",
+        "getPreview",
+        "closePreview",
+        "action",
+        "sendBatch",
+        "listHistory"
+      ],
+      "children": [
+        {
+          "id": "tmux-web/static/js/sites/api.js:request",
+          "name": "request",
+          "type": "function",
+          "path": "tmux-web/static/js/sites/api.js",
+          "line": 4,
+          "signature": "request(method, path, body, origin)",
+          "exports": []
+        },
+        {
+          "id": "tmux-web/static/js/sites/api.js:getStatus",
+          "name": "getStatus",
+          "type": "function",
+          "path": "tmux-web/static/js/sites/api.js",
+          "line": 18,
+          "signature": "getStatus(origin)",
+          "exports": [
+            "getStatus"
+          ]
+        },
+        {
+          "id": "tmux-web/static/js/sites/api.js:base",
+          "name": "base",
+          "type": "variable",
+          "path": "tmux-web/static/js/sites/api.js",
+          "line": 17,
+          "exports": []
+        },
+        {
+          "id": "tmux-web/static/js/sites/api.js:listPreviews",
+          "name": "listPreviews",
+          "type": "variable",
+          "path": "tmux-web/static/js/sites/api.js",
+          "line": 21,
+          "exports": [
+            "listPreviews"
+          ]
+        },
+        {
+          "id": "tmux-web/static/js/sites/api.js:openPreview",
+          "name": "openPreview",
+          "type": "variable",
+          "path": "tmux-web/static/js/sites/api.js",
+          "line": 22,
+          "exports": [
+            "openPreview"
+          ]
+        },
+        {
+          "id": "tmux-web/static/js/sites/api.js:getPreview",
+          "name": "getPreview",
+          "type": "variable",
+          "path": "tmux-web/static/js/sites/api.js",
+          "line": 23,
+          "exports": [
+            "getPreview"
+          ]
+        },
+        {
+          "id": "tmux-web/static/js/sites/api.js:closePreview",
+          "name": "closePreview",
+          "type": "variable",
+          "path": "tmux-web/static/js/sites/api.js",
+          "line": 24,
+          "exports": [
+            "closePreview"
+          ]
+        },
+        {
+          "id": "tmux-web/static/js/sites/api.js:action",
+          "name": "action",
+          "type": "variable",
+          "path": "tmux-web/static/js/sites/api.js",
+          "line": 25,
+          "exports": [
+            "action"
+          ]
+        },
+        {
+          "id": "tmux-web/static/js/sites/api.js:sendBatch",
+          "name": "sendBatch",
+          "type": "variable",
+          "path": "tmux-web/static/js/sites/api.js",
+          "line": 26,
+          "exports": [
+            "sendBatch"
+          ]
+        },
+        {
+          "id": "tmux-web/static/js/sites/api.js:listHistory",
+          "name": "listHistory",
+          "type": "variable",
+          "path": "tmux-web/static/js/sites/api.js",
+          "line": 28,
+          "exports": [
+            "listHistory"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tmux-web/static/js/sites/frame.js",
+      "name": "frame.js",
+      "type": "file",
+      "path": "tmux-web/static/js/sites/frame.js",
+      "exports": [
+        "createFramePresenter"
+      ],
+      "children": [
+        {
+          "id": "tmux-web/static/js/sites/frame.js:createFramePresenter",
+          "name": "createFramePresenter",
+          "type": "function",
+          "path": "tmux-web/static/js/sites/frame.js",
+          "line": 2,
+          "signature": "createFramePresenter(surface, { onFrame, onError = () => {}, isCurrent = () => true, createImage = () => document.createElement('img') })",
+          "exports": [
+            "createFramePresenter"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tmux-web/static/js/sites/main.js",
+      "name": "main.js",
+      "type": "file",
+      "path": "tmux-web/static/js/sites/main.js",
+      "exports": [
+        "createSitesView",
+        "initSites",
+        "openSite"
+      ],
+      "children": [
+        {
+          "id": "tmux-web/static/js/sites/main.js:node",
+          "name": "node",
+          "type": "function",
+          "path": "tmux-web/static/js/sites/main.js",
+          "line": 11,
+          "signature": "node(tag, className, text)",
+          "exports": []
+        },
+        {
+          "id": "tmux-web/static/js/sites/main.js:button",
+          "name": "button",
+          "type": "function",
+          "path": "tmux-web/static/js/sites/main.js",
+          "line": 17,
+          "signature": "button(text, title, click)",
+          "exports": []
+        },
+        {
+          "id": "tmux-web/static/js/sites/main.js:createSitesView",
+          "name": "createSitesView",
+          "type": "function",
+          "path": "tmux-web/static/js/sites/main.js",
+          "line": 23,
+          "signature": "createSitesView(container, { api = defaultApi, Socket = WebSocket, confirm = (message) => window.confirm(message), wsToken = withWsToken, getContext = () => ({}), getContexts = () => [] } = {})",
+          "docComment": "Mount an isolated editor instance. Dependencies are injectable for real DOM fixtures.",
+          "exports": [
+            "createSitesView"
+          ]
+        },
+        {
+          "id": "tmux-web/static/js/sites/main.js:initSites",
+          "name": "initSites",
+          "type": "function",
+          "path": "tmux-web/static/js/sites/main.js",
+          "line": 409,
+          "signature": "initSites(container = document.getElementById('sites-view'))",
+          "exports": [
+            "initSites"
+          ]
+        },
+        {
+          "id": "tmux-web/static/js/sites/main.js:openSite",
+          "name": "openSite",
+          "type": "function",
+          "path": "tmux-web/static/js/sites/main.js",
+          "line": 419,
+          "signature": "openSite(url, options = {})",
+          "exports": [
+            "openSite"
+          ]
+        },
+        {
+          "id": "tmux-web/static/js/sites/main.js:singleton",
+          "name": "singleton",
+          "type": "variable",
+          "path": "tmux-web/static/js/sites/main.js",
+          "line": 408,
+          "exports": []
+        }
+      ]
+    },
+    {
+      "id": "tmux-web/static/js/sites/model.js",
+      "name": "model.js",
+      "type": "file",
+      "path": "tmux-web/static/js/sites/model.js",
+      "exports": [
+        "siteUrl",
+        "pagePoint",
+        "regionBetween",
+        "changeLabel",
+        "dirtyPreview",
+        "originLabel",
+        "EDIT_FIELDS"
+      ],
+      "children": [
+        {
+          "id": "tmux-web/static/js/sites/model.js:siteUrl",
+          "name": "siteUrl",
+          "type": "function",
+          "path": "tmux-web/static/js/sites/model.js",
+          "line": 2,
+          "signature": "siteUrl(value)",
+          "exports": [
+            "siteUrl"
+          ]
+        },
+        {
+          "id": "tmux-web/static/js/sites/model.js:pagePoint",
+          "name": "pagePoint",
+          "type": "function",
+          "path": "tmux-web/static/js/sites/model.js",
+          "line": 10,
+          "signature": "pagePoint(event, rect, width, height)",
+          "exports": [
+            "pagePoint"
+          ]
+        },
+        {
+          "id": "tmux-web/static/js/sites/model.js:regionBetween",
+          "name": "regionBetween",
+          "type": "function",
+          "path": "tmux-web/static/js/sites/model.js",
+          "line": 18,
+          "signature": "regionBetween(a, b)",
+          "exports": [
+            "regionBetween"
+          ]
+        },
+        {
+          "id": "tmux-web/static/js/sites/model.js:changeLabel",
+          "name": "changeLabel",
+          "type": "function",
+          "path": "tmux-web/static/js/sites/model.js",
+          "line": 22,
+          "signature": "changeLabel(change)",
+          "exports": [
+            "changeLabel"
+          ]
+        },
+        {
+          "id": "tmux-web/static/js/sites/model.js:dirtyPreview",
+          "name": "dirtyPreview",
+          "type": "function",
+          "path": "tmux-web/static/js/sites/model.js",
+          "line": 29,
+          "signature": "dirtyPreview(preview, comment)",
+          "exports": [
+            "dirtyPreview"
+          ]
+        },
+        {
+          "id": "tmux-web/static/js/sites/model.js:originLabel",
+          "name": "originLabel",
+          "type": "function",
+          "path": "tmux-web/static/js/sites/model.js",
+          "line": 33,
+          "signature": "originLabel(origin)",
+          "exports": [
+            "originLabel"
+          ]
+        },
+        {
+          "id": "tmux-web/static/js/sites/model.js:EDIT_FIELDS",
+          "name": "EDIT_FIELDS",
+          "type": "variable",
+          "path": "tmux-web/static/js/sites/model.js",
+          "line": 37,
+          "exports": [
+            "EDIT_FIELDS"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tmux-web/static/js/sites/motion-state.js",
+      "name": "motion-state.js",
+      "type": "file",
+      "path": "tmux-web/static/js/sites/motion-state.js",
+      "exports": [
+        "captureMotionRects",
+        "projectMotionRects",
+        "createMotionState",
+        "interferenceAt",
+        "MAX_MOTION_RECTS"
+      ],
+      "children": [
+        {
+          "id": "tmux-web/static/js/sites/motion-state.js:captureMotionRects",
+          "name": "captureMotionRects",
+          "type": "function",
+          "path": "tmux-web/static/js/sites/motion-state.js",
+          "line": 6,
+          "signature": "captureMotionRects(subject, viewport)",
+          "docComment": "Capture immutable, clipped Chromium CSS rectangles from selected/changed DTOs.",
+          "exports": [
+            "captureMotionRects"
+          ]
+        },
+        {
+          "id": "tmux-web/static/js/sites/motion-state.js:projectMotionRects",
+          "name": "projectMotionRects",
+          "type": "function",
+          "path": "tmux-web/static/js/sites/motion-state.js",
+          "line": 47,
+          "signature": "projectMotionRects(rects, viewport, size)",
+          "docComment": "Project captured CSS coordinates through the same screenshot scaling as selection.",
+          "exports": [
+            "projectMotionRects"
+          ]
+        },
+        {
+          "id": "tmux-web/static/js/sites/motion-state.js:createMotionState",
+          "name": "createMotionState",
+          "type": "function",
+          "path": "tmux-web/static/js/sites/motion-state.js",
+          "line": 56,
+          "signature": "createMotionState()",
+          "docComment": "Latest submission per preview wins; old replies/completions cannot affect a new batch.",
+          "exports": [
+            "createMotionState"
+          ]
+        },
+        {
+          "id": "tmux-web/static/js/sites/motion-state.js:interferenceAt",
+          "name": "interferenceAt",
+          "type": "function",
+          "path": "tmux-web/static/js/sites/motion-state.js",
+          "line": 96,
+          "signature": "interferenceAt(x, y, time, aspect)",
+          "docComment": "Pure E material shared by the CPU fallback and numerical regression checks.",
+          "exports": [
+            "interferenceAt"
+          ]
+        },
+        {
+          "id": "tmux-web/static/js/sites/motion-state.js:MAX_MOTION_RECTS",
+          "name": "MAX_MOTION_RECTS",
+          "type": "variable",
+          "path": "tmux-web/static/js/sites/motion-state.js",
+          "line": 2,
+          "exports": [
+            "MAX_MOTION_RECTS"
+          ]
+        },
+        {
+          "id": "tmux-web/static/js/sites/motion-state.js:valid",
+          "name": "valid",
+          "type": "variable",
+          "path": "tmux-web/static/js/sites/motion-state.js",
+          "line": 3,
+          "exports": []
+        }
+      ]
+    },
+    {
+      "id": "tmux-web/static/js/sites/motion.js",
+      "name": "motion.js",
+      "type": "file",
+      "path": "tmux-web/static/js/sites/motion.js",
+      "exports": [
+        "createInterferenceRenderer",
+        "createSiteMotion",
+        "resumeSitesVisibility"
+      ],
+      "children": [
+        {
+          "id": "tmux-web/static/js/sites/motion.js:createInterferenceRenderer",
+          "name": "createInterferenceRenderer",
+          "type": "function",
+          "path": "tmux-web/static/js/sites/motion.js",
+          "line": 25,
+          "signature": "createInterferenceRenderer(canvas, { makeCanvas = () => document.createElement('canvas') } = {})",
+          "docComment": "One lazily-owned GPU surface, with transparent Canvas2D compatibility fallback.",
+          "exports": [
+            "createInterferenceRenderer"
+          ]
+        },
+        {
+          "id": "tmux-web/static/js/sites/motion.js:createSiteMotion",
+          "name": "createSiteMotion",
+          "type": "function",
+          "path": "tmux-web/static/js/sites/motion.js",
+          "line": 83,
+          "signature": "createSiteMotion(stage, { onStatus = () => {}, rendererFactory = createInterferenceRenderer, requestFrame = (fn) => requestAnimationFrame(fn), cancelFrame = (id) => cancelAnimationFrame(id), media = globalThis.matchMedia?.('(prefers-reduced-motion: reduce)'), observeSize = globalThis.ResizeObserver } = {})",
+          "docComment": "Batch-bound activity, one 30fps clock, no task-duration timers.",
+          "exports": [
+            "createSiteMotion"
+          ]
+        },
+        {
+          "id": "tmux-web/static/js/sites/motion.js:resumeSitesVisibility",
+          "name": "resumeSitesVisibility",
+          "type": "function",
+          "path": "tmux-web/static/js/sites/motion.js",
+          "line": 131,
+          "signature": "resumeSitesVisibility({ load, mayResume, resume })",
+          "docComment": "Revalidate hidden work before restoring graphics; caller supplies current visibility.",
+          "exports": [
+            "resumeSitesVisibility"
+          ]
+        },
+        {
+          "id": "tmux-web/static/js/sites/motion.js:VERTEX",
+          "name": "VERTEX",
+          "type": "variable",
+          "path": "tmux-web/static/js/sites/motion.js",
+          "line": 3,
+          "exports": []
+        },
+        {
+          "id": "tmux-web/static/js/sites/motion.js:FRAGMENT",
+          "name": "FRAGMENT",
+          "type": "variable",
+          "path": "tmux-web/static/js/sites/motion.js",
+          "line": 4,
+          "exports": []
+        },
+        {
+          "id": "tmux-web/static/js/sites/motion.js:SHADER",
+          "name": "SHADER",
+          "type": "variable",
+          "path": "tmux-web/static/js/sites/motion.js",
+          "line": 22,
+          "exports": []
+        }
+      ]
+    },
+    {
       "id": "tmux-web/static/js/tabs/tabs.js",
       "name": "tabs.js",
       "type": "file",
@@ -23363,7 +23822,7 @@
           "name": "initTuiTabs",
           "type": "function",
           "path": "tmux-web/static/js/tabs/tui-tabs.js",
-          "line": 474,
+          "line": 475,
           "signature": "initTuiTabs()",
           "exports": [
             "initTuiTabs"
@@ -23374,7 +23833,7 @@
           "name": "sessionCwdOrNull",
           "type": "function",
           "path": "tmux-web/static/js/tabs/tui-tabs.js",
-          "line": 591,
+          "line": 592,
           "signature": "sessionCwdOrNull()",
           "docComment": "Возвращает cwd текущей tmux-сессии (`state.currentSession.path`) или null,\nесли сессия не выбрана / не найдена в state.sessions / не имеет path.\n\nИспользуется git-вкладкой как resolveCwd: lazygit показывает репо\nименно той сессии, в которой юзер сейчас работает, а не корень проекта.\nЭто важно для:\n  1) Разных сессий одного проекта в разных подпапках.\n  2) сессий без cwd (sess.path=null), для которых resolveCwd не даёт path.",
           "exports": []
@@ -23384,7 +23843,7 @@
           "name": "syncGitToCurrentSession",
           "type": "function",
           "path": "tmux-web/static/js/tabs/tui-tabs.js",
-          "line": 607,
+          "line": 608,
           "signature": "syncGitToCurrentSession()",
           "docComment": "Синхронизирует git-WS с cwd текущей сессии. Вызывается из openSession /\nswitchSession сразу после установки state.currentSession. Логика:\n  - Если git-WS открыт и cwd сессии отличается от текущего — switchCwd\n    (на бэке lazygit перезапускается под новым cwd).\n  - Если git-WS не открыт — ничего не делаем; resolveCwd подхватит свежий\n    session.path при первом openForActiveProject (т.е. при клике на вкладку).",
           "exports": [
@@ -23396,7 +23855,7 @@
           "name": "syncTelescopeToCurrentSession",
           "type": "function",
           "path": "tmux-web/static/js/tabs/tui-tabs.js",
-          "line": 623,
+          "line": 624,
           "signature": "syncTelescopeToCurrentSession()",
           "docComment": "Синхронизирует telescope-WS (Find) с cwd текущей сессии. По образцу\nsyncGitToCurrentSession: если WS открыт и сессия сменила cwd —\nswitchCwd (на бэке tv перезапускается под новым cwd). Если WS не\nоткрыт — ничего не делаем; resolveCwd подхватит свежий session.path\nпри следующем openForActiveProject.",
           "exports": [
@@ -23408,7 +23867,7 @@
           "name": "syncDockerToCurrentSession",
           "type": "function",
           "path": "tmux-web/static/js/tabs/tui-tabs.js",
-          "line": 640,
+          "line": 641,
           "signature": "syncDockerToCurrentSession()",
           "docComment": "Синхронизирует docker-WS (lazydocker) с cwd текущей сессии. По образцу\nsyncGitToCurrentSession. Если WS открыт и сессия сменила cwd —\nswitchCwd (на бэке lazydocker перезапускается под новым cwd, что\nподхватывает локальный docker-compose.yml текущего проекта). Если WS\nне открыт — resolveCwd подхватит свежий session.path при следующем\nopenForActiveProject.",
           "exports": [
@@ -23420,7 +23879,7 @@
           "name": "_git",
           "type": "function",
           "path": "tmux-web/static/js/tabs/tui-tabs.js",
-          "line": 649,
+          "line": 650,
           "signature": "_git()",
           "exports": []
         },
@@ -23429,7 +23888,7 @@
           "name": "mountGitTerm",
           "type": "function",
           "path": "tmux-web/static/js/tabs/tui-tabs.js",
-          "line": 653,
+          "line": 654,
           "signature": "mountGitTerm()",
           "exports": [
             "mountGitTerm"
@@ -23440,7 +23899,7 @@
           "name": "openLazygitForActiveProject",
           "type": "function",
           "path": "tmux-web/static/js/tabs/tui-tabs.js",
-          "line": 658,
+          "line": 659,
           "signature": "openLazygitForActiveProject()",
           "exports": [
             "openLazygitForActiveProject"
@@ -23451,7 +23910,7 @@
           "name": "connectGitWs",
           "type": "function",
           "path": "tmux-web/static/js/tabs/tui-tabs.js",
-          "line": 663,
+          "line": 664,
           "signature": "connectGitWs(cwd)",
           "exports": [
             "connectGitWs"
@@ -23462,7 +23921,7 @@
           "name": "closeGitWs",
           "type": "function",
           "path": "tmux-web/static/js/tabs/tui-tabs.js",
-          "line": 668,
+          "line": 669,
           "signature": "closeGitWs(reason)",
           "exports": [
             "closeGitWs"
@@ -23473,7 +23932,7 @@
           "name": "gitSwitchCwd",
           "type": "function",
           "path": "tmux-web/static/js/tabs/tui-tabs.js",
-          "line": 673,
+          "line": 674,
           "signature": "gitSwitchCwd(newCwd)",
           "exports": [
             "gitSwitchCwd"
@@ -23484,7 +23943,7 @@
           "name": "showGitBanner",
           "type": "function",
           "path": "tmux-web/static/js/tabs/tui-tabs.js",
-          "line": 678,
+          "line": 679,
           "signature": "showGitBanner(message, opts)",
           "exports": [
             "showGitBanner"
@@ -23495,7 +23954,7 @@
           "name": "hideGitBanner",
           "type": "function",
           "path": "tmux-web/static/js/tabs/tui-tabs.js",
-          "line": 683,
+          "line": 684,
           "signature": "hideGitBanner()",
           "exports": [
             "hideGitBanner"
@@ -23506,7 +23965,7 @@
           "name": "retryGitConnection",
           "type": "function",
           "path": "tmux-web/static/js/tabs/tui-tabs.js",
-          "line": 688,
+          "line": 689,
           "signature": "retryGitConnection()",
           "exports": [
             "retryGitConnection"
@@ -23517,7 +23976,7 @@
           "name": "sendToActivePty",
           "type": "function",
           "path": "tmux-web/static/js/tabs/tui-tabs.js",
-          "line": 698,
+          "line": 699,
           "signature": "sendToActivePty(text)",
           "docComment": "sendToActivePty(text) — отправляет произвольный текст в WS активной\nвкладки (terminal / git / docker / telescope). Используется\nquick-cmd.js для отправки команд из quick-command bar и spec-keys.",
           "exports": [
@@ -23529,7 +23988,7 @@
           "name": "LAZYGIT_INSTALL_ENTRIES",
           "type": "variable",
           "path": "tmux-web/static/js/tabs/tui-tabs.js",
-          "line": 447,
+          "line": 448,
           "exports": []
         },
         {
@@ -23537,7 +23996,7 @@
           "name": "LAZYDOCKER_INSTALL_ENTRIES",
           "type": "variable",
           "path": "tmux-web/static/js/tabs/tui-tabs.js",
-          "line": 458,
+          "line": 459,
           "exports": []
         },
         {
@@ -23545,7 +24004,7 @@
           "name": "TELESCOPE_INSTALL_ENTRIES",
           "type": "variable",
           "path": "tmux-web/static/js/tabs/tui-tabs.js",
-          "line": 466,
+          "line": 467,
           "exports": []
         }
       ]
@@ -31408,6 +31867,77 @@
       ]
     },
     {
+      "id": "tmux-web/static/js/terminal/artifact-links.js",
+      "name": "artifact-links.js",
+      "type": "file",
+      "path": "tmux-web/static/js/terminal/artifact-links.js",
+      "exports": [
+        "findArtifactLinks",
+        "openArtifactPreview",
+        "registerArtifactLinks"
+      ],
+      "children": [
+        {
+          "id": "tmux-web/static/js/terminal/artifact-links.js:cellAt",
+          "name": "cellAt",
+          "type": "function",
+          "path": "tmux-web/static/js/terminal/artifact-links.js",
+          "line": 5,
+          "signature": "cellAt(rows, offset)",
+          "exports": []
+        },
+        {
+          "id": "tmux-web/static/js/terminal/artifact-links.js:findArtifactLinks",
+          "name": "findArtifactLinks",
+          "type": "function",
+          "path": "tmux-web/static/js/terminal/artifact-links.js",
+          "line": 22,
+          "signature": "findArtifactLinks(buffer, row)",
+          "exports": [
+            "findArtifactLinks"
+          ]
+        },
+        {
+          "id": "tmux-web/static/js/terminal/artifact-links.js:openArtifactPreview",
+          "name": "openArtifactPreview",
+          "type": "function",
+          "path": "tmux-web/static/js/terminal/artifact-links.js",
+          "line": 51,
+          "signature": "openArtifactPreview(apiFetch, { session, origin }, path)",
+          "exports": [
+            "openArtifactPreview"
+          ]
+        },
+        {
+          "id": "tmux-web/static/js/terminal/artifact-links.js:registerArtifactLinks",
+          "name": "registerArtifactLinks",
+          "type": "function",
+          "path": "tmux-web/static/js/terminal/artifact-links.js",
+          "line": 80,
+          "signature": "registerArtifactLinks(term, getContext, open)",
+          "exports": [
+            "registerArtifactLinks"
+          ]
+        },
+        {
+          "id": "tmux-web/static/js/terminal/artifact-links.js:paths",
+          "name": "paths",
+          "type": "variable",
+          "path": "tmux-web/static/js/terminal/artifact-links.js",
+          "line": 1,
+          "exports": []
+        },
+        {
+          "id": "tmux-web/static/js/terminal/artifact-links.js:maxWrappedRows",
+          "name": "maxWrappedRows",
+          "type": "variable",
+          "path": "tmux-web/static/js/terminal/artifact-links.js",
+          "line": 2,
+          "exports": []
+        }
+      ]
+    },
+    {
       "id": "tmux-web/static/js/terminal/paste-files.js",
       "name": "paste-files.js",
       "type": "file",
@@ -31679,25 +32209,111 @@
       ]
     },
     {
+      "id": "tmux-web/static/js/terminal/site-links.js",
+      "name": "site-links.js",
+      "type": "file",
+      "path": "tmux-web/static/js/terminal/site-links.js",
+      "exports": [
+        "initSitesGate",
+        "createSiteLinkHandler",
+        "activateSiteLink"
+      ],
+      "children": [
+        {
+          "id": "tmux-web/static/js/terminal/site-links.js:initSitesGate",
+          "name": "initSitesGate",
+          "type": "function",
+          "path": "tmux-web/static/js/terminal/site-links.js",
+          "line": 7,
+          "signature": "initSitesGate()",
+          "exports": [
+            "initSitesGate"
+          ]
+        },
+        {
+          "id": "tmux-web/static/js/terminal/site-links.js:createSiteLinkHandler",
+          "name": "createSiteLinkHandler",
+          "type": "function",
+          "path": "tmux-web/static/js/terminal/site-links.js",
+          "line": 21,
+          "signature": "createSiteLinkHandler({getContext, isEnabled, load, external, report})",
+          "exports": [
+            "createSiteLinkHandler"
+          ]
+        },
+        {
+          "id": "tmux-web/static/js/terminal/site-links.js:capabilities",
+          "name": "capabilities",
+          "type": "variable",
+          "path": "tmux-web/static/js/terminal/site-links.js",
+          "line": 6,
+          "exports": []
+        },
+        {
+          "id": "tmux-web/static/js/terminal/site-links.js:activateSiteLink",
+          "name": "activateSiteLink",
+          "type": "variable",
+          "path": "tmux-web/static/js/terminal/site-links.js",
+          "line": 43,
+          "exports": [
+            "activateSiteLink"
+          ]
+        }
+      ]
+    },
+    {
       "id": "tmux-web/static/js/terminal/theme-mapper.js",
       "name": "theme-mapper.js",
       "type": "file",
       "path": "tmux-web/static/js/terminal/theme-mapper.js",
       "exports": [
+        "isSmokyGlassTheme",
+        "applyTuiGlassPalette",
         "mapTermTheme"
       ],
       "children": [
+        {
+          "id": "tmux-web/static/js/terminal/theme-mapper.js:isSmokyGlassTheme",
+          "name": "isSmokyGlassTheme",
+          "type": "function",
+          "path": "tmux-web/static/js/terminal/theme-mapper.js",
+          "line": 14,
+          "signature": "isSmokyGlassTheme(theme)",
+          "exports": [
+            "isSmokyGlassTheme"
+          ]
+        },
+        {
+          "id": "tmux-web/static/js/terminal/theme-mapper.js:applyTuiGlassPalette",
+          "name": "applyTuiGlassPalette",
+          "type": "function",
+          "path": "tmux-web/static/js/terminal/theme-mapper.js",
+          "line": 22,
+          "signature": "applyTuiGlassPalette(term, theme)",
+          "docComment": "TUI-вкладки исторически держат свою палитру между сменами темы.\nПодменяем её только на время «Дымчатого стекла» и возвращаем при выходе.",
+          "exports": [
+            "applyTuiGlassPalette"
+          ]
+        },
         {
           "id": "tmux-web/static/js/terminal/theme-mapper.js:mapTermTheme",
           "name": "mapTermTheme",
           "type": "function",
           "path": "tmux-web/static/js/terminal/theme-mapper.js",
-          "line": 16,
+          "line": 38,
           "signature": "mapTermTheme(t)",
           "docComment": "Маппит нашу TermColors-палитру в xterm.js ITheme.\nВозвращает новый объект, безопасно присваиваемый в term.options.theme.",
           "exports": [
             "mapTermTheme"
           ]
+        },
+        {
+          "id": "tmux-web/static/js/terminal/theme-mapper.js:tuiPalettesBeforeGlass",
+          "name": "tuiPalettesBeforeGlass",
+          "type": "variable",
+          "path": "tmux-web/static/js/terminal/theme-mapper.js",
+          "line": 12,
+          "exports": []
         }
       ]
     },
@@ -31719,7 +32335,7 @@
           "name": "initTerminal",
           "type": "function",
           "path": "tmux-web/static/js/terminal/xterm.js",
-          "line": 33,
+          "line": 36,
           "signature": "initTerminal(termTheme)",
           "docComment": "Инициализация xterm.js Terminal.",
           "exports": [
@@ -31731,7 +32347,7 @@
           "name": "sendResize",
           "type": "function",
           "path": "tmux-web/static/js/terminal/xterm.js",
-          "line": 113,
+          "line": 125,
           "signature": "sendResize(cols, rows)",
           "exports": [
             "sendResize"
@@ -31742,7 +32358,7 @@
           "name": "scheduleResizeFromTerm",
           "type": "function",
           "path": "tmux-web/static/js/terminal/xterm.js",
-          "line": 125,
+          "line": 137,
           "signature": "scheduleResizeFromTerm()",
           "exports": [
             "scheduleResizeFromTerm"
@@ -31753,7 +32369,7 @@
           "name": "setStatus",
           "type": "function",
           "path": "tmux-web/static/js/terminal/xterm.js",
-          "line": 134,
+          "line": 146,
           "signature": "setStatus(kind, text)",
           "exports": [
             "setStatus"
@@ -31764,7 +32380,7 @@
           "name": "showPlaceholder",
           "type": "function",
           "path": "tmux-web/static/js/terminal/xterm.js",
-          "line": 143,
+          "line": 155,
           "signature": "showPlaceholder(visible)",
           "exports": [
             "showPlaceholder"
@@ -31808,7 +32424,7 @@
           "name": "switchTheme",
           "type": "function",
           "path": "tmux-web/static/js/themes/api.js",
-          "line": 50,
+          "line": 58,
           "signature": "switchTheme(id)",
           "exports": [
             "switchTheme"
@@ -31819,7 +32435,7 @@
           "name": "loadActiveThemeOrNull",
           "type": "function",
           "path": "tmux-web/static/js/themes/api.js",
-          "line": 74,
+          "line": 82,
           "signature": "loadActiveThemeOrNull()",
           "exports": [
             "loadActiveThemeOrNull"
@@ -31830,7 +32446,7 @@
           "name": "normalizeHex",
           "type": "function",
           "path": "tmux-web/static/js/themes/api.js",
-          "line": 134,
+          "line": 142,
           "signature": "normalizeHex(value, fallback)",
           "exports": [
             "normalizeHex"
@@ -31841,7 +32457,7 @@
           "name": "cloneThemeColors",
           "type": "function",
           "path": "tmux-web/static/js/themes/api.js",
-          "line": 141,
+          "line": 149,
           "signature": "cloneThemeColors(theme)",
           "exports": [
             "cloneThemeColors"
@@ -31852,7 +32468,7 @@
           "name": "validateDraft",
           "type": "function",
           "path": "tmux-web/static/js/themes/api.js",
-          "line": 155,
+          "line": 163,
           "signature": "validateDraft(draft)",
           "exports": [
             "validateDraft"
@@ -31863,7 +32479,7 @@
           "name": "buildThemePayload",
           "type": "function",
           "path": "tmux-web/static/js/themes/api.js",
-          "line": 173,
+          "line": 181,
           "signature": "buildThemePayload(draft, isEdit)",
           "exports": [
             "buildThemePayload"
@@ -31874,7 +32490,7 @@
           "name": "THEME_UI_KEYS",
           "type": "variable",
           "path": "tmux-web/static/js/themes/api.js",
-          "line": 90,
+          "line": 98,
           "exports": [
             "THEME_UI_KEYS"
           ]
@@ -31884,7 +32500,7 @@
           "name": "THEME_TERM_BASE_KEYS",
           "type": "variable",
           "path": "tmux-web/static/js/themes/api.js",
-          "line": 104,
+          "line": 112,
           "exports": [
             "THEME_TERM_BASE_KEYS"
           ]
@@ -31894,7 +32510,7 @@
           "name": "THEME_TERM_ANSI_KEYS",
           "type": "variable",
           "path": "tmux-web/static/js/themes/api.js",
-          "line": 111,
+          "line": 119,
           "exports": [
             "THEME_TERM_ANSI_KEYS"
           ]
@@ -31904,7 +32520,7 @@
           "name": "THEME_TERM_KEYS",
           "type": "variable",
           "path": "tmux-web/static/js/themes/api.js",
-          "line": 130,
+          "line": 138,
           "exports": [
             "THEME_TERM_KEYS"
           ]
@@ -31914,7 +32530,7 @@
           "name": "HEX_COLOR_RE",
           "type": "variable",
           "path": "tmux-web/static/js/themes/api.js",
-          "line": 132,
+          "line": 140,
           "exports": [
             "HEX_COLOR_RE"
           ]
@@ -44083,7 +44699,7 @@
           "name": "isDataAllowlisted",
           "type": "function",
           "path": "tmux-web/static/sw.js",
-          "line": 233,
+          "line": 237,
           "signature": "isDataAllowlisted(path)",
           "exports": []
         },
@@ -44092,7 +44708,7 @@
           "name": "isStaticAsset",
           "type": "function",
           "path": "tmux-web/static/sw.js",
-          "line": 239,
+          "line": 243,
           "signature": "isStaticAsset(path)",
           "exports": []
         },
@@ -44101,7 +44717,7 @@
           "name": "navigationStrategy",
           "type": "function",
           "path": "tmux-web/static/sw.js",
-          "line": 258,
+          "line": 262,
           "signature": "navigationStrategy(request)",
           "docComment": "Навигация: пытаемся сеть, при ошибке отдаём закэшированный '/'.\nСвежий ответ кладём в SHELL_CACHE под ключ '/' (app-shell обновляется).",
           "exports": []
@@ -44111,7 +44727,7 @@
           "name": "staleWhileRevalidate",
           "type": "function",
           "path": "tmux-web/static/sw.js",
-          "line": 278,
+          "line": 282,
           "signature": "staleWhileRevalidate(request)",
           "docComment": "Stale-while-revalidate: мгновенно отдаём из кэша (если есть) и параллельно\nобновляем кэш свежим ответом из сети. Если кэша нет — ждём сеть.",
           "exports": []
@@ -44121,7 +44737,7 @@
           "name": "networkFirstData",
           "type": "function",
           "path": "tmux-web/static/sw.js",
-          "line": 306,
+          "line": 310,
           "signature": "networkFirstData(request)",
           "docComment": "Network-first для read-only data: свежий ответ кэшируем и отдаём; при\nсетевой ошибке — отдаём последнюю закэшированную версию (офлайн-чтение).",
           "exports": []
@@ -44131,7 +44747,7 @@
           "name": "dataCacheName",
           "type": "function",
           "path": "tmux-web/static/sw.js",
-          "line": 328,
+          "line": 332,
           "signature": "dataCacheName()",
           "docComment": "Имя data-кэша. В remote-mode желательно партиционировать кэш по короткому\nхэшу Bearer-токена, чтобы данные одного сервера не утекали в другой.\nTODO(Фаза 5/remote): SW не имеет прямого доступа к токену (он в памяти\nклиента) — пробросить хэш через postMessage из bootstrap при регистрации\nи хранить в self. Пока используем единый DATA_CACHE (локальный режим).",
           "exports": []
@@ -44141,7 +44757,7 @@
           "name": "CACHE_VERSION",
           "type": "variable",
           "path": "tmux-web/static/sw.js",
-          "line": 93,
+          "line": 94,
           "exports": []
         },
         {
@@ -44149,7 +44765,7 @@
           "name": "SHELL_CACHE",
           "type": "variable",
           "path": "tmux-web/static/sw.js",
-          "line": 94,
+          "line": 95,
           "exports": []
         },
         {
@@ -44157,7 +44773,7 @@
           "name": "RUNTIME_CACHE",
           "type": "variable",
           "path": "tmux-web/static/sw.js",
-          "line": 95,
+          "line": 96,
           "exports": []
         },
         {
@@ -44165,7 +44781,7 @@
           "name": "DATA_CACHE",
           "type": "variable",
           "path": "tmux-web/static/sw.js",
-          "line": 96,
+          "line": 97,
           "exports": []
         },
         {
@@ -44173,7 +44789,7 @@
           "name": "CACHE_PREFIX",
           "type": "variable",
           "path": "tmux-web/static/sw.js",
-          "line": 100,
+          "line": 101,
           "exports": []
         },
         {
@@ -44181,7 +44797,7 @@
           "name": "SHELL_ASSETS",
           "type": "variable",
           "path": "tmux-web/static/sw.js",
-          "line": 108,
+          "line": 109,
           "exports": []
         },
         {
@@ -44189,7 +44805,7 @@
           "name": "DATA_ALLOWLIST",
           "type": "variable",
           "path": "tmux-web/static/sw.js",
-          "line": 135,
+          "line": 136,
           "exports": []
         },
         {
@@ -44197,7 +44813,7 @@
           "name": "CURRENT_CACHES",
           "type": "variable",
           "path": "tmux-web/static/sw.js",
-          "line": 162,
+          "line": 163,
           "exports": []
         }
       ]

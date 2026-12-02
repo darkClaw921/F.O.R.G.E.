@@ -236,8 +236,16 @@ pub(super) struct Capture {
 impl Capture {
     async fn command(&self, args: &[&str]) -> Result<String> {
         let mut cmd = Command::new("tmux");
+        // Native prompt cursors/borders must survive Finder's missing locale.
+        cmd.arg("-u");
         if let Some(socket) = &self.socket {
             cmd.arg("-S").arg(socket).args(["-f", "/dev/null"]);
+        }
+        // Exercise the real private-socket capture under a graphical host's
+        // non-UTF8 environment, without changing process-global test state.
+        #[cfg(test)]
+        if self.socket.is_some() {
+            cmd.env_remove("LANG").env_remove("LC_CTYPE").env("LC_ALL", "C");
         }
         cmd.args(args).kill_on_drop(true);
         let out = tokio::time::timeout(Duration::from_secs(3), cmd.output())

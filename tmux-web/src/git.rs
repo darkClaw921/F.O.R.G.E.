@@ -106,10 +106,9 @@ const FIELD_SEP: char = '\u{1f}';
 
 /// Возвращает список коммитов git-корня, в котором лежит `cwd`.
 ///
-/// Корень определяется через [`crate::paths::resolve_root`] (поднимается по
-/// `ancestors()` до первой папки с маркером `.beads/`/`.git/`), и `git log`
-/// запускается с `current_dir(root)`. Это согласовано с тем, как
-/// `tasks::list_tasks` находит `.beads/`.
+/// `git log` запускается непосредственно в `cwd`; сам Git находит ближайший
+/// репозиторий, включая `.git`-файл linked worktree. Маркеры `.beads/` не
+/// участвуют: родительский task-store не должен подменять Git-репозиторий.
 ///
 /// # Параметры
 /// - `cwd` — рабочая директория сессии (или значение `?path=`). Корень
@@ -140,7 +139,7 @@ pub async fn list_commits(
     since_unix: Option<i64>,
     until_unix: Option<i64>,
 ) -> anyhow::Result<Vec<Commit>> {
-    let root = crate::paths::resolve_root(cwd);
+    let root = cwd;
 
     let mut args: Vec<String> = vec![
         "log".to_string(),
@@ -159,7 +158,7 @@ pub async fn list_commits(
 
     let output = match Command::new("git")
         .args(&args)
-        .current_dir(&root)
+        .current_dir(root)
         .output()
         .await
     {
@@ -250,7 +249,7 @@ pub fn is_valid_hash(h: &str) -> bool {
 ///
 /// # Реализация (двухвызовный вариант)
 /// Для надёжного парсинга используются два независимых вызова `git show` в
-/// `current_dir(resolve_root(cwd))`:
+/// `current_dir(cwd)` с обычным поиском репозитория самим Git:
 /// 1. `git show --no-patch --format=%H%x1f%ct%x1f%an%x1f%s%x1f%b <hash>` —
 ///    отдаёт ровно одну строку-запись с метаданными (hash/ts/author/subject)
 ///    и телом (`%b`, может быть многострочным). Парсится [`parse_meta`].
@@ -264,8 +263,8 @@ pub fn is_valid_hash(h: &str) -> bool {
 /// нужна эвристика «где кончается body и начинаются файлы».
 ///
 /// # Параметры
-/// - `cwd` — рабочая директория сессии; git-корень ищется вверх через
-///   [`crate::paths::resolve_root`] (как в [`list_commits`]).
+/// - `cwd` — рабочая директория сессии; ближайший репозиторий находит сам
+///   Git, независимо от расположения `.beads/` (как в [`list_commits`]).
 /// - `hash` — SHA коммита (полный или сокращённый префикс).
 ///
 /// # Возврат
@@ -280,7 +279,7 @@ pub async fn commit_detail(cwd: &Path, hash: &str) -> anyhow::Result<Option<Comm
         return Ok(None);
     }
 
-    let root = crate::paths::resolve_root(cwd);
+    let root = cwd;
 
     // (1) Мета + body одной записью.
     let meta_out = match Command::new("git")
@@ -290,7 +289,7 @@ pub async fn commit_detail(cwd: &Path, hash: &str) -> anyhow::Result<Option<Comm
             "--format=%H%x1f%ct%x1f%an%x1f%s%x1f%b",
             hash,
         ])
-        .current_dir(&root)
+        .current_dir(root)
         .output()
         .await
     {
@@ -319,7 +318,7 @@ pub async fn commit_detail(cwd: &Path, hash: &str) -> anyhow::Result<Option<Comm
     // (2) Изменённые файлы (пустой --format= → только name-status строки).
     let files_out = match Command::new("git")
         .args(["show", "--name-status", "--format=", hash])
-        .current_dir(&root)
+        .current_dir(root)
         .output()
         .await
     {
@@ -423,6 +422,81 @@ fn parse_name_status(stdout: &str) -> Vec<FileChange> {
 mod tests {
     use super::*;
 
+    fn fixture_repository(parent: &Path) -> std::path::PathBuf {
+        let repo = parent.join("repo");
+        let metadata = repo.join(".git");
+        for path in ["objects/4b", "objects/62", "refs/heads"] {
+            std::fs::create_dir_all(metadata.join(path)).unwrap();
+        }
+        std::fs::write(metadata.join("HEAD"), "ref: refs/heads/main\n").unwrap();
+        std::fs::write(
+            metadata.join("config"),
+            "[core]\nrepositoryformatversion = 0\nbare = false\n",
+        )
+        .unwrap();
+        std::fs::write(
+            metadata.join("refs/heads/main"),
+            "6202054ea06e6e4cba56f8f8b4ec4b535af245cd\n",
+        )
+        .unwrap();
+        // Precomputed loose objects: empty tree and a fixed synthetic commit.
+        // No index, user identity configuration or Git write commands are used.
+        std::fs::write(
+            metadata.join("objects/4b/825dc642cb6eb9a060e54bf8d69288fbee4904"),
+            [120, 156, 43, 41, 74, 77, 85, 48, 96, 0, 0, 10, 44, 2, 1],
+        )
+        .unwrap();
+        std::fs::write(
+            metadata.join("objects/62/02054ea06e6e4cba56f8f8b4ec4b535af245cd"),
+            [
+                120, 156, 157, 141, 75, 10, 2, 49, 16, 5, 93, 231, 20, 189, 23, 36, 19, 50, 49, 1,
+                17, 87, 222, 35, 157, 116, 152, 134, 137, 145, 216, 35, 227, 237, 197, 223, 5, 124,
+                139, 162, 54, 197, 75, 173, 86, 22, 24, 188, 217, 72, 39, 2, 139, 222, 140, 57, 57,
+                107, 18, 58, 194, 16, 181, 211, 52, 90, 44, 62, 187, 96, 188, 47, 72, 100, 131,
+                182, 42, 46, 50, 181, 14, 103, 94, 101, 233, 4, 135, 242, 145, 19, 173, 177, 94,
+                103, 218, 241, 229, 30, 103, 206, 71, 24, 246, 250, 59, 216, 190, 168, 210, 251,
+                82, 232, 175, 88, 253, 154, 137, 111, 210, 250, 67, 61, 1, 1, 129, 60, 239,
+            ],
+        )
+        .unwrap();
+        repo
+    }
+
+    #[tokio::test]
+    async fn git_history_ignores_ancestor_beads_and_supports_git_file() {
+        let temp = tempfile::tempdir().unwrap();
+        std::fs::create_dir(temp.path().join(".beads")).unwrap();
+        let repo = fixture_repository(temp.path());
+        let nested = repo.join("src/nested");
+        std::fs::create_dir_all(&nested).unwrap();
+        let hash = "6202054ea06e6e4cba56f8f8b4ec4b535af245cd";
+        let commits = list_commits(&nested, None, None).await.unwrap();
+        assert_eq!(commits.len(), 1);
+        assert_eq!(commits[0].hash, hash);
+        assert_eq!(commits[0].ts, 1_700_000_000);
+        assert_eq!(
+            commit_detail(&nested, hash).await.unwrap().unwrap().subject,
+            "Fixture history"
+        );
+        assert!(list_commits(&nested, Some(1_700_000_001), None)
+            .await
+            .unwrap()
+            .is_empty());
+        std::fs::rename(repo.join(".git"), repo.join(".actualgit")).unwrap();
+        std::fs::write(repo.join(".git"), "gitdir: .actualgit\n").unwrap();
+        assert_eq!(list_commits(&nested, None, None).await.unwrap().len(), 1);
+        assert!(commit_detail(&nested, hash).await.unwrap().is_some());
+    }
+
+    #[tokio::test]
+    async fn git_history_nonrepo_and_missing_path_stay_empty() {
+        let temp = tempfile::tempdir().unwrap();
+        for cwd in [temp.path().to_path_buf(), temp.path().join("absent")] {
+            assert!(list_commits(&cwd, None, None).await.unwrap().is_empty());
+            assert!(commit_detail(&cwd, "1234abcd").await.unwrap().is_none());
+        }
+    }
+
     #[test]
     fn parses_well_formed_lines() {
         let stdout = "abc123\u{1f}1700000000\u{1f}Jane Doe\u{1f}Fix the bug\n\
@@ -524,8 +598,7 @@ mod tests {
 
     #[test]
     fn parse_meta_preserves_multiline_body() {
-        let stdout =
-            "h1\u{1f}10\u{1f}A\u{1f}subj\u{1f}line one\nline two\n\nline four\n";
+        let stdout = "h1\u{1f}10\u{1f}A\u{1f}subj\u{1f}line one\nline two\n\nline four\n";
         let (_, _, _, subject, body) = parse_meta(stdout).unwrap();
         assert_eq!(subject, "subj");
         // Многострочное тело сохраняется целиком (хвостовой \n обрезан).

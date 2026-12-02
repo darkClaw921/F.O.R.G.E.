@@ -76,6 +76,7 @@ pub fn build_daemon_args(port: u16, opts: &cli::RunOptions) -> Vec<String> {
     // Тот же класс ошибки для личного трекера: `devforge start --tracker` без
     // этой строки поднял бы демон без роутов `/api/tracker/*`, и вкладка «Мои
     // задачи» просто не появилась бы — без единого объяснения в логе.
+    if opts.sites { args.push("--sites".to_string()); }
     if opts.tracker {
         args.push("--tracker".to_string());
     }
@@ -555,6 +556,7 @@ mod tests {
             bitrix: true,
             meet: true,
             tracker: true,
+            sites: true,
             port: 9000,
         };
         let args = build_daemon_args(opts.port, &opts);
@@ -568,6 +570,7 @@ mod tests {
             "--bitrix",
             "--meet",
             "--tracker",
+            "--sites",
         ] {
             assert!(args.iter().any(|a| a == expected), "{expected} потерян: {args:?}");
         }

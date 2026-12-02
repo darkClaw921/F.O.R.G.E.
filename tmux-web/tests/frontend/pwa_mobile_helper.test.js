@@ -92,10 +92,9 @@ function makeUpdateBadge() {
     };
 }
 
-/** Feature-guard предикаты (mobile.js строки 126, 71, 189). */
+/** Feature-guard предикаты оставшихся мобильных возможностей. */
 function badgeSupported(navigator) { return 'setAppBadge' in navigator; }
 function vvSupported(window) { return !!window.visualViewport; }
-function wakeLockSupported(navigator) { return 'wakeLock' in navigator; }
 
 /** Реплика safe() (mobile.js строки 54-60): глушит ошибку, не пробрасывает. */
 function makeSafe(warns) {
@@ -125,7 +124,6 @@ function fakeNavigator(opts) {
     if (opts.hasClearAppBadge) {
         nav.clearAppBadge = () => { log.push({ fn: 'clearAppBadge', arg: undefined }); };
     }
-    if (opts.hasWakeLock) nav.wakeLock = {};
     return nav;
 }
 
@@ -269,21 +267,6 @@ group('feature-guard vvSupported: нет visualViewport → false', () => {
 
 group('feature-guard vvSupported: есть visualViewport → true', () => {
     assert('window c visualViewport → true', vvSupported({ visualViewport: { height: 500 } }) === true);
-});
-
-group('feature-guard wakeLockSupported: нет wakeLock → false', () => {
-    assert('navigator без wakeLock → false', wakeLockSupported(fakeNavigator({})) === false);
-    // initWakeLock early-return.
-    let threw = false;
-    try {
-        const nav = fakeNavigator({});
-        if (!wakeLockSupported(nav)) { /* return — кнопка не создаётся */ }
-    } catch (_) { threw = true; }
-    assert('early-return не бросает', !threw);
-});
-
-group('feature-guard wakeLockSupported: есть wakeLock → true', () => {
-    assert('navigator c wakeLock → true', wakeLockSupported(fakeNavigator({ hasWakeLock: true })) === true);
 });
 
 group('safe(): одна фича бросает — остальные инициализируются', () => {

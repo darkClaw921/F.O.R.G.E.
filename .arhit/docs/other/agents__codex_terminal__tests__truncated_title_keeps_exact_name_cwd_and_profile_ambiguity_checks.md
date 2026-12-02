@@ -1,0 +1,3 @@
+# agents::codex_terminal::tests::truncated_title_keeps_exact_name_cwd_and_profile_ambiguity_checks
+
+Integration-level unit regression builds two temporary native SQLite profiles with identical thread IDs/names/cwds and an ephemeral pane carrying the observed truncated QA title. One profile produces the exact native ID. Two matching profiles are rejected; a different native name with matching cwd is rejected; a different canonical cwd with matching displayed project prefix is rejected; duplicate native sessions with the same exact name and cwd inside one profile are also rejected. No process ownership or public inventory rules are relaxed. Together with runtime.rs TTY validation this prevents the truncation fix becoming cwd-only matching.

@@ -624,3 +624,7 @@ export const $trkMsClose = document.getElementById('trk-ms-close');
 export const $trkMsCancel = document.getElementById('trk-ms-cancel');
 export const $trkMsDelete = document.getElementById('trk-ms-delete');
 export const $trkMsOk = document.getElementById('trk-ms-ok');
+
+// Optional managed site preview plugin.
+export const $sitesToggle = document.getElementById('sites-toggle');
+export const $sitesView = document.getElementById('sites-view');

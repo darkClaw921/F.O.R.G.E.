@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-10-29T09:37:39.059Z",
+  "generatedAt": "2026-12-02T14:07:04.203Z",
   "dependencies": [
     {
       "from": "tmux-web/static/command-dock.js",
@@ -35407,6 +35407,12 @@
     },
     {
       "from": "tmux-web/static/js/core/bootstrap.js",
+      "to": "tmux-web/static/js/terminal/site-links.js",
+      "type": "import",
+      "toElement": "initSitesGate"
+    },
+    {
+      "from": "tmux-web/static/js/core/bootstrap.js",
       "to": "tmux-web/static/js/tracker/gate.js",
       "type": "import",
       "toElement": "initTrackerGate"
@@ -35784,6 +35790,34 @@
       "to": "tmux-web/static/js/core/bootstrap.js",
       "type": "call",
       "fromElement": "bootstrap",
+      "toElement": "document.getElementById"
+    },
+    {
+      "from": "tmux-web/static/js/core/bootstrap.js",
+      "to": "tmux-web/static/js/core/bootstrap.js",
+      "type": "call",
+      "fromElement": "bootstrap",
+      "toElement": "sitesToggle.addEventListener"
+    },
+    {
+      "from": "tmux-web/static/js/core/bootstrap.js",
+      "to": "tmux-web/static/js/core/bootstrap.js",
+      "type": "call",
+      "fromElement": "bootstrap",
+      "toElement": "switchTab"
+    },
+    {
+      "from": "tmux-web/static/js/core/bootstrap.js",
+      "to": "tmux-web/static/js/core/bootstrap.js",
+      "type": "call",
+      "fromElement": "bootstrap",
+      "toElement": "initSitesGate"
+    },
+    {
+      "from": "tmux-web/static/js/core/bootstrap.js",
+      "to": "tmux-web/static/js/core/bootstrap.js",
+      "type": "call",
+      "fromElement": "bootstrap",
       "toElement": "switchTab"
     },
     {
@@ -35939,6 +35973,13 @@
       "type": "call",
       "fromElement": "bootstrap",
       "toElement": "fetchRemoteServers"
+    },
+    {
+      "from": "tmux-web/static/js/core/bootstrap.js",
+      "to": "tmux-web/static/js/core/bootstrap.js",
+      "type": "call",
+      "fromElement": "bootstrap",
+      "toElement": "initSitesGate"
     },
     {
       "from": "tmux-web/static/js/core/bootstrap.js",
@@ -36338,6 +36379,18 @@
       "type": "call",
       "fromElement": "bootstrap",
       "toElement": "window.dispatchEvent"
+    },
+    {
+      "from": "tmux-web/static/js/core/dom.js",
+      "to": "tmux-web/static/js/core/dom.js",
+      "type": "call",
+      "toElement": "document.getElementById"
+    },
+    {
+      "from": "tmux-web/static/js/core/dom.js",
+      "to": "tmux-web/static/js/core/dom.js",
+      "type": "call",
+      "toElement": "document.getElementById"
     },
     {
       "from": "tmux-web/static/js/core/dom.js",
@@ -59889,13 +59942,6 @@
       "from": "tmux-web/static/js/pwa/mobile.js",
       "to": "tmux-web/static/js/pwa/mobile.js",
       "type": "call",
-      "fromElement": "initMobile",
-      "toElement": "safe"
-    },
-    {
-      "from": "tmux-web/static/js/pwa/mobile.js",
-      "to": "tmux-web/static/js/pwa/mobile.js",
-      "type": "call",
       "fromElement": "safe",
       "toElement": "fn"
     },
@@ -60101,132 +60147,6 @@
       "type": "call",
       "fromElement": "updateBadge",
       "toElement": "navigator.setAppBadge"
-    },
-    {
-      "from": "tmux-web/static/js/pwa/mobile.js",
-      "to": "tmux-web/static/js/pwa/mobile.js",
-      "type": "call",
-      "fromElement": "initWakeLock",
-      "toElement": "document.getElementById"
-    },
-    {
-      "from": "tmux-web/static/js/pwa/mobile.js",
-      "to": "tmux-web/static/js/pwa/mobile.js",
-      "type": "call",
-      "fromElement": "initWakeLock",
-      "toElement": "document.getElementById"
-    },
-    {
-      "from": "tmux-web/static/js/pwa/mobile.js",
-      "to": "tmux-web/static/js/pwa/mobile.js",
-      "type": "call",
-      "fromElement": "initWakeLock",
-      "toElement": "document.createElement"
-    },
-    {
-      "from": "tmux-web/static/js/pwa/mobile.js",
-      "to": "tmux-web/static/js/pwa/mobile.js",
-      "type": "call",
-      "fromElement": "initWakeLock",
-      "toElement": "btn.setAttribute"
-    },
-    {
-      "from": "tmux-web/static/js/pwa/mobile.js",
-      "to": "tmux-web/static/js/pwa/mobile.js",
-      "type": "call",
-      "fromElement": "initWakeLock",
-      "toElement": "btn.setAttribute"
-    },
-    {
-      "from": "tmux-web/static/js/pwa/mobile.js",
-      "to": "tmux-web/static/js/pwa/mobile.js",
-      "type": "call",
-      "fromElement": "initWakeLock",
-      "toElement": "bar.appendChild"
-    },
-    {
-      "from": "tmux-web/static/js/pwa/mobile.js",
-      "to": "tmux-web/static/js/pwa/mobile.js",
-      "type": "call",
-      "fromElement": "initWakeLock",
-      "toElement": "btn.classList.toggle"
-    },
-    {
-      "from": "tmux-web/static/js/pwa/mobile.js",
-      "to": "tmux-web/static/js/pwa/mobile.js",
-      "type": "call",
-      "fromElement": "initWakeLock",
-      "toElement": "btn.setAttribute"
-    },
-    {
-      "from": "tmux-web/static/js/pwa/mobile.js",
-      "to": "tmux-web/static/js/pwa/mobile.js",
-      "type": "call",
-      "fromElement": "initWakeLock",
-      "toElement": "btn.addEventListener"
-    },
-    {
-      "from": "tmux-web/static/js/pwa/mobile.js",
-      "to": "tmux-web/static/js/pwa/mobile.js",
-      "type": "call",
-      "fromElement": "initWakeLock",
-      "toElement": "reflect"
-    },
-    {
-      "from": "tmux-web/static/js/pwa/mobile.js",
-      "to": "tmux-web/static/js/pwa/mobile.js",
-      "type": "call",
-      "fromElement": "initWakeLock",
-      "toElement": "acquireWakeLock"
-    },
-    {
-      "from": "tmux-web/static/js/pwa/mobile.js",
-      "to": "tmux-web/static/js/pwa/mobile.js",
-      "type": "call",
-      "fromElement": "initWakeLock",
-      "toElement": "releaseWakeLock"
-    },
-    {
-      "from": "tmux-web/static/js/pwa/mobile.js",
-      "to": "tmux-web/static/js/pwa/mobile.js",
-      "type": "call",
-      "fromElement": "initWakeLock",
-      "toElement": "document.addEventListener"
-    },
-    {
-      "from": "tmux-web/static/js/pwa/mobile.js",
-      "to": "tmux-web/static/js/pwa/mobile.js",
-      "type": "call",
-      "fromElement": "initWakeLock",
-      "toElement": "acquireWakeLock"
-    },
-    {
-      "from": "tmux-web/static/js/pwa/mobile.js",
-      "to": "tmux-web/static/js/pwa/mobile.js",
-      "type": "call",
-      "fromElement": "acquireWakeLock",
-      "toElement": "navigator.wakeLock.request"
-    },
-    {
-      "from": "tmux-web/static/js/pwa/mobile.js",
-      "to": "tmux-web/static/js/pwa/mobile.js",
-      "type": "call",
-      "fromElement": "acquireWakeLock",
-      "toElement": "wakeLock.addEventListener"
-    },
-    {
-      "from": "tmux-web/static/js/pwa/mobile.js",
-      "to": "tmux-web/static/js/pwa/mobile.js",
-      "type": "call",
-      "fromElement": "acquireWakeLock",
-      "toElement": "console.warn"
-    },
-    {
-      "from": "tmux-web/static/js/pwa/mobile.js",
-      "to": "tmux-web/static/js/pwa/mobile.js",
-      "type": "call",
-      "fromElement": "releaseWakeLock",
-      "toElement": "wakeLock.release"
     },
     {
       "from": "tmux-web/static/js/pwa/mobile.js",
@@ -78129,6 +78049,5119 @@
       "toElement": "li.classList.add"
     },
     {
+      "from": "tmux-web/static/js/sites/address.js",
+      "to": "tmux-web/static/js/sites/model.js",
+      "type": "import",
+      "toElement": "siteUrl"
+    },
+    {
+      "from": "tmux-web/static/js/sites/address.js",
+      "to": "tmux-web/static/js/sites/address.js",
+      "type": "call",
+      "fromElement": "submitSiteAddress",
+      "toElement": "siteUrl"
+    },
+    {
+      "from": "tmux-web/static/js/sites/address.js",
+      "to": "tmux-web/static/js/sites/address.js",
+      "type": "call",
+      "fromElement": "submitSiteAddress",
+      "toElement": "hasPreview"
+    },
+    {
+      "from": "tmux-web/static/js/sites/address.js",
+      "to": "tmux-web/static/js/sites/address.js",
+      "type": "call",
+      "fromElement": "submitSiteAddress",
+      "toElement": "navigate"
+    },
+    {
+      "from": "tmux-web/static/js/sites/address.js",
+      "to": "tmux-web/static/js/sites/address.js",
+      "type": "call",
+      "fromElement": "submitSiteAddress",
+      "toElement": "getContext"
+    },
+    {
+      "from": "tmux-web/static/js/sites/address.js",
+      "to": "tmux-web/static/js/sites/address.js",
+      "type": "call",
+      "fromElement": "submitSiteAddress",
+      "toElement": "chooseContext"
+    },
+    {
+      "from": "tmux-web/static/js/sites/address.js",
+      "to": "tmux-web/static/js/sites/address.js",
+      "type": "call",
+      "fromElement": "submitSiteAddress",
+      "toElement": "open"
+    },
+    {
+      "from": "tmux-web/static/js/sites/api.js",
+      "to": "tmux-web/static/js/core/api.js",
+      "type": "import",
+      "toElement": "apiFetch"
+    },
+    {
+      "from": "tmux-web/static/js/sites/api.js",
+      "to": "tmux-web/static/js/core/api.js",
+      "type": "import",
+      "toElement": "withServerParam"
+    },
+    {
+      "from": "tmux-web/static/js/sites/api.js",
+      "to": "tmux-web/static/js/core/api.js",
+      "type": "import",
+      "toElement": "parseGlobalId"
+    },
+    {
+      "from": "tmux-web/static/js/sites/api.js",
+      "to": "tmux-web/static/js/sites/api.js",
+      "type": "call",
+      "fromElement": "request",
+      "toElement": "apiFetch"
+    },
+    {
+      "from": "tmux-web/static/js/sites/api.js",
+      "to": "tmux-web/static/js/sites/api.js",
+      "type": "call",
+      "fromElement": "request",
+      "toElement": "withServerParam"
+    },
+    {
+      "from": "tmux-web/static/js/sites/api.js",
+      "to": "tmux-web/static/js/sites/api.js",
+      "type": "call",
+      "fromElement": "request",
+      "toElement": "JSON.stringify"
+    },
+    {
+      "from": "tmux-web/static/js/sites/api.js",
+      "to": "tmux-web/static/js/sites/api.js",
+      "type": "call",
+      "fromElement": "request",
+      "toElement": "response.text"
+    },
+    {
+      "from": "tmux-web/static/js/sites/api.js",
+      "to": "tmux-web/static/js/sites/api.js",
+      "type": "call",
+      "fromElement": "request",
+      "toElement": "JSON.parse"
+    },
+    {
+      "from": "tmux-web/static/js/sites/api.js",
+      "to": "tmux-web/static/js/sites/api.js",
+      "type": "call",
+      "fromElement": "getStatus",
+      "toElement": "request"
+    },
+    {
+      "from": "tmux-web/static/js/sites/api.js",
+      "to": "tmux-web/static/js/sites/api.js",
+      "type": "call",
+      "toElement": "request"
+    },
+    {
+      "from": "tmux-web/static/js/sites/api.js",
+      "to": "tmux-web/static/js/sites/api.js",
+      "type": "call",
+      "toElement": "request"
+    },
+    {
+      "from": "tmux-web/static/js/sites/api.js",
+      "to": "tmux-web/static/js/sites/api.js",
+      "type": "call",
+      "toElement": "request"
+    },
+    {
+      "from": "tmux-web/static/js/sites/api.js",
+      "to": "tmux-web/static/js/sites/api.js",
+      "type": "call",
+      "toElement": "encodeURIComponent"
+    },
+    {
+      "from": "tmux-web/static/js/sites/api.js",
+      "to": "tmux-web/static/js/sites/api.js",
+      "type": "call",
+      "toElement": "parseGlobalId"
+    },
+    {
+      "from": "tmux-web/static/js/sites/api.js",
+      "to": "tmux-web/static/js/sites/api.js",
+      "type": "call",
+      "toElement": "request"
+    },
+    {
+      "from": "tmux-web/static/js/sites/api.js",
+      "to": "tmux-web/static/js/sites/api.js",
+      "type": "call",
+      "toElement": "encodeURIComponent"
+    },
+    {
+      "from": "tmux-web/static/js/sites/api.js",
+      "to": "tmux-web/static/js/sites/api.js",
+      "type": "call",
+      "toElement": "parseGlobalId"
+    },
+    {
+      "from": "tmux-web/static/js/sites/api.js",
+      "to": "tmux-web/static/js/sites/api.js",
+      "type": "call",
+      "toElement": "request"
+    },
+    {
+      "from": "tmux-web/static/js/sites/api.js",
+      "to": "tmux-web/static/js/sites/api.js",
+      "type": "call",
+      "toElement": "encodeURIComponent"
+    },
+    {
+      "from": "tmux-web/static/js/sites/api.js",
+      "to": "tmux-web/static/js/sites/api.js",
+      "type": "call",
+      "toElement": "parseGlobalId"
+    },
+    {
+      "from": "tmux-web/static/js/sites/api.js",
+      "to": "tmux-web/static/js/sites/api.js",
+      "type": "call",
+      "toElement": "request"
+    },
+    {
+      "from": "tmux-web/static/js/sites/api.js",
+      "to": "tmux-web/static/js/sites/api.js",
+      "type": "call",
+      "toElement": "encodeURIComponent"
+    },
+    {
+      "from": "tmux-web/static/js/sites/api.js",
+      "to": "tmux-web/static/js/sites/api.js",
+      "type": "call",
+      "toElement": "parseGlobalId"
+    },
+    {
+      "from": "tmux-web/static/js/sites/api.js",
+      "to": "tmux-web/static/js/sites/api.js",
+      "type": "call",
+      "toElement": "request"
+    },
+    {
+      "from": "tmux-web/static/js/sites/frame.js",
+      "to": "tmux-web/static/js/sites/frame.js",
+      "type": "call",
+      "fromElement": "createFramePresenter",
+      "toElement": "document.createElement"
+    },
+    {
+      "from": "tmux-web/static/js/sites/frame.js",
+      "to": "tmux-web/static/js/sites/frame.js",
+      "type": "call",
+      "fromElement": "createFramePresenter",
+      "toElement": "isCurrent"
+    },
+    {
+      "from": "tmux-web/static/js/sites/frame.js",
+      "to": "tmux-web/static/js/sites/frame.js",
+      "type": "call",
+      "fromElement": "finish",
+      "toElement": "valid"
+    },
+    {
+      "from": "tmux-web/static/js/sites/frame.js",
+      "to": "tmux-web/static/js/sites/frame.js",
+      "type": "call",
+      "fromElement": "finish",
+      "toElement": "onError"
+    },
+    {
+      "from": "tmux-web/static/js/sites/frame.js",
+      "to": "tmux-web/static/js/sites/frame.js",
+      "type": "call",
+      "fromElement": "finish",
+      "toElement": "request.resolve"
+    },
+    {
+      "from": "tmux-web/static/js/sites/frame.js",
+      "to": "tmux-web/static/js/sites/frame.js",
+      "type": "call",
+      "fromElement": "finish",
+      "toElement": "run"
+    },
+    {
+      "from": "tmux-web/static/js/sites/frame.js",
+      "to": "tmux-web/static/js/sites/frame.js",
+      "type": "call",
+      "fromElement": "run",
+      "toElement": "valid"
+    },
+    {
+      "from": "tmux-web/static/js/sites/frame.js",
+      "to": "tmux-web/static/js/sites/frame.js",
+      "type": "call",
+      "fromElement": "run",
+      "toElement": "request.resolve"
+    },
+    {
+      "from": "tmux-web/static/js/sites/frame.js",
+      "to": "tmux-web/static/js/sites/frame.js",
+      "type": "call",
+      "fromElement": "run",
+      "toElement": "createImage"
+    },
+    {
+      "from": "tmux-web/static/js/sites/frame.js",
+      "to": "tmux-web/static/js/sites/frame.js",
+      "type": "call",
+      "fromElement": "run",
+      "toElement": "resolve"
+    },
+    {
+      "from": "tmux-web/static/js/sites/frame.js",
+      "to": "tmux-web/static/js/sites/frame.js",
+      "type": "call",
+      "fromElement": "run",
+      "toElement": "reject"
+    },
+    {
+      "from": "tmux-web/static/js/sites/frame.js",
+      "to": "tmux-web/static/js/sites/frame.js",
+      "type": "call",
+      "fromElement": "run",
+      "toElement": "decoder.decode"
+    },
+    {
+      "from": "tmux-web/static/js/sites/frame.js",
+      "to": "tmux-web/static/js/sites/frame.js",
+      "type": "call",
+      "fromElement": "run",
+      "toElement": "loaded.catch"
+    },
+    {
+      "from": "tmux-web/static/js/sites/frame.js",
+      "to": "tmux-web/static/js/sites/frame.js",
+      "type": "call",
+      "fromElement": "run",
+      "toElement": "Promise.resolve"
+    },
+    {
+      "from": "tmux-web/static/js/sites/frame.js",
+      "to": "tmux-web/static/js/sites/frame.js",
+      "type": "call",
+      "fromElement": "run",
+      "toElement": "valid"
+    },
+    {
+      "from": "tmux-web/static/js/sites/frame.js",
+      "to": "tmux-web/static/js/sites/frame.js",
+      "type": "call",
+      "fromElement": "run",
+      "toElement": "surface.getContext"
+    },
+    {
+      "from": "tmux-web/static/js/sites/frame.js",
+      "to": "tmux-web/static/js/sites/frame.js",
+      "type": "call",
+      "fromElement": "run",
+      "toElement": "context.drawImage"
+    },
+    {
+      "from": "tmux-web/static/js/sites/frame.js",
+      "to": "tmux-web/static/js/sites/frame.js",
+      "type": "call",
+      "fromElement": "run",
+      "toElement": "request.resolve"
+    },
+    {
+      "from": "tmux-web/static/js/sites/frame.js",
+      "to": "tmux-web/static/js/sites/frame.js",
+      "type": "call",
+      "fromElement": "run",
+      "toElement": "onFrame"
+    },
+    {
+      "from": "tmux-web/static/js/sites/frame.js",
+      "to": "tmux-web/static/js/sites/frame.js",
+      "type": "call",
+      "fromElement": "run",
+      "toElement": "finish"
+    },
+    {
+      "from": "tmux-web/static/js/sites/frame.js",
+      "to": "tmux-web/static/js/sites/frame.js",
+      "type": "call",
+      "fromElement": "run",
+      "toElement": "finish"
+    },
+    {
+      "from": "tmux-web/static/js/sites/frame.js",
+      "to": "tmux-web/static/js/sites/frame.js",
+      "type": "call",
+      "fromElement": "run",
+      "toElement": "finish"
+    },
+    {
+      "from": "tmux-web/static/js/sites/frame.js",
+      "to": "tmux-web/static/js/sites/frame.js",
+      "type": "call",
+      "fromElement": "clear",
+      "toElement": "pending.resolve"
+    },
+    {
+      "from": "tmux-web/static/js/sites/frame.js",
+      "to": "tmux-web/static/js/sites/frame.js",
+      "type": "call",
+      "fromElement": "clear",
+      "toElement": "request.resolve"
+    },
+    {
+      "from": "tmux-web/static/js/sites/frame.js",
+      "to": "tmux-web/static/js/sites/frame.js",
+      "type": "call",
+      "fromElement": "clear",
+      "toElement": "request.decoder.removeAttribute"
+    },
+    {
+      "from": "tmux-web/static/js/sites/frame.js",
+      "to": "tmux-web/static/js/sites/frame.js",
+      "type": "call",
+      "fromElement": "createFramePresenter",
+      "toElement": "Promise.resolve"
+    },
+    {
+      "from": "tmux-web/static/js/sites/frame.js",
+      "to": "tmux-web/static/js/sites/frame.js",
+      "type": "call",
+      "fromElement": "createFramePresenter",
+      "toElement": "pending.resolve"
+    },
+    {
+      "from": "tmux-web/static/js/sites/frame.js",
+      "to": "tmux-web/static/js/sites/frame.js",
+      "type": "call",
+      "fromElement": "createFramePresenter",
+      "toElement": "run"
+    },
+    {
+      "from": "tmux-web/static/js/sites/frame.js",
+      "to": "tmux-web/static/js/sites/frame.js",
+      "type": "call",
+      "fromElement": "createFramePresenter",
+      "toElement": "clear"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "import",
+      "toElement": "createSiteMotion"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "import",
+      "toElement": "resumeSitesVisibility"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/frame.js",
+      "type": "import",
+      "toElement": "createFramePresenter"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/address.js",
+      "type": "import",
+      "toElement": "submitSiteAddress"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/core/state.js",
+      "type": "import",
+      "toElement": "state"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/core/api.js",
+      "type": "import",
+      "toElement": "withServerParam"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/core/api.js",
+      "type": "import",
+      "toElement": "parseGlobalId"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/core/auth.js",
+      "type": "import",
+      "toElement": "withWsToken"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/model.js",
+      "type": "import",
+      "toElement": "EDIT_FIELDS"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/model.js",
+      "type": "import",
+      "toElement": "siteUrl"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/model.js",
+      "type": "import",
+      "toElement": "pagePoint"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/model.js",
+      "type": "import",
+      "toElement": "regionBetween"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/model.js",
+      "type": "import",
+      "toElement": "changeLabel"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/model.js",
+      "type": "import",
+      "toElement": "dirtyPreview"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/model.js",
+      "type": "import",
+      "toElement": "originLabel"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "node",
+      "toElement": "document.createElement"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "button",
+      "toElement": "node"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "button",
+      "toElement": "el.addEventListener"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "window.confirm"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "container.classList.add"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "node"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "tabs.setAttribute"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "node"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "node"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "address.setAttribute"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "button"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "navigateAction"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "button"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "navigateAction"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "button"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "navigateAction"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "button"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "addressForm.append"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "node"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "button"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "setMode"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "modeButtons.set"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "toolbar.append"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "button"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "act"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "button"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "act"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "button"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "confirm"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "act"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "toolbar.append"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "node"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "viewport.setAttribute"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "node"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "viewport.append"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "viewport.addEventListener"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "viewport.value.split"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "act"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "toolbar.append"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "node"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "toolbar.append"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "button"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "api.listHistory"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "local.origins.get"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "archive.replaceChildren"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "node"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "Array.isArray"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "node"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "item.append"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "node"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "node"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "originLabel"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "item.append"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "node"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "item.append"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "node"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "archive.append"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "archive.append"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "node"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "node"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "node"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "message.setAttribute"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "node"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "pending.append"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "node"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "button"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "navigateAction"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "node"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "node"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "node"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "node"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "stage.setAttribute"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "stage.setAttribute"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "node"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "image.setAttribute"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "image.setAttribute"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "node"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "node"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "node"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "dragBox.append"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "stage.append"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "canvas.append"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "node"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "motionStatus.setAttribute"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "motionStatus.setAttribute"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "createSiteMotion"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "createFramePresenter"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "motion.frame"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "clearTimeout"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "renderPreview"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "say"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "frameUnavailable"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "node"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "node"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "node"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "node"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "node"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "row.append"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "node"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "node"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "input.setAttribute"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "button"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "applyProperty"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "row.append"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "properties.append"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "fields.set"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "properties.addEventListener"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "event.preventDefault"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "node"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "node"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "node"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "comment.setAttribute"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "button"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "node"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "node"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "inspector.append"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "layout.append"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "container.replaceChildren"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "local.previews.get"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "local.comments.get"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "message.classList.toggle"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "stashComment",
+      "toElement": "local.comments.set"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "stashComment",
+      "toElement": "sessionStorage.setItem"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "remember",
+      "toElement": "local.previews.set"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "remember",
+      "toElement": "local.comments.has"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "remember",
+      "toElement": "local.comments.set"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "remember",
+      "toElement": "sessionStorage.getItem"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "remember",
+      "toElement": "local.comments.set"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "update",
+      "toElement": "local.previews.get"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "update",
+      "toElement": "framePresenter.clear"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "update",
+      "toElement": "remember"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "update",
+      "toElement": "motion.update"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "update",
+      "toElement": "renderTabs"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "update",
+      "toElement": "renderPreview"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "setMode",
+      "toElement": "modeButtons.forEach"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "setMode",
+      "toElement": "b.setAttribute"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "setMode",
+      "toElement": "String"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "setMode",
+      "toElement": "paintSelection"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "setMode",
+      "toElement": "say"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "renderTabs",
+      "toElement": "tabs.replaceChildren"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "renderTabs",
+      "toElement": "local.previews.values"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "renderTabs",
+      "toElement": "node"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "renderTabs",
+      "toElement": "item.classList.toggle"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "renderTabs",
+      "toElement": "button"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "renderTabs",
+      "toElement": "originLabel"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "renderTabs",
+      "toElement": "activate"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "renderTabs",
+      "toElement": "button"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "renderTabs",
+      "toElement": "closeSite"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "renderTabs",
+      "toElement": "item.append"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "renderTabs",
+      "toElement": "tabs.append"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "paintSelection",
+      "toElement": "preview"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "paintSelection",
+      "toElement": "Object.assign"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "renderPreview",
+      "toElement": "preview"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "renderPreview",
+      "toElement": "toolbar.querySelectorAll"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "renderPreview",
+      "toElement": "originLabel"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "renderPreview",
+      "toElement": "changes.replaceChildren"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "renderPreview",
+      "toElement": "history.replaceChildren"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "renderPreview",
+      "toElement": "commentOf"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "renderPreview",
+      "toElement": "dirtyPreview"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "renderPreview",
+      "toElement": "commentOf"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "renderPreview",
+      "toElement": "changes.replaceChildren"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "renderPreview",
+      "toElement": "node"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "renderPreview",
+      "toElement": "row.append"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "renderPreview",
+      "toElement": "node"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "renderPreview",
+      "toElement": "changeLabel"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "renderPreview",
+      "toElement": "row.append"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "renderPreview",
+      "toElement": "button"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "renderPreview",
+      "toElement": "act"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "renderPreview",
+      "toElement": "changes.append"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "renderPreview",
+      "toElement": "changes.append"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "renderPreview",
+      "toElement": "node"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "renderPreview",
+      "toElement": "history.replaceChildren"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "renderPreview",
+      "toElement": "node"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "renderPreview",
+      "toElement": "row.append"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "renderPreview",
+      "toElement": "node"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "renderPreview",
+      "toElement": "node"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "renderPreview",
+      "toElement": "row.append"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "renderPreview",
+      "toElement": "node"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "renderPreview",
+      "toElement": "row.append"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "renderPreview",
+      "toElement": "button"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "renderPreview",
+      "toElement": "sendCurrent"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "renderPreview",
+      "toElement": "history.append"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "renderPreview",
+      "toElement": "say"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "renderPreview",
+      "toElement": "paintSelection"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "act",
+      "toElement": "motion.invalidate"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "act",
+      "toElement": "api.action"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "act",
+      "toElement": "parseGlobalId"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "act",
+      "toElement": "local.origins.get"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "act",
+      "toElement": "update"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "act",
+      "toElement": "local.previews.get"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "act",
+      "toElement": "update"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "act",
+      "toElement": "say"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "applyProperty",
+      "toElement": "preview"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "applyProperty",
+      "toElement": "act"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "applyProperty",
+      "toElement": "fields.get"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "socketAction",
+      "toElement": "local.socket.send"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "socketAction",
+      "toElement": "JSON.stringify"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "socketAction",
+      "toElement": "say"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "disconnect",
+      "toElement": "local.socket.send"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "disconnect",
+      "toElement": "JSON.stringify"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "disconnect",
+      "toElement": "local.pressedKeys.clear"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "disconnect",
+      "toElement": "framePresenter.clear"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "disconnect",
+      "toElement": "clearTimeout"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "disconnect",
+      "toElement": "clearTimeout"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "disconnect",
+      "toElement": "local.socket.close"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "frameUnavailable",
+      "toElement": "clearTimeout"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "frameUnavailable",
+      "toElement": "renderPreview"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "frameUnavailable",
+      "toElement": "say"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "frameUnavailable",
+      "toElement": "message.append"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "frameUnavailable",
+      "toElement": "button"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "frameUnavailable",
+      "toElement": "connect"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "connect",
+      "toElement": "disconnect"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "connect",
+      "toElement": "renderPreview"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "connect",
+      "toElement": "withServerParam"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "connect",
+      "toElement": "encodeURIComponent"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "connect",
+      "toElement": "parseGlobalId"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "connect",
+      "toElement": "local.origins.get"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "connect",
+      "toElement": "wsToken"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "connect",
+      "toElement": "ws.send"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "connect",
+      "toElement": "JSON.stringify"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "connect",
+      "toElement": "say"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "connect",
+      "toElement": "setTimeout"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "connect",
+      "toElement": "frameUnavailable"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "connect",
+      "toElement": "JSON.parse"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "connect",
+      "toElement": "motion.invalidate"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "connect",
+      "toElement": "framePresenter.show"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "connect",
+      "toElement": "paintSelection"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "connect",
+      "toElement": "update"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "connect",
+      "toElement": "preview"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "connect",
+      "toElement": "update"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "connect",
+      "toElement": "motion.fail"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "connect",
+      "toElement": "say"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "connect",
+      "toElement": "clearTimeout"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "connect",
+      "toElement": "motion.invalidate"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "connect",
+      "toElement": "say"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "connect",
+      "toElement": "setTimeout"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "connect",
+      "toElement": "say"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "activate",
+      "toElement": "act"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "activate",
+      "toElement": "disconnect"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "activate",
+      "toElement": "framePresenter.clear"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "activate",
+      "toElement": "motion.activate"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "activate",
+      "toElement": "setMode"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "activate",
+      "toElement": "renderTabs"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "activate",
+      "toElement": "renderPreview"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "activate",
+      "toElement": "connect"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "load",
+      "toElement": "api.listPreviews"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "load",
+      "toElement": "Array.isArray"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "load",
+      "toElement": "remember"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "load",
+      "toElement": "motion.update"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "load",
+      "toElement": "renderTabs"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "load",
+      "toElement": "activate"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "load",
+      "toElement": "local.previews.keys"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "load",
+      "toElement": "renderPreview"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "load",
+      "toElement": "say"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "open",
+      "toElement": "parseGlobalId"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "open",
+      "toElement": "siteUrl"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "open",
+      "toElement": "say"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "open",
+      "toElement": "api.openPreview"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "open",
+      "toElement": "choosePane"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "open",
+      "toElement": "local.origins.set"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "open",
+      "toElement": "remember"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "open",
+      "toElement": "activate"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "open",
+      "toElement": "connect"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "open",
+      "toElement": "say"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "choosePane",
+      "toElement": "message.replaceChildren"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "choosePane",
+      "toElement": "node"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "choosePane",
+      "toElement": "message.append"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "choosePane",
+      "toElement": "button"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "choosePane",
+      "toElement": "originLabel"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "choosePane",
+      "toElement": "open"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "chooseSession",
+      "toElement": "getContexts"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "chooseSession",
+      "toElement": "choices.set"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "chooseSession",
+      "toElement": "JSON.stringify"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "chooseSession",
+      "toElement": "message.classList.remove"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "chooseSession",
+      "toElement": "node"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "chooseSession",
+      "toElement": "select.setAttribute"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "chooseSession",
+      "toElement": "node"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "chooseSession",
+      "toElement": "select.append"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "chooseSession",
+      "toElement": "choices.values"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "chooseSession",
+      "toElement": "contexts.entries"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "chooseSession",
+      "toElement": "node"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "chooseSession",
+      "toElement": "String"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "chooseSession",
+      "toElement": "select.append"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "chooseSession",
+      "toElement": "button"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "chooseSession",
+      "toElement": "Number"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "chooseSession",
+      "toElement": "open"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "chooseSession",
+      "toElement": "select.addEventListener"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "chooseSession",
+      "toElement": "message.replaceChildren"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "chooseSession",
+      "toElement": "node"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "chooseSession",
+      "toElement": "select.focus"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "closeSite",
+      "toElement": "local.previews.get"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "closeSite",
+      "toElement": "dirtyPreview"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "closeSite",
+      "toElement": "commentOf"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "closeSite",
+      "toElement": "confirm"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "closeSite",
+      "toElement": "api.closePreview"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "closeSite",
+      "toElement": "parseGlobalId"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "closeSite",
+      "toElement": "local.origins.get"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "closeSite",
+      "toElement": "motion.fail"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "closeSite",
+      "toElement": "local.previews.delete"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "closeSite",
+      "toElement": "local.comments.delete"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "closeSite",
+      "toElement": "local.origins.delete"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "closeSite",
+      "toElement": "local.dirtyFlags.delete"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "closeSite",
+      "toElement": "sessionStorage.removeItem"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "closeSite",
+      "toElement": "disconnect"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "closeSite",
+      "toElement": "activate"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "closeSite",
+      "toElement": "local.previews.keys"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "closeSite",
+      "toElement": "renderTabs"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "closeSite",
+      "toElement": "renderPreview"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "closeSite",
+      "toElement": "say"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "navigateAction",
+      "toElement": "preview"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "navigateAction",
+      "toElement": "dirtyPreview"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "navigateAction",
+      "toElement": "commentOf"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "navigateAction",
+      "toElement": "confirm"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "navigateAction",
+      "toElement": "motion.invalidate"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "navigateAction",
+      "toElement": "act"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "sendCurrent",
+      "toElement": "commentOf"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "sendCurrent",
+      "toElement": "preview"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "sendCurrent",
+      "toElement": "motion.start"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "sendCurrent",
+      "toElement": "preview"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "sendCurrent",
+      "toElement": "api.sendBatch"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "sendCurrent",
+      "toElement": "parseGlobalId"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "sendCurrent",
+      "toElement": "local.origins.get"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "sendCurrent",
+      "toElement": "motion.sent"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "sendCurrent",
+      "toElement": "commentOf"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "sendCurrent",
+      "toElement": "stashComment"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "sendCurrent",
+      "toElement": "commentOf"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "sendCurrent",
+      "toElement": "local.dirtyFlags.set"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "sendCurrent",
+      "toElement": "act"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "sendCurrent",
+      "toElement": "api.getPreview"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "sendCurrent",
+      "toElement": "parseGlobalId"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "sendCurrent",
+      "toElement": "local.origins.get"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "sendCurrent",
+      "toElement": "update"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "sendCurrent",
+      "toElement": "say"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "sendCurrent",
+      "toElement": "motion.fail"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "sendCurrent",
+      "toElement": "say"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "sendCurrent",
+      "toElement": "renderPreview"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "addressForm.addEventListener"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "event.preventDefault"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "submitSiteAddress"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "preview"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "say"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "comment.addEventListener"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "stashComment"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "preview"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "comment.value.trim"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "local.dirtyFlags.get"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "local.dirtyFlags.set"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "act"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "point",
+      "toElement": "pagePoint"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "point",
+      "toElement": "image.getBoundingClientRect"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "stage.addEventListener"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "preview"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "point"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "event.preventDefault"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "stage.focus"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "stage.setPointerCapture"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "act"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "Promise.resolve"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "inputModifiers"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "motion.invalidate"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "socketAction"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "stage.addEventListener"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "point"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "inputModifiers"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "socketAction"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "regionBetween"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "Math.round"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "Math.round"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "Object.assign"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "Math.round"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "Math.round"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "Object.assign"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "stage.addEventListener"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "point"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "socketAction"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "inputModifiers"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "act"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "regionBetween"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "Math.hypot"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "act"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "stage.addEventListener"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "socketAction"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "inputModifiers"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "stage.addEventListener"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "event.preventDefault"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "stage.addEventListener"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "motion.invalidate"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "event.preventDefault"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "point"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "socketAction"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "inputModifiers"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "stage.addEventListener"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "event.key.toLowerCase"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "motion.invalidate"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "event.preventDefault"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "socketAction"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "local.pressedKeys.set"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "socketAction"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "stage.addEventListener"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "local.pressedKeys.delete"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "socketAction"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "stage.addEventListener"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "motion.invalidate"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "event.preventDefault"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "socketAction"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "stage.addEventListener"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "motion.invalidate"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "socketAction"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "resumeSitesVisibility"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "motion.visible"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "connect"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "motion.visible"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "act"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "disconnect"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "resumeVisible"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "local.previews.values"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "dirtyPreview"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "commentOf"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "event.preventDefault"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "document.addEventListener"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "window.addEventListener"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "setMode"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "renderPreview"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "resumeVisible"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "preview"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "container.contains"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "address.focus"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "motion.visible"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "act"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "disconnect"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "framePresenter.destroy"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "motion.destroy"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "api.action"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "parseGlobalId"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "local.origins.get"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "disconnect"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "document.removeEventListener"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "window.removeEventListener"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "createSitesView",
+      "toElement": "container.replaceChildren"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "initSites",
+      "toElement": "document.getElementById"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "initSites",
+      "toElement": "createSitesView"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "initSites",
+      "toElement": "parseGlobalId"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "initSites",
+      "toElement": "destroy"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "openSite",
+      "toElement": "initSites"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "openSite",
+      "toElement": "view.show"
+    },
+    {
+      "from": "tmux-web/static/js/sites/main.js",
+      "to": "tmux-web/static/js/sites/main.js",
+      "type": "call",
+      "fromElement": "openSite",
+      "toElement": "view.openSite"
+    },
+    {
+      "from": "tmux-web/static/js/sites/model.js",
+      "to": "tmux-web/static/js/sites/model.js",
+      "type": "call",
+      "fromElement": "siteUrl",
+      "toElement": "String"
+    },
+    {
+      "from": "tmux-web/static/js/sites/model.js",
+      "to": "tmux-web/static/js/sites/model.js",
+      "type": "call",
+      "fromElement": "pagePoint",
+      "toElement": "Math.max"
+    },
+    {
+      "from": "tmux-web/static/js/sites/model.js",
+      "to": "tmux-web/static/js/sites/model.js",
+      "type": "call",
+      "fromElement": "pagePoint",
+      "toElement": "Math.min"
+    },
+    {
+      "from": "tmux-web/static/js/sites/model.js",
+      "to": "tmux-web/static/js/sites/model.js",
+      "type": "call",
+      "fromElement": "pagePoint",
+      "toElement": "Math.max"
+    },
+    {
+      "from": "tmux-web/static/js/sites/model.js",
+      "to": "tmux-web/static/js/sites/model.js",
+      "type": "call",
+      "fromElement": "pagePoint",
+      "toElement": "Math.min"
+    },
+    {
+      "from": "tmux-web/static/js/sites/model.js",
+      "to": "tmux-web/static/js/sites/model.js",
+      "type": "call",
+      "fromElement": "regionBetween",
+      "toElement": "Math.min"
+    },
+    {
+      "from": "tmux-web/static/js/sites/model.js",
+      "to": "tmux-web/static/js/sites/model.js",
+      "type": "call",
+      "fromElement": "regionBetween",
+      "toElement": "Math.min"
+    },
+    {
+      "from": "tmux-web/static/js/sites/model.js",
+      "to": "tmux-web/static/js/sites/model.js",
+      "type": "call",
+      "fromElement": "regionBetween",
+      "toElement": "Math.max"
+    },
+    {
+      "from": "tmux-web/static/js/sites/model.js",
+      "to": "tmux-web/static/js/sites/model.js",
+      "type": "call",
+      "fromElement": "regionBetween",
+      "toElement": "Math.abs"
+    },
+    {
+      "from": "tmux-web/static/js/sites/model.js",
+      "to": "tmux-web/static/js/sites/model.js",
+      "type": "call",
+      "fromElement": "regionBetween",
+      "toElement": "Math.max"
+    },
+    {
+      "from": "tmux-web/static/js/sites/model.js",
+      "to": "tmux-web/static/js/sites/model.js",
+      "type": "call",
+      "fromElement": "regionBetween",
+      "toElement": "Math.abs"
+    },
+    {
+      "from": "tmux-web/static/js/sites/model.js",
+      "to": "tmux-web/static/js/sites/model.js",
+      "type": "call",
+      "fromElement": "changeLabel",
+      "toElement": "change.kind.slice"
+    },
+    {
+      "from": "tmux-web/static/js/sites/model.js",
+      "to": "tmux-web/static/js/sites/model.js",
+      "type": "call",
+      "fromElement": "changeLabel",
+      "toElement": "change.kind.slice"
+    },
+    {
+      "from": "tmux-web/static/js/sites/model.js",
+      "to": "tmux-web/static/js/sites/model.js",
+      "type": "call",
+      "fromElement": "dirtyPreview",
+      "toElement": "String"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion-state.js",
+      "to": "tmux-web/static/js/sites/motion-state.js",
+      "type": "call",
+      "toElement": "Number.isFinite"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion-state.js",
+      "to": "tmux-web/static/js/sites/motion-state.js",
+      "type": "call",
+      "fromElement": "captureMotionRects",
+      "toElement": "valid"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion-state.js",
+      "to": "tmux-web/static/js/sites/motion-state.js",
+      "type": "call",
+      "fromElement": "captureMotionRects",
+      "toElement": "valid"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion-state.js",
+      "to": "tmux-web/static/js/sites/motion-state.js",
+      "type": "call",
+      "fromElement": "captureMotionRects",
+      "toElement": "String"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion-state.js",
+      "to": "tmux-web/static/js/sites/motion-state.js",
+      "type": "call",
+      "fromElement": "captureMotionRects",
+      "toElement": "changes.filter"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion-state.js",
+      "to": "tmux-web/static/js/sites/motion-state.js",
+      "type": "call",
+      "fromElement": "captureMotionRects",
+      "toElement": "identityOf"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion-state.js",
+      "to": "tmux-web/static/js/sites/motion-state.js",
+      "type": "call",
+      "fromElement": "captureMotionRects",
+      "toElement": "changes.filter"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion-state.js",
+      "to": "tmux-web/static/js/sites/motion-state.js",
+      "type": "call",
+      "fromElement": "captureMotionRects",
+      "toElement": "moved"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion-state.js",
+      "to": "tmux-web/static/js/sites/motion-state.js",
+      "type": "call",
+      "fromElement": "captureMotionRects",
+      "toElement": "movedIdentities.has"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion-state.js",
+      "to": "tmux-web/static/js/sites/motion-state.js",
+      "type": "call",
+      "fromElement": "captureMotionRects",
+      "toElement": "identityOf"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion-state.js",
+      "to": "tmux-web/static/js/sites/motion-state.js",
+      "type": "call",
+      "fromElement": "captureMotionRects",
+      "toElement": "identityOf"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion-state.js",
+      "to": "tmux-web/static/js/sites/motion-state.js",
+      "type": "call",
+      "fromElement": "captureMotionRects",
+      "toElement": "elements.has"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion-state.js",
+      "to": "tmux-web/static/js/sites/motion-state.js",
+      "type": "call",
+      "fromElement": "captureMotionRects",
+      "toElement": "elements.add"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion-state.js",
+      "to": "tmux-web/static/js/sites/motion-state.js",
+      "type": "call",
+      "fromElement": "captureMotionRects",
+      "toElement": "Math.max"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion-state.js",
+      "to": "tmux-web/static/js/sites/motion-state.js",
+      "type": "call",
+      "fromElement": "captureMotionRects",
+      "toElement": "Math.max"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion-state.js",
+      "to": "tmux-web/static/js/sites/motion-state.js",
+      "type": "call",
+      "fromElement": "captureMotionRects",
+      "toElement": "Math.min"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion-state.js",
+      "to": "tmux-web/static/js/sites/motion-state.js",
+      "type": "call",
+      "fromElement": "captureMotionRects",
+      "toElement": "Math.min"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion-state.js",
+      "to": "tmux-web/static/js/sites/motion-state.js",
+      "type": "call",
+      "fromElement": "captureMotionRects",
+      "toElement": "Math.round"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion-state.js",
+      "to": "tmux-web/static/js/sites/motion-state.js",
+      "type": "call",
+      "fromElement": "captureMotionRects",
+      "toElement": "seen.has"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion-state.js",
+      "to": "tmux-web/static/js/sites/motion-state.js",
+      "type": "call",
+      "fromElement": "captureMotionRects",
+      "toElement": "seen.add"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion-state.js",
+      "to": "tmux-web/static/js/sites/motion-state.js",
+      "type": "call",
+      "fromElement": "captureMotionRects",
+      "toElement": "parts.flatMap"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion-state.js",
+      "to": "tmux-web/static/js/sites/motion-state.js",
+      "type": "call",
+      "fromElement": "captureMotionRects",
+      "toElement": "Math.max"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion-state.js",
+      "to": "tmux-web/static/js/sites/motion-state.js",
+      "type": "call",
+      "fromElement": "captureMotionRects",
+      "toElement": "Math.max"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion-state.js",
+      "to": "tmux-web/static/js/sites/motion-state.js",
+      "type": "call",
+      "fromElement": "captureMotionRects",
+      "toElement": "Math.min"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion-state.js",
+      "to": "tmux-web/static/js/sites/motion-state.js",
+      "type": "call",
+      "fromElement": "captureMotionRects",
+      "toElement": "Math.min"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion-state.js",
+      "to": "tmux-web/static/js/sites/motion-state.js",
+      "type": "call",
+      "fromElement": "captureMotionRects",
+      "toElement": "result.push"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion-state.js",
+      "to": "tmux-web/static/js/sites/motion-state.js",
+      "type": "call",
+      "fromElement": "captureMotionRects",
+      "toElement": "parts.slice"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion-state.js",
+      "to": "tmux-web/static/js/sites/motion-state.js",
+      "type": "call",
+      "fromElement": "projectMotionRects",
+      "toElement": "valid"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion-state.js",
+      "to": "tmux-web/static/js/sites/motion-state.js",
+      "type": "call",
+      "fromElement": "projectMotionRects",
+      "toElement": "valid"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion-state.js",
+      "to": "tmux-web/static/js/sites/motion-state.js",
+      "type": "call",
+      "fromElement": "projectMotionRects",
+      "toElement": "captureMotionRects"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion-state.js",
+      "to": "tmux-web/static/js/sites/motion-state.js",
+      "type": "call",
+      "fromElement": "projectMotionRects",
+      "toElement": "rects.map"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion-state.js",
+      "to": "tmux-web/static/js/sites/motion-state.js",
+      "type": "call",
+      "fromElement": "createMotionState",
+      "toElement": "records.get"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion-state.js",
+      "to": "tmux-web/static/js/sites/motion-state.js",
+      "type": "call",
+      "fromElement": "createMotionState",
+      "toElement": "captureMotionRects"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion-state.js",
+      "to": "tmux-web/static/js/sites/motion-state.js",
+      "type": "call",
+      "fromElement": "createMotionState",
+      "toElement": "records.delete"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion-state.js",
+      "to": "tmux-web/static/js/sites/motion-state.js",
+      "type": "call",
+      "fromElement": "createMotionState",
+      "toElement": "records.set"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion-state.js",
+      "to": "tmux-web/static/js/sites/motion-state.js",
+      "type": "call",
+      "fromElement": "createMotionState",
+      "toElement": "records.delete"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion-state.js",
+      "to": "tmux-web/static/js/sites/motion-state.js",
+      "type": "call",
+      "fromElement": "createMotionState",
+      "toElement": "records.keys"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion-state.js",
+      "to": "tmux-web/static/js/sites/motion-state.js",
+      "type": "call",
+      "fromElement": "createMotionState",
+      "toElement": "records.get"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion-state.js",
+      "to": "tmux-web/static/js/sites/motion-state.js",
+      "type": "call",
+      "fromElement": "createMotionState",
+      "toElement": "records.delete"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion-state.js",
+      "to": "tmux-web/static/js/sites/motion-state.js",
+      "type": "call",
+      "fromElement": "createMotionState",
+      "toElement": "records.get"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion-state.js",
+      "to": "tmux-web/static/js/sites/motion-state.js",
+      "type": "call",
+      "fromElement": "createMotionState",
+      "toElement": "records.delete"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion-state.js",
+      "to": "tmux-web/static/js/sites/motion-state.js",
+      "type": "call",
+      "fromElement": "createMotionState",
+      "toElement": "records.delete"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion-state.js",
+      "to": "tmux-web/static/js/sites/motion-state.js",
+      "type": "call",
+      "fromElement": "createMotionState",
+      "toElement": "records.get"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion-state.js",
+      "to": "tmux-web/static/js/sites/motion-state.js",
+      "type": "call",
+      "fromElement": "createMotionState",
+      "toElement": "Number.isFinite"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion-state.js",
+      "to": "tmux-web/static/js/sites/motion-state.js",
+      "type": "call",
+      "fromElement": "createMotionState",
+      "toElement": "records.get"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion-state.js",
+      "to": "tmux-web/static/js/sites/motion-state.js",
+      "type": "call",
+      "fromElement": "createMotionState",
+      "toElement": "records.get"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion-state.js",
+      "to": "tmux-web/static/js/sites/motion-state.js",
+      "type": "call",
+      "fromElement": "createMotionState",
+      "toElement": "records.delete"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion-state.js",
+      "to": "tmux-web/static/js/sites/motion-state.js",
+      "type": "call",
+      "fromElement": "createMotionState",
+      "toElement": "records.clear"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion-state.js",
+      "to": "tmux-web/static/js/sites/motion-state.js",
+      "type": "call",
+      "fromElement": "interferenceAt",
+      "toElement": "Math.hypot"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion-state.js",
+      "to": "tmux-web/static/js/sites/motion-state.js",
+      "type": "call",
+      "fromElement": "interferenceAt",
+      "toElement": "Math.hypot"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion-state.js",
+      "to": "tmux-web/static/js/sites/motion-state.js",
+      "type": "call",
+      "fromElement": "interferenceAt",
+      "toElement": "Math.max"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion-state.js",
+      "to": "tmux-web/static/js/sites/motion-state.js",
+      "type": "call",
+      "fromElement": "interferenceAt",
+      "toElement": "Math.min"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion-state.js",
+      "to": "tmux-web/static/js/sites/motion-state.js",
+      "type": "call",
+      "fromElement": "interferenceAt",
+      "toElement": "Math.sin"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion-state.js",
+      "to": "tmux-web/static/js/sites/motion-state.js",
+      "type": "call",
+      "fromElement": "interferenceAt",
+      "toElement": "Math.sin"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion-state.js",
+      "type": "import",
+      "toElement": "createMotionState"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion-state.js",
+      "type": "import",
+      "toElement": "projectMotionRects"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion-state.js",
+      "type": "import",
+      "toElement": "interferenceAt"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "toElement": "FRAGMENT.replace"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "createInterferenceRenderer",
+      "toElement": "document.createElement"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "createInterferenceRenderer",
+      "toElement": "gl.createShader"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "createInterferenceRenderer",
+      "toElement": "gl.shaderSource"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "createInterferenceRenderer",
+      "toElement": "gl.compileShader"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "createInterferenceRenderer",
+      "toElement": "gl.getShaderParameter"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "createInterferenceRenderer",
+      "toElement": "gl.getShaderInfoLog"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "createInterferenceRenderer",
+      "toElement": "gl.deleteShader"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "createInterferenceRenderer",
+      "toElement": "Error"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "createInterferenceRenderer",
+      "toElement": "gl.deleteBuffer"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "createInterferenceRenderer",
+      "toElement": "gl.deleteProgram"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "createInterferenceRenderer",
+      "toElement": "gl.deleteShader"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "createInterferenceRenderer",
+      "toElement": "gl.deleteShader"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "createInterferenceRenderer",
+      "toElement": "releaseGpu"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "createInterferenceRenderer",
+      "toElement": "makeCanvas"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "createInterferenceRenderer",
+      "toElement": "replacement.setAttribute"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "createInterferenceRenderer",
+      "toElement": "surface.replaceWith"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "createInterferenceRenderer",
+      "toElement": "surface.getContext"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "createInterferenceRenderer",
+      "toElement": "event.preventDefault"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "createInterferenceRenderer",
+      "toElement": "fallback"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "createInterferenceRenderer",
+      "toElement": "surface.getContext"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "createInterferenceRenderer",
+      "toElement": "Error"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "createInterferenceRenderer",
+      "toElement": "shader"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "createInterferenceRenderer",
+      "toElement": "shader"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "createInterferenceRenderer",
+      "toElement": "gl.createProgram"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "createInterferenceRenderer",
+      "toElement": "gl.attachShader"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "createInterferenceRenderer",
+      "toElement": "gl.attachShader"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "createInterferenceRenderer",
+      "toElement": "gl.linkProgram"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "createInterferenceRenderer",
+      "toElement": "gl.getProgramParameter"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "createInterferenceRenderer",
+      "toElement": "Error"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "createInterferenceRenderer",
+      "toElement": "gl.getProgramInfoLog"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "createInterferenceRenderer",
+      "toElement": "gl.createBuffer"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "createInterferenceRenderer",
+      "toElement": "gl.bindBuffer"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "createInterferenceRenderer",
+      "toElement": "gl.bufferData"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "createInterferenceRenderer",
+      "toElement": "gl.useProgram"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "createInterferenceRenderer",
+      "toElement": "gl.getAttribLocation"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "createInterferenceRenderer",
+      "toElement": "gl.enableVertexAttribArray"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "createInterferenceRenderer",
+      "toElement": "gl.vertexAttribPointer"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "createInterferenceRenderer",
+      "toElement": "Object.fromEntries"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "createInterferenceRenderer",
+      "toElement": "gl.getUniformLocation"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "createInterferenceRenderer",
+      "toElement": "gl.clearColor"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "createInterferenceRenderer",
+      "toElement": "gl.enable"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "createInterferenceRenderer",
+      "toElement": "gl.blendFunc"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "createInterferenceRenderer",
+      "toElement": "surface.addEventListener"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "createInterferenceRenderer",
+      "toElement": "fallback"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "createInterferenceRenderer",
+      "toElement": "Math.min"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "createInterferenceRenderer",
+      "toElement": "Math.sqrt"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "createInterferenceRenderer",
+      "toElement": "Math.max"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "createInterferenceRenderer",
+      "toElement": "Math.round"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "createInterferenceRenderer",
+      "toElement": "Math.max"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "createInterferenceRenderer",
+      "toElement": "Math.round"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "createInterferenceRenderer",
+      "toElement": "gl.disable"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "createInterferenceRenderer",
+      "toElement": "gl.clear"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "createInterferenceRenderer",
+      "toElement": "gl.useProgram"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "createInterferenceRenderer",
+      "toElement": "gl.enable"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "createInterferenceRenderer",
+      "toElement": "Math.round"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "createInterferenceRenderer",
+      "toElement": "Math.round"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "createInterferenceRenderer",
+      "toElement": "Math.max"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "createInterferenceRenderer",
+      "toElement": "Math.round"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "createInterferenceRenderer",
+      "toElement": "Math.max"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "createInterferenceRenderer",
+      "toElement": "Math.round"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "createInterferenceRenderer",
+      "toElement": "gl.viewport"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "createInterferenceRenderer",
+      "toElement": "gl.scissor"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "createInterferenceRenderer",
+      "toElement": "gl.uniform2f"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "createInterferenceRenderer",
+      "toElement": "gl.uniform2f"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "createInterferenceRenderer",
+      "toElement": "gl.uniform2f"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "createInterferenceRenderer",
+      "toElement": "gl.uniform1f"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "createInterferenceRenderer",
+      "toElement": "gl.uniform1f"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "createInterferenceRenderer",
+      "toElement": "gl.drawArrays"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "createInterferenceRenderer",
+      "toElement": "ctx.setTransform"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "createInterferenceRenderer",
+      "toElement": "ctx.clearRect"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "createInterferenceRenderer",
+      "toElement": "rects.reduce"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "createInterferenceRenderer",
+      "toElement": "Math.max"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "createInterferenceRenderer",
+      "toElement": "Math.sqrt"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "createInterferenceRenderer",
+      "toElement": "ctx.save"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "createInterferenceRenderer",
+      "toElement": "ctx.beginPath"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "createInterferenceRenderer",
+      "toElement": "ctx.rect"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "createInterferenceRenderer",
+      "toElement": "ctx.clip"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "createInterferenceRenderer",
+      "toElement": "interferenceAt"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "createInterferenceRenderer",
+      "toElement": "ctx.beginPath"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "createInterferenceRenderer",
+      "toElement": "ctx.arc"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "createInterferenceRenderer",
+      "toElement": "ctx.fill"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "createInterferenceRenderer",
+      "toElement": "ctx.restore"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "createInterferenceRenderer",
+      "toElement": "surface.removeEventListener"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "createInterferenceRenderer",
+      "toElement": "releaseGpu"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "createInterferenceRenderer",
+      "toElement": "surface.remove"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "createSiteMotion",
+      "toElement": "requestAnimationFrame"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "createSiteMotion",
+      "toElement": "cancelAnimationFrame"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "createSiteMotion",
+      "toElement": "globalThis.matchMedia"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "createSiteMotion",
+      "toElement": "createMotionState"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "createSiteMotion",
+      "toElement": "onStatus"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "createSiteMotion",
+      "toElement": "cancelFrame"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "createSiteMotion",
+      "toElement": "stop"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "render",
+      "toElement": "state.get"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "render",
+      "toElement": "publishStatus"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "render",
+      "toElement": "state.remove"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "render",
+      "toElement": "release"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "render",
+      "toElement": "publishStatus"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "render",
+      "toElement": "release"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "render",
+      "toElement": "release"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "render",
+      "toElement": "Math.max"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "render",
+      "toElement": "state.remove"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "render",
+      "toElement": "release"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "render",
+      "toElement": "publishStatus"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "render",
+      "toElement": "stage.getBoundingClientRect"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "render",
+      "toElement": "release"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "render",
+      "toElement": "document.createElement"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "render",
+      "toElement": "canvas.setAttribute"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "render",
+      "toElement": "stage.append"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "render",
+      "toElement": "rendererFactory"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "render",
+      "toElement": "renderer.draw"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "render",
+      "toElement": "projectMotionRects"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "render",
+      "toElement": "requestFrame"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "render",
+      "toElement": "stop"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "tick",
+      "toElement": "Math.max"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "tick",
+      "toElement": "render"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "createSiteMotion",
+      "toElement": "render"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "createSiteMotion",
+      "toElement": "stop"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "createSiteMotion",
+      "toElement": "render"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "createSiteMotion",
+      "toElement": "state.begin"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "createSiteMotion",
+      "toElement": "render"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "createSiteMotion",
+      "toElement": "state.sent"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "createSiteMotion",
+      "toElement": "render"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "createSiteMotion",
+      "toElement": "state.observe"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "createSiteMotion",
+      "toElement": "render"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "createSiteMotion",
+      "toElement": "state.frame"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "createSiteMotion",
+      "toElement": "render"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "createSiteMotion",
+      "toElement": "state.remove"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "createSiteMotion",
+      "toElement": "render"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "createSiteMotion",
+      "toElement": "state.invalidate"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "createSiteMotion",
+      "toElement": "render"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "createSiteMotion",
+      "toElement": "state.get"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "createSiteMotion",
+      "toElement": "state.remove"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "createSiteMotion",
+      "toElement": "release"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "createSiteMotion",
+      "toElement": "render"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "createSiteMotion",
+      "toElement": "state.get"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "createSiteMotion",
+      "toElement": "state.remove"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "createSiteMotion",
+      "toElement": "release"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "createSiteMotion",
+      "toElement": "render"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "createSiteMotion",
+      "toElement": "release"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "createSiteMotion",
+      "toElement": "state.clear"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "resumeSitesVisibility",
+      "toElement": "load"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "resumeSitesVisibility",
+      "toElement": "mayResume"
+    },
+    {
+      "from": "tmux-web/static/js/sites/motion.js",
+      "to": "tmux-web/static/js/sites/motion.js",
+      "type": "call",
+      "fromElement": "resumeSitesVisibility",
+      "toElement": "resume"
+    },
+    {
       "from": "tmux-web/static/js/tabs/tabs.js",
       "to": "tmux-web/static/js/core/state.js",
       "type": "import",
@@ -78265,6 +83298,18 @@
       "to": "tmux-web/static/js/core/dom.js",
       "type": "import",
       "toElement": "$tracker"
+    },
+    {
+      "from": "tmux-web/static/js/tabs/tabs.js",
+      "to": "tmux-web/static/js/core/dom.js",
+      "type": "import",
+      "toElement": "$sitesToggle"
+    },
+    {
+      "from": "tmux-web/static/js/tabs/tabs.js",
+      "to": "tmux-web/static/js/core/dom.js",
+      "type": "import",
+      "toElement": "$sitesView"
     },
     {
       "from": "tmux-web/static/js/tabs/tabs.js",
@@ -78447,6 +83492,41 @@
       "type": "call",
       "fromElement": "switchTab",
       "toElement": "m.suspendTracker"
+    },
+    {
+      "from": "tmux-web/static/js/tabs/tabs.js",
+      "to": "tmux-web/static/js/tabs/tabs.js",
+      "type": "call",
+      "fromElement": "switchTab",
+      "toElement": "import"
+    },
+    {
+      "from": "tmux-web/static/js/tabs/tabs.js",
+      "to": "tmux-web/static/js/tabs/tabs.js",
+      "type": "call",
+      "fromElement": "switchTab",
+      "toElement": "m.initSites"
+    },
+    {
+      "from": "tmux-web/static/js/tabs/tabs.js",
+      "to": "tmux-web/static/js/tabs/tabs.js",
+      "type": "call",
+      "fromElement": "switchTab",
+      "toElement": "import"
+    },
+    {
+      "from": "tmux-web/static/js/tabs/tabs.js",
+      "to": "tmux-web/static/js/tabs/tabs.js",
+      "type": "call",
+      "fromElement": "switchTab",
+      "toElement": "m.initSites"
+    },
+    {
+      "from": "tmux-web/static/js/tabs/tabs.js",
+      "to": "tmux-web/static/js/tabs/tabs.js",
+      "type": "call",
+      "fromElement": "switchTab",
+      "toElement": "console.warn"
     },
     {
       "from": "tmux-web/static/js/tabs/tabs.js",
@@ -78663,6 +83743,12 @@
       "from": "tmux-web/static/js/tabs/tui-tabs.js",
       "to": "tmux-web/static/js/terminal/theme-mapper.js",
       "type": "import",
+      "toElement": "applyTuiGlassPalette"
+    },
+    {
+      "from": "tmux-web/static/js/tabs/tui-tabs.js",
+      "to": "tmux-web/static/js/terminal/theme-mapper.js",
+      "type": "import",
       "toElement": "mapTermTheme"
     },
     {
@@ -78835,6 +83921,13 @@
       "type": "call",
       "fromElement": "mount",
       "toElement": "mapTermTheme"
+    },
+    {
+      "from": "tmux-web/static/js/tabs/tui-tabs.js",
+      "to": "tmux-web/static/js/tabs/tui-tabs.js",
+      "type": "call",
+      "fromElement": "mount",
+      "toElement": "applyTuiGlassPalette"
     },
     {
       "from": "tmux-web/static/js/tabs/tui-tabs.js",
@@ -102895,6 +107988,475 @@
       "toElement": "console.debug"
     },
     {
+      "from": "tmux-web/static/js/terminal/artifact-links.js",
+      "to": "tmux-web/static/js/terminal/artifact-links.js",
+      "type": "call",
+      "fromElement": "cellAt",
+      "toElement": "line.getCell"
+    },
+    {
+      "from": "tmux-web/static/js/terminal/artifact-links.js",
+      "to": "tmux-web/static/js/terminal/artifact-links.js",
+      "type": "call",
+      "fromElement": "cellAt",
+      "toElement": "cell.getWidth"
+    },
+    {
+      "from": "tmux-web/static/js/terminal/artifact-links.js",
+      "to": "tmux-web/static/js/terminal/artifact-links.js",
+      "type": "call",
+      "fromElement": "cellAt",
+      "toElement": "cell.getChars"
+    },
+    {
+      "from": "tmux-web/static/js/terminal/artifact-links.js",
+      "to": "tmux-web/static/js/terminal/artifact-links.js",
+      "type": "call",
+      "fromElement": "findArtifactLinks",
+      "toElement": "buffer.getLine"
+    },
+    {
+      "from": "tmux-web/static/js/terminal/artifact-links.js",
+      "to": "tmux-web/static/js/terminal/artifact-links.js",
+      "type": "call",
+      "fromElement": "findArtifactLinks",
+      "toElement": "buffer.getLine"
+    },
+    {
+      "from": "tmux-web/static/js/terminal/artifact-links.js",
+      "to": "tmux-web/static/js/terminal/artifact-links.js",
+      "type": "call",
+      "fromElement": "findArtifactLinks",
+      "toElement": "line.translateToString"
+    },
+    {
+      "from": "tmux-web/static/js/terminal/artifact-links.js",
+      "to": "tmux-web/static/js/terminal/artifact-links.js",
+      "type": "call",
+      "fromElement": "findArtifactLinks",
+      "toElement": "rows.push"
+    },
+    {
+      "from": "tmux-web/static/js/terminal/artifact-links.js",
+      "to": "tmux-web/static/js/terminal/artifact-links.js",
+      "type": "call",
+      "fromElement": "findArtifactLinks",
+      "toElement": "text.matchAll"
+    },
+    {
+      "from": "tmux-web/static/js/terminal/artifact-links.js",
+      "to": "tmux-web/static/js/terminal/artifact-links.js",
+      "type": "call",
+      "fromElement": "findArtifactLinks",
+      "toElement": "file.split"
+    },
+    {
+      "from": "tmux-web/static/js/terminal/artifact-links.js",
+      "to": "tmux-web/static/js/terminal/artifact-links.js",
+      "type": "call",
+      "fromElement": "findArtifactLinks",
+      "toElement": "segment.startsWith"
+    },
+    {
+      "from": "tmux-web/static/js/terminal/artifact-links.js",
+      "to": "tmux-web/static/js/terminal/artifact-links.js",
+      "type": "call",
+      "fromElement": "findArtifactLinks",
+      "toElement": "cellAt"
+    },
+    {
+      "from": "tmux-web/static/js/terminal/artifact-links.js",
+      "to": "tmux-web/static/js/terminal/artifact-links.js",
+      "type": "call",
+      "fromElement": "findArtifactLinks",
+      "toElement": "cellAt"
+    },
+    {
+      "from": "tmux-web/static/js/terminal/artifact-links.js",
+      "to": "tmux-web/static/js/terminal/artifact-links.js",
+      "type": "call",
+      "fromElement": "findArtifactLinks",
+      "toElement": "links.push"
+    },
+    {
+      "from": "tmux-web/static/js/terminal/artifact-links.js",
+      "to": "tmux-web/static/js/terminal/artifact-links.js",
+      "type": "call",
+      "fromElement": "openArtifactPreview",
+      "toElement": "window.open"
+    },
+    {
+      "from": "tmux-web/static/js/terminal/artifact-links.js",
+      "to": "tmux-web/static/js/terminal/artifact-links.js",
+      "type": "call",
+      "fromElement": "openArtifactPreview",
+      "toElement": "window.alert"
+    },
+    {
+      "from": "tmux-web/static/js/terminal/artifact-links.js",
+      "to": "tmux-web/static/js/terminal/artifact-links.js",
+      "type": "call",
+      "fromElement": "openArtifactPreview",
+      "toElement": "apiFetch"
+    },
+    {
+      "from": "tmux-web/static/js/terminal/artifact-links.js",
+      "to": "tmux-web/static/js/terminal/artifact-links.js",
+      "type": "call",
+      "fromElement": "openArtifactPreview",
+      "toElement": "JSON.stringify"
+    },
+    {
+      "from": "tmux-web/static/js/terminal/artifact-links.js",
+      "to": "tmux-web/static/js/terminal/artifact-links.js",
+      "type": "call",
+      "fromElement": "openArtifactPreview",
+      "toElement": "response.json"
+    },
+    {
+      "from": "tmux-web/static/js/terminal/artifact-links.js",
+      "to": "tmux-web/static/js/terminal/artifact-links.js",
+      "type": "call",
+      "fromElement": "openArtifactPreview",
+      "toElement": "target.pathname.startsWith"
+    },
+    {
+      "from": "tmux-web/static/js/terminal/artifact-links.js",
+      "to": "tmux-web/static/js/terminal/artifact-links.js",
+      "type": "call",
+      "fromElement": "openArtifactPreview",
+      "toElement": "tab.location.replace"
+    },
+    {
+      "from": "tmux-web/static/js/terminal/artifact-links.js",
+      "to": "tmux-web/static/js/terminal/artifact-links.js",
+      "type": "call",
+      "fromElement": "openArtifactPreview",
+      "toElement": "tab.close"
+    },
+    {
+      "from": "tmux-web/static/js/terminal/artifact-links.js",
+      "to": "tmux-web/static/js/terminal/artifact-links.js",
+      "type": "call",
+      "fromElement": "openArtifactPreview",
+      "toElement": "window.alert"
+    },
+    {
+      "from": "tmux-web/static/js/terminal/artifact-links.js",
+      "to": "tmux-web/static/js/terminal/artifact-links.js",
+      "type": "call",
+      "fromElement": "registerArtifactLinks",
+      "toElement": "term.element.querySelector"
+    },
+    {
+      "from": "tmux-web/static/js/terminal/artifact-links.js",
+      "to": "tmux-web/static/js/terminal/artifact-links.js",
+      "type": "call",
+      "fromElement": "registerArtifactLinks",
+      "toElement": "document.createElement"
+    },
+    {
+      "from": "tmux-web/static/js/terminal/artifact-links.js",
+      "to": "tmux-web/static/js/terminal/artifact-links.js",
+      "type": "call",
+      "fromElement": "registerArtifactLinks",
+      "toElement": "screen.append"
+    },
+    {
+      "from": "tmux-web/static/js/terminal/artifact-links.js",
+      "to": "tmux-web/static/js/terminal/artifact-links.js",
+      "type": "call",
+      "fromElement": "registerArtifactLinks",
+      "toElement": "getContext"
+    },
+    {
+      "from": "tmux-web/static/js/terminal/artifact-links.js",
+      "to": "tmux-web/static/js/terminal/artifact-links.js",
+      "type": "call",
+      "fromElement": "registerArtifactLinks",
+      "toElement": "open"
+    },
+    {
+      "from": "tmux-web/static/js/terminal/artifact-links.js",
+      "to": "tmux-web/static/js/terminal/artifact-links.js",
+      "type": "call",
+      "fromElement": "registerArtifactLinks",
+      "toElement": "term.registerLinkProvider"
+    },
+    {
+      "from": "tmux-web/static/js/terminal/artifact-links.js",
+      "to": "tmux-web/static/js/terminal/artifact-links.js",
+      "type": "call",
+      "fromElement": "registerArtifactLinks",
+      "toElement": "getContext"
+    },
+    {
+      "from": "tmux-web/static/js/terminal/artifact-links.js",
+      "to": "tmux-web/static/js/terminal/artifact-links.js",
+      "type": "call",
+      "fromElement": "registerArtifactLinks",
+      "toElement": "callback"
+    },
+    {
+      "from": "tmux-web/static/js/terminal/artifact-links.js",
+      "to": "tmux-web/static/js/terminal/artifact-links.js",
+      "type": "call",
+      "fromElement": "registerArtifactLinks",
+      "toElement": "findArtifactLinks"
+    },
+    {
+      "from": "tmux-web/static/js/terminal/artifact-links.js",
+      "to": "tmux-web/static/js/terminal/artifact-links.js",
+      "type": "call",
+      "fromElement": "registerArtifactLinks",
+      "toElement": "links.filter"
+    },
+    {
+      "from": "tmux-web/static/js/terminal/artifact-links.js",
+      "to": "tmux-web/static/js/terminal/artifact-links.js",
+      "type": "call",
+      "fromElement": "registerArtifactLinks",
+      "toElement": "activate"
+    },
+    {
+      "from": "tmux-web/static/js/terminal/artifact-links.js",
+      "to": "tmux-web/static/js/terminal/artifact-links.js",
+      "type": "call",
+      "fromElement": "registerArtifactLinks",
+      "toElement": "callback"
+    },
+    {
+      "from": "tmux-web/static/js/terminal/artifact-links.js",
+      "to": "tmux-web/static/js/terminal/artifact-links.js",
+      "type": "call",
+      "fromElement": "updateIcons",
+      "toElement": "getContext"
+    },
+    {
+      "from": "tmux-web/static/js/terminal/artifact-links.js",
+      "to": "tmux-web/static/js/terminal/artifact-links.js",
+      "type": "call",
+      "fromElement": "updateIcons",
+      "toElement": "findArtifactLinks"
+    },
+    {
+      "from": "tmux-web/static/js/terminal/artifact-links.js",
+      "to": "tmux-web/static/js/terminal/artifact-links.js",
+      "type": "call",
+      "fromElement": "updateIcons",
+      "toElement": "JSON.stringify"
+    },
+    {
+      "from": "tmux-web/static/js/terminal/artifact-links.js",
+      "to": "tmux-web/static/js/terminal/artifact-links.js",
+      "type": "call",
+      "fromElement": "updateIcons",
+      "toElement": "visible.add"
+    },
+    {
+      "from": "tmux-web/static/js/terminal/artifact-links.js",
+      "to": "tmux-web/static/js/terminal/artifact-links.js",
+      "type": "call",
+      "fromElement": "updateIcons",
+      "toElement": "icons.get"
+    },
+    {
+      "from": "tmux-web/static/js/terminal/artifact-links.js",
+      "to": "tmux-web/static/js/terminal/artifact-links.js",
+      "type": "call",
+      "fromElement": "updateIcons",
+      "toElement": "document.createElement"
+    },
+    {
+      "from": "tmux-web/static/js/terminal/artifact-links.js",
+      "to": "tmux-web/static/js/terminal/artifact-links.js",
+      "type": "call",
+      "fromElement": "updateIcons",
+      "toElement": "icon.setAttribute"
+    },
+    {
+      "from": "tmux-web/static/js/terminal/artifact-links.js",
+      "to": "tmux-web/static/js/terminal/artifact-links.js",
+      "type": "call",
+      "fromElement": "updateIcons",
+      "toElement": "icon.addEventListener"
+    },
+    {
+      "from": "tmux-web/static/js/terminal/artifact-links.js",
+      "to": "tmux-web/static/js/terminal/artifact-links.js",
+      "type": "call",
+      "fromElement": "updateIcons",
+      "toElement": "event.stopPropagation"
+    },
+    {
+      "from": "tmux-web/static/js/terminal/artifact-links.js",
+      "to": "tmux-web/static/js/terminal/artifact-links.js",
+      "type": "call",
+      "fromElement": "updateIcons",
+      "toElement": "icon.addEventListener"
+    },
+    {
+      "from": "tmux-web/static/js/terminal/artifact-links.js",
+      "to": "tmux-web/static/js/terminal/artifact-links.js",
+      "type": "call",
+      "fromElement": "updateIcons",
+      "toElement": "activate"
+    },
+    {
+      "from": "tmux-web/static/js/terminal/artifact-links.js",
+      "to": "tmux-web/static/js/terminal/artifact-links.js",
+      "type": "call",
+      "fromElement": "updateIcons",
+      "toElement": "icons.set"
+    },
+    {
+      "from": "tmux-web/static/js/terminal/artifact-links.js",
+      "to": "tmux-web/static/js/terminal/artifact-links.js",
+      "type": "call",
+      "fromElement": "updateIcons",
+      "toElement": "overlay.append"
+    },
+    {
+      "from": "tmux-web/static/js/terminal/artifact-links.js",
+      "to": "tmux-web/static/js/terminal/artifact-links.js",
+      "type": "call",
+      "fromElement": "updateIcons",
+      "toElement": "buffer.getLine"
+    },
+    {
+      "from": "tmux-web/static/js/terminal/artifact-links.js",
+      "to": "tmux-web/static/js/terminal/artifact-links.js",
+      "type": "call",
+      "fromElement": "updateIcons",
+      "toElement": "Math.min"
+    },
+    {
+      "from": "tmux-web/static/js/terminal/artifact-links.js",
+      "to": "tmux-web/static/js/terminal/artifact-links.js",
+      "type": "call",
+      "fromElement": "updateIcons",
+      "toElement": "Math.min"
+    },
+    {
+      "from": "tmux-web/static/js/terminal/artifact-links.js",
+      "to": "tmux-web/static/js/terminal/artifact-links.js",
+      "type": "call",
+      "fromElement": "updateIcons",
+      "toElement": "visible.has"
+    },
+    {
+      "from": "tmux-web/static/js/terminal/artifact-links.js",
+      "to": "tmux-web/static/js/terminal/artifact-links.js",
+      "type": "call",
+      "fromElement": "updateIcons",
+      "toElement": "icon.remove"
+    },
+    {
+      "from": "tmux-web/static/js/terminal/artifact-links.js",
+      "to": "tmux-web/static/js/terminal/artifact-links.js",
+      "type": "call",
+      "fromElement": "updateIcons",
+      "toElement": "icons.delete"
+    },
+    {
+      "from": "tmux-web/static/js/terminal/artifact-links.js",
+      "to": "tmux-web/static/js/terminal/artifact-links.js",
+      "type": "call",
+      "fromElement": "scheduleIcons",
+      "toElement": "requestAnimationFrame"
+    },
+    {
+      "from": "tmux-web/static/js/terminal/artifact-links.js",
+      "to": "tmux-web/static/js/terminal/artifact-links.js",
+      "type": "call",
+      "fromElement": "registerArtifactLinks",
+      "toElement": "term.onRender"
+    },
+    {
+      "from": "tmux-web/static/js/terminal/artifact-links.js",
+      "to": "tmux-web/static/js/terminal/artifact-links.js",
+      "type": "call",
+      "fromElement": "registerArtifactLinks",
+      "toElement": "term.onScroll"
+    },
+    {
+      "from": "tmux-web/static/js/terminal/artifact-links.js",
+      "to": "tmux-web/static/js/terminal/artifact-links.js",
+      "type": "call",
+      "fromElement": "registerArtifactLinks",
+      "toElement": "term.onResize"
+    },
+    {
+      "from": "tmux-web/static/js/terminal/artifact-links.js",
+      "to": "tmux-web/static/js/terminal/artifact-links.js",
+      "type": "call",
+      "fromElement": "registerArtifactLinks",
+      "toElement": "term.buffer.onBufferChange"
+    },
+    {
+      "from": "tmux-web/static/js/terminal/artifact-links.js",
+      "to": "tmux-web/static/js/terminal/artifact-links.js",
+      "type": "call",
+      "fromElement": "registerArtifactLinks",
+      "toElement": "scheduleIcons"
+    },
+    {
+      "from": "tmux-web/static/js/terminal/artifact-links.js",
+      "to": "tmux-web/static/js/terminal/artifact-links.js",
+      "type": "call",
+      "fromElement": "registerArtifactLinks",
+      "toElement": "getContext"
+    },
+    {
+      "from": "tmux-web/static/js/terminal/artifact-links.js",
+      "to": "tmux-web/static/js/terminal/artifact-links.js",
+      "type": "call",
+      "fromElement": "registerArtifactLinks",
+      "toElement": "findArtifactLinks"
+    },
+    {
+      "from": "tmux-web/static/js/terminal/artifact-links.js",
+      "to": "tmux-web/static/js/terminal/artifact-links.js",
+      "type": "call",
+      "fromElement": "registerArtifactLinks",
+      "toElement": "links.find"
+    },
+    {
+      "from": "tmux-web/static/js/terminal/artifact-links.js",
+      "to": "tmux-web/static/js/terminal/artifact-links.js",
+      "type": "call",
+      "fromElement": "registerArtifactLinks",
+      "toElement": "position"
+    },
+    {
+      "from": "tmux-web/static/js/terminal/artifact-links.js",
+      "to": "tmux-web/static/js/terminal/artifact-links.js",
+      "type": "call",
+      "fromElement": "registerArtifactLinks",
+      "toElement": "position"
+    },
+    {
+      "from": "tmux-web/static/js/terminal/artifact-links.js",
+      "to": "tmux-web/static/js/terminal/artifact-links.js",
+      "type": "call",
+      "fromElement": "registerArtifactLinks",
+      "toElement": "position"
+    },
+    {
+      "from": "tmux-web/static/js/terminal/artifact-links.js",
+      "to": "tmux-web/static/js/terminal/artifact-links.js",
+      "type": "call",
+      "fromElement": "registerArtifactLinks",
+      "toElement": "position"
+    },
+    {
+      "from": "tmux-web/static/js/terminal/artifact-links.js",
+      "to": "tmux-web/static/js/terminal/artifact-links.js",
+      "type": "call",
+      "fromElement": "registerArtifactLinks",
+      "toElement": "activate"
+    },
+    {
       "from": "tmux-web/static/js/terminal/paste-files.js",
       "to": "tmux-web/static/js/core/state.js",
       "type": "import",
@@ -103389,10 +108951,268 @@
       "toElement": "setTimeout"
     },
     {
+      "from": "tmux-web/static/js/terminal/site-links.js",
+      "to": "tmux-web/static/js/core/state.js",
+      "type": "import",
+      "toElement": "state"
+    },
+    {
+      "from": "tmux-web/static/js/terminal/site-links.js",
+      "to": "tmux-web/static/js/core/api.js",
+      "type": "import",
+      "toElement": "parseGlobalId"
+    },
+    {
+      "from": "tmux-web/static/js/terminal/site-links.js",
+      "to": "tmux-web/static/js/core/api.js",
+      "type": "import",
+      "toElement": "withServerParam"
+    },
+    {
+      "from": "tmux-web/static/js/terminal/site-links.js",
+      "to": "tmux-web/static/js/terminal/site-links.js",
+      "type": "call",
+      "fromElement": "initSitesGate",
+      "toElement": "state.remoteServers.map"
+    },
+    {
+      "from": "tmux-web/static/js/terminal/site-links.js",
+      "to": "tmux-web/static/js/terminal/site-links.js",
+      "type": "call",
+      "fromElement": "initSitesGate",
+      "toElement": "Promise.all"
+    },
+    {
+      "from": "tmux-web/static/js/terminal/site-links.js",
+      "to": "tmux-web/static/js/terminal/site-links.js",
+      "type": "call",
+      "fromElement": "initSitesGate",
+      "toElement": "origins.map"
+    },
+    {
+      "from": "tmux-web/static/js/terminal/site-links.js",
+      "to": "tmux-web/static/js/terminal/site-links.js",
+      "type": "call",
+      "fromElement": "initSitesGate",
+      "toElement": "fetch"
+    },
+    {
+      "from": "tmux-web/static/js/terminal/site-links.js",
+      "to": "tmux-web/static/js/terminal/site-links.js",
+      "type": "call",
+      "fromElement": "initSitesGate",
+      "toElement": "withServerParam"
+    },
+    {
+      "from": "tmux-web/static/js/terminal/site-links.js",
+      "to": "tmux-web/static/js/terminal/site-links.js",
+      "type": "call",
+      "fromElement": "initSitesGate",
+      "toElement": "capabilities.set"
+    },
+    {
+      "from": "tmux-web/static/js/terminal/site-links.js",
+      "to": "tmux-web/static/js/terminal/site-links.js",
+      "type": "call",
+      "fromElement": "initSitesGate",
+      "toElement": "response.json"
+    },
+    {
+      "from": "tmux-web/static/js/terminal/site-links.js",
+      "to": "tmux-web/static/js/terminal/site-links.js",
+      "type": "call",
+      "fromElement": "initSitesGate",
+      "toElement": "capabilities.set"
+    },
+    {
+      "from": "tmux-web/static/js/terminal/site-links.js",
+      "to": "tmux-web/static/js/terminal/site-links.js",
+      "type": "call",
+      "fromElement": "initSitesGate",
+      "toElement": "capabilities.values"
+    },
+    {
+      "from": "tmux-web/static/js/terminal/site-links.js",
+      "to": "tmux-web/static/js/terminal/site-links.js",
+      "type": "call",
+      "fromElement": "initSitesGate",
+      "toElement": "document.getElementById"
+    },
+    {
+      "from": "tmux-web/static/js/terminal/site-links.js",
+      "to": "tmux-web/static/js/terminal/site-links.js",
+      "type": "call",
+      "fromElement": "createSiteLinkHandler",
+      "toElement": "getContext"
+    },
+    {
+      "from": "tmux-web/static/js/terminal/site-links.js",
+      "to": "tmux-web/static/js/terminal/site-links.js",
+      "type": "call",
+      "fromElement": "createSiteLinkHandler",
+      "toElement": "isEnabled"
+    },
+    {
+      "from": "tmux-web/static/js/terminal/site-links.js",
+      "to": "tmux-web/static/js/terminal/site-links.js",
+      "type": "call",
+      "fromElement": "createSiteLinkHandler",
+      "toElement": "external"
+    },
+    {
+      "from": "tmux-web/static/js/terminal/site-links.js",
+      "to": "tmux-web/static/js/terminal/site-links.js",
+      "type": "call",
+      "fromElement": "createSiteLinkHandler",
+      "toElement": "load"
+    },
+    {
+      "from": "tmux-web/static/js/terminal/site-links.js",
+      "to": "tmux-web/static/js/terminal/site-links.js",
+      "type": "call",
+      "fromElement": "createSiteLinkHandler",
+      "toElement": "switchTab"
+    },
+    {
+      "from": "tmux-web/static/js/terminal/site-links.js",
+      "to": "tmux-web/static/js/terminal/site-links.js",
+      "type": "call",
+      "fromElement": "createSiteLinkHandler",
+      "toElement": "openSite"
+    },
+    {
+      "from": "tmux-web/static/js/terminal/site-links.js",
+      "to": "tmux-web/static/js/terminal/site-links.js",
+      "type": "call",
+      "fromElement": "createSiteLinkHandler",
+      "toElement": "report"
+    },
+    {
+      "from": "tmux-web/static/js/terminal/site-links.js",
+      "to": "tmux-web/static/js/terminal/site-links.js",
+      "type": "call",
+      "toElement": "createSiteLinkHandler"
+    },
+    {
+      "from": "tmux-web/static/js/terminal/site-links.js",
+      "to": "tmux-web/static/js/terminal/site-links.js",
+      "type": "call",
+      "toElement": "parseGlobalId"
+    },
+    {
+      "from": "tmux-web/static/js/terminal/site-links.js",
+      "to": "tmux-web/static/js/terminal/site-links.js",
+      "type": "call",
+      "toElement": "capabilities.get"
+    },
+    {
+      "from": "tmux-web/static/js/terminal/site-links.js",
+      "to": "tmux-web/static/js/terminal/site-links.js",
+      "type": "call",
+      "toElement": "Promise.all"
+    },
+    {
+      "from": "tmux-web/static/js/terminal/site-links.js",
+      "to": "tmux-web/static/js/terminal/site-links.js",
+      "type": "call",
+      "toElement": "import"
+    },
+    {
+      "from": "tmux-web/static/js/terminal/site-links.js",
+      "to": "tmux-web/static/js/terminal/site-links.js",
+      "type": "call",
+      "toElement": "import"
+    },
+    {
+      "from": "tmux-web/static/js/terminal/site-links.js",
+      "to": "tmux-web/static/js/terminal/site-links.js",
+      "type": "call",
+      "toElement": "window.open"
+    },
+    {
+      "from": "tmux-web/static/js/terminal/site-links.js",
+      "to": "tmux-web/static/js/terminal/site-links.js",
+      "type": "call",
+      "toElement": "window.alert"
+    },
+    {
+      "from": "tmux-web/static/js/terminal/theme-mapper.js",
+      "to": "tmux-web/static/js/terminal/theme-mapper.js",
+      "type": "call",
+      "fromElement": "applyTuiGlassPalette",
+      "toElement": "isSmokyGlassTheme"
+    },
+    {
+      "from": "tmux-web/static/js/terminal/theme-mapper.js",
+      "to": "tmux-web/static/js/terminal/theme-mapper.js",
+      "type": "call",
+      "fromElement": "applyTuiGlassPalette",
+      "toElement": "tuiPalettesBeforeGlass.has"
+    },
+    {
+      "from": "tmux-web/static/js/terminal/theme-mapper.js",
+      "to": "tmux-web/static/js/terminal/theme-mapper.js",
+      "type": "call",
+      "fromElement": "applyTuiGlassPalette",
+      "toElement": "tuiPalettesBeforeGlass.set"
+    },
+    {
+      "from": "tmux-web/static/js/terminal/theme-mapper.js",
+      "to": "tmux-web/static/js/terminal/theme-mapper.js",
+      "type": "call",
+      "fromElement": "applyTuiGlassPalette",
+      "toElement": "mapTermTheme"
+    },
+    {
+      "from": "tmux-web/static/js/terminal/theme-mapper.js",
+      "to": "tmux-web/static/js/terminal/theme-mapper.js",
+      "type": "call",
+      "fromElement": "applyTuiGlassPalette",
+      "toElement": "tuiPalettesBeforeGlass.has"
+    },
+    {
+      "from": "tmux-web/static/js/terminal/theme-mapper.js",
+      "to": "tmux-web/static/js/terminal/theme-mapper.js",
+      "type": "call",
+      "fromElement": "applyTuiGlassPalette",
+      "toElement": "tuiPalettesBeforeGlass.get"
+    },
+    {
+      "from": "tmux-web/static/js/terminal/theme-mapper.js",
+      "to": "tmux-web/static/js/terminal/theme-mapper.js",
+      "type": "call",
+      "fromElement": "applyTuiGlassPalette",
+      "toElement": "tuiPalettesBeforeGlass.delete"
+    },
+    {
+      "from": "tmux-web/static/js/terminal/xterm.js",
+      "to": "tmux-web/static/js/terminal/site-links.js",
+      "type": "import",
+      "toElement": "activateSiteLink"
+    },
+    {
+      "from": "tmux-web/static/js/terminal/xterm.js",
+      "to": "tmux-web/static/js/terminal/artifact-links.js",
+      "type": "import",
+      "toElement": "openArtifactPreview"
+    },
+    {
+      "from": "tmux-web/static/js/terminal/xterm.js",
+      "to": "tmux-web/static/js/terminal/artifact-links.js",
+      "type": "import",
+      "toElement": "registerArtifactLinks"
+    },
+    {
       "from": "tmux-web/static/js/terminal/xterm.js",
       "to": "tmux-web/static/js/core/state.js",
       "type": "import",
       "toElement": "state"
+    },
+    {
+      "from": "tmux-web/static/js/terminal/xterm.js",
+      "to": "tmux-web/static/js/core/api.js",
+      "type": "import",
+      "toElement": "apiFetch"
     },
     {
       "from": "tmux-web/static/js/terminal/xterm.js",
@@ -103445,6 +109265,34 @@
       "type": "call",
       "fromElement": "initTerminal",
       "toElement": "term.open"
+    },
+    {
+      "from": "tmux-web/static/js/terminal/xterm.js",
+      "to": "tmux-web/static/js/terminal/xterm.js",
+      "type": "call",
+      "fromElement": "initTerminal",
+      "toElement": "registerArtifactLinks"
+    },
+    {
+      "from": "tmux-web/static/js/terminal/xterm.js",
+      "to": "tmux-web/static/js/terminal/xterm.js",
+      "type": "call",
+      "fromElement": "initTerminal",
+      "toElement": "openArtifactPreview"
+    },
+    {
+      "from": "tmux-web/static/js/terminal/xterm.js",
+      "to": "tmux-web/static/js/terminal/xterm.js",
+      "type": "call",
+      "fromElement": "initTerminal",
+      "toElement": "activateArtifactOsc"
+    },
+    {
+      "from": "tmux-web/static/js/terminal/xterm.js",
+      "to": "tmux-web/static/js/terminal/xterm.js",
+      "type": "call",
+      "fromElement": "initTerminal",
+      "toElement": "activateSiteLink"
     },
     {
       "from": "tmux-web/static/js/terminal/xterm.js",
@@ -103575,7 +109423,26 @@
       "from": "tmux-web/static/js/themes/api.js",
       "to": "tmux-web/static/js/terminal/theme-mapper.js",
       "type": "import",
+      "toElement": "applyTuiGlassPalette"
+    },
+    {
+      "from": "tmux-web/static/js/themes/api.js",
+      "to": "tmux-web/static/js/terminal/theme-mapper.js",
+      "type": "import",
+      "toElement": "isSmokyGlassTheme"
+    },
+    {
+      "from": "tmux-web/static/js/themes/api.js",
+      "to": "tmux-web/static/js/terminal/theme-mapper.js",
+      "type": "import",
       "toElement": "mapTermTheme"
+    },
+    {
+      "from": "tmux-web/static/js/themes/api.js",
+      "to": "tmux-web/static/js/themes/api.js",
+      "type": "call",
+      "fromElement": "applyTheme",
+      "toElement": "isSmokyGlassTheme"
     },
     {
       "from": "tmux-web/static/js/themes/api.js",
@@ -103604,6 +109471,13 @@
       "type": "call",
       "fromElement": "applyTheme",
       "toElement": "console.warn"
+    },
+    {
+      "from": "tmux-web/static/js/themes/api.js",
+      "to": "tmux-web/static/js/themes/api.js",
+      "type": "call",
+      "fromElement": "applyTheme",
+      "toElement": "applyTuiGlassPalette"
     },
     {
       "from": "tmux-web/static/js/themes/api.js",
@@ -143618,6 +149492,12 @@
       "to": "tmux-web/static/sw.js",
       "type": "call",
       "toElement": "self.addEventListener"
+    },
+    {
+      "from": "tmux-web/static/sw.js",
+      "to": "tmux-web/static/sw.js",
+      "type": "call",
+      "toElement": "url.pathname.startsWith"
     },
     {
       "from": "tmux-web/static/sw.js",

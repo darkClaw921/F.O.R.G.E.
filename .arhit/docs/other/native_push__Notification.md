@@ -1,0 +1,3 @@
+# native_push::Notification
+
+Typed native notification carries persisted hostId, stable source-derived eventId, createdAt Unix seconds, kind, local origin and optional exact session/provider/account/portal/chat/conversation/message/task targets. Generic title/body contain no private message text or terminal output. payload strips title/body from forge routing metadata and writes them only into aps.alert, with4096 UTF8byte cap. Localization is validated separately before each device enqueue so Unicode expansion cannot exceed APNs limits. Resident clients receive the same structured envelope; stale automatic alerts can use createdAt while explicit taps still validate host/target identity. Source tmux-web/src/native_push/models.rs.

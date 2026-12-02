@@ -1,0 +1,3 @@
+# submitSiteAddress
+
+Async helper submitSiteAddress(value,{hasPreview,getContext,chooseContext,open,navigate}) validates/normalizes HTTP(S) addresses through siteUrl. Existing preview navigates with its existing pinned origin and dirty guard, without reading current terminal state. Otherwise synchronously snapshots getContext() then opens that exact source. With no session, delegates normalized URL to optional chooseContext, enabling a standalone manual entry chooser; it never selects an arbitrary session. Missing chooser retains clear error. Returns delegated result/promise, preserving API errors. Invalid URL is rejected before any chooser/open. See sites_manual_open.test.mjs for exact local/remote source and409 pane regression.

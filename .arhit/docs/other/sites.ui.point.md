@@ -1,0 +1,3 @@
+# sites.ui.point
+
+Map pointer coordinates through the persistent visible canvas.sites-frame getBoundingClientRect to current logical Chromium viewport width/height using pure model.pagePoint. Canvas stable DOM identity avoids Safari per-frame replacement/reflow and keeps selection/motion alignment stable. Pointerdown requires activepreview and local.frameReady; it no longer checks an img.src attribute. Frame backing dimensions reflect decodednaturalpixels while logical viewport metadata still controls page coordinates; proportional CSS scales canvas normally. Actual selection/edit dispatch remains on stage and exact preview/pane origin.

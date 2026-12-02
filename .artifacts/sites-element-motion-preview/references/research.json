@@ -1,0 +1,35 @@
+{
+  "reviewed_at": "2026-10-29T16:13:11.580444+00:00",
+  "user_preference": "Живое поле точек",
+  "sources": [
+    {
+      "url": "https://www.designdrastic.com/snippet/ai-flagship-animations-collection",
+      "demo_url": "https://www.designdrastic.com/snippet/ai-flagship-animations-collection/preview",
+      "kind": "Third-party authored reconstruction, not official ChatGPT UI",
+      "review": "Native CUA Chrome, ChatGPT + Image gen filters",
+      "observed": "Dark rectangular dot field, regular circular samples, soft lavender moving brightness blooms; separate broad pale diagonal shimmer study.",
+      "screenshot": "chatgpt-inspired-author-study.jpg"
+    },
+    {
+      "url": "https://cursor.com/blog/browser-visual-editor",
+      "kind": "Official Cursor article and embedded product recording",
+      "review": "Article opened in native Chrome; research agent inspected separate official video thumbnails",
+      "observed": "DOM selection bounds and component label, task in chat and later live UI change. Sampled frames do not establish a full-surface scanner animation.",
+      "video": "https://stream.mux.com/RmyHMtPxF7BJj006ZzNoWB1KHF9SeWZm9SLsqsAVzyiA.m3u8"
+    },
+    {
+      "url": "https://cursor.com/product",
+      "kind": "Official Cursor interactive product demo",
+      "review": "Official markup/CSS read by research agent",
+      "observed": "Shimmer confirmed on status text; not evidence of shimmer across a selected webpage element."
+    },
+    {
+      "url": "https://www.cssscript.com/4o-image-generation-reveal/",
+      "demo_url": "https://www.cssscript.com/demo/4o-image-generation-reveal/",
+      "kind": "Third-party authored ChatGPT-inspired reconstruction",
+      "review": "Native CUA Chrome visual review",
+      "observed": "Broad frosted image surface with a soft reveal boundary; distinct alternative, not the dot-field direction selected by user."
+    }
+  ],
+  "implementation_boundary": "New preview is an original adaptation of the observed dot-field material for FORGE elements. It is not claimed to reproduce official OpenAI or Cursor implementation. Production remains untouched."
+}

@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Liquid Glass для Forge · Демо</title>
+<style>
+  :root {
+    color-scheme: dark;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color: #f1f4fc;
+    background: #0f1119;
+    --muted: #aeb8cd;
+    --line: #ffffff20;
+    --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: radial-gradient(ellipse at 54% 0%, #263049 0, transparent 62%), #0f1119;
+  }
+  button, select { color: inherit; font: inherit; }
+  button, select, a { -webkit-tap-highlight-color: transparent; }
+  button, select { cursor: pointer; }
+  :focus-visible { outline: 2px solid #9de6ff; outline-offset: 3px; }
+  .page { width: min(100% - 64px, 1500px); margin: auto; padding: 28px 0 36px; }
+  .heading { margin-bottom: 27px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-size: 12px; letter-spacing: .16em; }
+  .brand-mark {
+    width: 25px;
+    height: 25px;
+    display: grid;
+    place-items: center;
+    border-radius: 7px;
+    background: linear-gradient(145deg, #fee3ae, #e79152);
+    box-shadow: 0 3px 16px #ee996e44, inset 0 1px 0 #fff9;
+    color: #241a26;
+    font: 800 14px/1 var(--mono);
+    letter-spacing: 0;
+  }
+  h1 { font-size: clamp(40px, 5.5vw, 77px); letter-spacing: -.065em; line-height: .98; margin: 17px 0 9px; }
+  .heading p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.5; }
+  .controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 12px 0;
+    border-block: 1px solid var(--line);
+    margin-bottom: 25px;
+  }
+  .views {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px;
+    padding: 4px;
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    background: #080a116d;
+  }
+  .views button {
+    min-height: 31px;
+    padding: 4px 11px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    color: var(--muted);
+    background: transparent;
+    font-size: 12px;
+  }
+  .views button:hover { color: #fff; }
+  .views button[aria-pressed="true"] {
+    color: #fff;
+    border-color: #eef4ff2b;
+    background: linear-gradient(#bacfff30, #aec5ff16);
+    box-shadow: inset 0 1px 0 #ffffff2c, 0 3px 8px #0004;
+  }
+  .choice { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; font-size: 12px; color: var(--muted); }
+  .choice select {
+    min-height: 34px;
+    max-width: 100%;
+    border-radius: 9px;
+    padding: 4px 11px;
+    color: #f1f4fc;
+    border: 1px solid var(--line);
+    background: #252c3c;
+  }
+  .previews { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px; }
+  .previews[data-view]:not([data-view="all"]) { grid-template-columns: minmax(0, 1fr); }
+  .sample { min-width: 0; }
+  .sample-header { margin: 0 0 12px; }
+  .sample-header h2 { display: flex; align-items: center; gap: 9px; margin: 0 0 6px; font-size: 20px; letter-spacing: -.025em; }
+  .variant-letter {
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    color: var(--marker);
+    font: 700 12px/1 var(--mono);
+    background: #ffffff0a;
+  }
+  .sample-header p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.4; }
+  .sample[data-variant="a"] {
+    --marker: #c7bbff;
+    --glass: #161527b8;
+    --glass-solid: #221c32;
+    --text: #f4efff;
+    --dim: #d0c5ea;
+    --chrome-text: #e3d9ff;
+    --chrome-dim: #c5b8e1;
+    --chip: #d7baff25;
+    --link: #cde5ff;
+    --cmd: #e3d1ff;
+    --success: #a8efcf;
+    --rim: #e3d1ff66;
+    --blur: 17px;
+    --saturation: 1.18;
+    --round: 13px;
+    --edge: inset 0 1px 0 #f0dbff38, inset 0 -1px 0 #c995ff26;
+    --reflection: linear-gradient(145deg, #dea9ff12, transparent 42%, #eec3ff0c);
+    --scene-color: #242549;
+  }
+  .sample[data-variant="b"] {
+    --marker: #b0f4e2;
+    --glass: #e2fff8ac;
+    --glass-solid: #d0ebe5;
+    --text: #0b242a;
+    --dim: #284a52;
+    --chrome-text: #0f3035;
+    --chrome-dim: #284f54;
+    --chip: #efffffc4;
+    --link: #154d7a;
+    --cmd: #143d72;
+    --success: #134e3d;
+    --rim: #efffffd6;
+    --blur: 26px;
+    --saturation: 1.32;
+    --round: 21px;
+    --edge: inset 0 1px 0 #fff, inset 0 -2px 0 #ffffff54;
+    --reflection: linear-gradient(140deg, #fff4, #f5ffff03 61%, #fff4);
+    --scene-color: #34696d;
+  }
+  .sample[data-variant="c"] {
+    --marker: #a1e5ff;
+    --glass: #1027478f;
+    --glass-solid: #1c3653;
+    --text: #f1faff;
+    --dim: #d2e9f5;
+    --chrome-text: #e8f8ff;
+    --chrome-dim: #c1d9f3;
+    --chip: #a5d8ff39;
+    --link: #bef3ff;
+    --cmd: #c1e4ff;
+    --success: #b6f7e3;
+    --rim: #c3f1ffa3;
+    --blur: 6px;
+    --saturation: 1.45;
+    --round: 28px;
+    --edge: inset 0 1px 2px #d8faffb8, inset 1px 0 3px #abdcff70, inset -2px 0 6px #81c5fa49, inset 0 -2px 8px #c3f2ff47;
+    --reflection: linear-gradient(125deg, #81e9ff35, transparent 17%, transparent 72%, #bfe0ff38);
+    --scene-color: #183251;
+  }
+  .forge {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    gap: 9px;
+    min-height: 460px;
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    padding: 11px;
+    border: 1px solid #d2e4ff55;
+    border-radius: 21px;
+    color: var(--chrome-text);
+    background: var(--scene-color);
+    box-shadow: 0 17px 38px #08091264, inset 0 0 0 1px #ffffff0c;
+  }
+  .forge::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      repeating-radial-gradient(ellipse at 6% 112%, transparent 0 22px, #e7f4ff58 24px, transparent 26px 32px),
+      radial-gradient(ellipse at 97% 22%, #a999ef 1%, transparent 46%),
+      radial-gradient(ellipse at 12% 86%, #72d9c6 2%, transparent 48%),
+      conic-gradient(from 242deg at 73% 52%, #2b467c 4%, #78a1e1 15%, #373860 29%, #758dc3 38%, #445c93 57%, #596eb2 75%, #203a58);
+    background-blend-mode: soft-light, normal, normal, normal;
+  }
+  .forge::after {
+    content: "";
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: inset 0 1px 0 #ffffff68;
+  }
+  .glass {
+    background: var(--glass-solid);
+    border: 1px solid var(--rim);
+    box-shadow: var(--edge), 0 6px 16px #0003;
+  }
+  @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .glass {
+      background: var(--glass);
+      -webkit-backdrop-filter: blur(var(--blur)) saturate(var(--saturation));
+      backdrop-filter: blur(var(--blur)) saturate(var(--saturation));
+    }
+  }
+  .nav {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    flex-wrap: wrap;
+    padding: 5px;
+    border-radius: var(--round);
+    color: var(--chrome-dim);
+    background-image: var(--reflection);
+  }
+  .nav span {
+    min-width: 0;
+    padding: 6px clamp(4px, .45vw, 8px);
+    border-radius: calc(var(--round) - 4px);
+    font-size: 10px;
+    white-space: nowrap;
+  }
+  .nav .active {
+    color: var(--chrome-text);
+    font-weight: 700;
+    background: var(--chip);
+    box-shadow: inset 0 1px 0 #ffffff66, 0 1px 5px #16253c3d;
+  }
+  .workspace { display: grid; grid-template-columns: minmax(58px, 79px) minmax(0, 1fr); gap: 7px; min-width: 0; }
+  .sessions {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 5px;
+    min-width: 0;
+    border-radius: var(--round);
+    padding: 13px 5px 10px;
+    background-image: var(--reflection);
+    overflow: hidden;
+  }
+  .sessions-title { margin: 0 0 2px; padding-inline: 5px; color: var(--chrome-dim); font-size: 9px; }
+  .session {
+    display: block;
+    font-size: 9px;
+    line-height: 1.4;
+    padding: 5px 3px;
+    border-radius: 6px;
+    overflow-wrap: anywhere;
+  }
+  .session.current { background: var(--chip); font-weight: 700; }
+  .session::before {
+    content: "";
+    display: inline-block;
+    width: 5px;
+    height: 5px;
+    margin: 0 .4em .15em 0;
+    border-radius: 50%;
+    background: currentColor;
+    opacity: .6;
+  }
+  .local { margin: auto 0 0; padding: 5px; color: var(--chrome-dim); font: 9px var(--mono); }
+  .terminal {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    position: relative;
+    border-radius: var(--round);
+    color: var(--text);
+    background-image: var(--reflection);
+    overflow: hidden;
+  }
+  .terminal::before {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    inset: 1px;
+    border-radius: inherit;
+    box-shadow: var(--edge);
+  }
+  [data-variant="c"] .terminal::before {
+    inset: 3px;
+    border: 1px solid #d2f8ff46;
+    box-shadow: inset 2px 0 7px #d0e9ff70, inset -3px 0 9px #8fe2ff55;
+  }
+  .terminal-top {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 11px 13px;
+    margin: 0;
+    border-bottom: 1px solid var(--rim);
+    color: var(--dim);
+    font: 10px/1.3 var(--mono);
+  }
+  .terminal-top strong { color: var(--text); font-weight: 700; }
+  .output {
+    position: relative;
+    min-width: 0;
+    padding: 15px 13px 19px;
+    font: 11px/1.58 var(--mono);
+    overflow-wrap: anywhere;
+  }
+  .output p { margin: 0 0 8px; }
+  .output p:first-child { margin-bottom: 15px; }
+  .output p:last-child { margin: 19px 0 0; }
+  .command { color: var(--cmd); font-weight: 700; }
+  .ok { color: var(--success); font-weight: 700; }
+  .muted { color: var(--dim); }
+  .report {
+    color: var(--link);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-color: currentColor;
+    font-weight: 650;
+  }
+  .report:hover { text-decoration-thickness: 2px; }
+  .cursor {
+    display: inline-block;
+    width: .58em;
+    height: 1.05em;
+    background: currentColor;
+    opacity: .85;
+    vertical-align: -2px;
+  }
+  .dock {
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-wrap: wrap;
+    border-radius: var(--round);
+    padding: 6px 8px;
+    background-image: var(--reflection);
+    font: 9px/1.25 var(--mono);
+    color: var(--chrome-text);
+  }
+  .dock b { padding-inline: 3px; }
+  .dock span { background: var(--chip); border-radius: 5px; padding: 4px 5px; }
+  .summary { margin: 18px 0 0; color: var(--muted); font-size: 12px; }
+  .previews[data-view]:not([data-view="all"]) .forge { min-height: 485px; gap: 12px; padding: 16px; }
+  .previews[data-view]:not([data-view="all"]) .workspace { grid-template-columns: minmax(102px, 19%) minmax(0, 1fr); gap: 12px; }
+  .previews[data-view]:not([data-view="all"]) .output { font-size: 14px; padding: 22px 24px; }
+  .previews[data-view]:not([data-view="all"]) .terminal-top { padding: 14px 24px; font-size: 12px; }
+  .previews[data-view]:not([data-view="all"]) .nav span { font-size: 12px; padding: 7px 12px; }
+  .previews[data-view]:not([data-view="all"]) .sessions { padding: 14px 9px; }
+  .previews[data-view]:not([data-view="all"]) .session { padding: 8px; font-size: 12px; }
+  .previews[data-view]:not([data-view="all"]) .dock { font-size: 11px; }
+  dialog {
+    width: min(100% - 32px, 520px);
+    padding: 24px;
+    color: #f1f4fc;
+    background: #242b3d;
+    border: 1px solid #c8daff66;
+    border-radius: 18px;
+    box-shadow: 0 15px 80px #000b;
+  }
+  dialog::backdrop { background: #080b17ab; }
+  dialog h2 { margin: 0 0 8px; }
+  dialog p { line-height: 1.5; }
+  dialog code { overflow-wrap: anywhere; }
+  dialog button { padding: 8px 13px; border-radius: 8px; border: 1px solid #ffffff55; background: #354361; }
+  @media (max-width: 1070px) {
+    .page { width: calc(100% - 42px); }
+    .previews { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 750px) {
+    .page { width: calc(100% - 28px); }
+    .previews { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    .glass { background-color: var(--glass-solid); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  }
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="heading">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">F</span><strong>FORGE</strong> / WEB</div>
+    <h1>Liquid Glass</h1>
+    <p>Демо оформления вкладок и фона терминала. Вывод и команды для примера.</p>
+  </header>
+
+  <div class="controls">
+    <div class="views" role="group" aria-label="Режим просмотра">
+      <button type="button" data-view="all" aria-pressed="true">Сравнить</button>
+      <button type="button" data-view="a" aria-pressed="false" aria-label="Крупнее: A — Дымчатое">A</button>
+      <button type="button" data-view="b" aria-pressed="false" aria-label="Крупнее: B — Матовое">B</button>
+      <button type="button" data-view="c" aria-pressed="false" aria-label="Крупнее: C — Линза">C</button>
+    </div>
+    <label class="choice" for="choice">Мой вариант
+      <select id="choice">
+        <option value="">Не выбран</option>
+        <option value="a">A — Дымчатое</option>
+        <option value="b">B — Матовое</option>
+        <option value="c">C — Линза</option>
+      </select>
+    </label>
+  </div>
+
+  <div id="previews" class="previews" data-view="all">
+    <article class="sample" data-variant="a">
+      <header class="sample-header">
+        <h2><span class="variant-letter">A</span> Дымчатое</h2>
+        <p>Тёмное стекло с мягким свечением для работы с логами.</p>
+      </header>
+    </article>
+    <article class="sample" data-variant="b">
+      <header class="sample-header">
+        <h2><span class="variant-letter">B</span> Матовое</h2>
+        <p>Молочная поверхность и тёмный текст для светлой темы.</p>
+      </header>
+    </article>
+    <article class="sample" data-variant="c">
+      <header class="sample-header">
+        <h2><span class="variant-letter">C</span> Линза</h2>
+        <p>Прозрачное стекло с двойной кромкой и яркими бликами.</p>
+      </header>
+    </article>
+  </div>
+  <p id="summary" class="summary" aria-live="polite">Вариант пока не выбран.</p>
+</main>
+
+<template id="forge-preview">
+  <div class="forge">
+    <div class="nav glass" aria-label="Вкладки Forge">
+      <span aria-hidden="true">☰</span><span class="active">Terminal</span><span>Tasks</span>
+      <span>Git</span><span>Docker</span><span>Find</span><span>Э.Х.О</span>
+    </div>
+    <div class="workspace">
+      <aside class="sessions glass" aria-label="Сессии">
+        <p class="sessions-title">Сессии</p>
+        <span class="session current">forge-main</span>
+        <span class="session">family</span>
+        <span class="session">sandbox</span>
+        <span class="local">Local</span>
+      </aside>
+      <div class="terminal glass" role="region" aria-label="Демонстрационный вывод терминала">
+        <p class="terminal-top"><strong>1 · codex</strong><span>tmux</span></p>
+        <div class="output">
+          <p><span class="command">~/forge %</span> codex</p>
+          <p class="muted">› Проверь изометрическую сцену.</p>
+          <p><span class="ok">✓</span> Сцена загружена<br><span class="ok">✓</span> Кадры сопоставлены<br><span class="ok">✓</span> HTML-отчёт готов</p>
+          <p><a class="report" href="#report-dialog">build/verification/<wbr>isometric-comparison/<wbr>comparison.html&nbsp;↗</a></p>
+          <p><span class="command">~/forge %</span> <span class="cursor" aria-hidden="true"></span></p>
+        </div>
+      </div>
+    </div>
+    <div class="dock glass" aria-label="Панель команд">
+      <b>⌘ Команды</b><span>git status</span><span>clear</span>
+    </div>
+  </div>
+</template>
+
+<dialog id="report-dialog" aria-labelledby="report-title">
+  <h2 id="report-title">Пример ссылки на отчёт</h2>
+  <p><code>build/verification/isometric-comparison/comparison.html</code></p>
+  <p>В Forge этот путь открывает HTML-отчёт. Здесь показан демонстрационный вывод.</p>
+  <form method="dialog"><button type="submit">Закрыть</button></form>
+</dialog>
+
+<script>
+  const previews = document.getElementById('previews');
+  const samples = [...previews.querySelectorAll('.sample')];
+  const template = document.getElementById('forge-preview');
+  const views = [...document.querySelectorAll('.views button')];
+  const reportDialog = document.getElementById('report-dialog');
+  const choice = document.getElementById('choice');
+  const summary = document.getElementById('summary');
+
+  for (const sample of samples) {
+    sample.append(template.content.cloneNode(true));
+    sample.querySelector('.report').addEventListener('click', (event) => {
+      event.preventDefault();
+      reportDialog.showModal();
+    });
+  }
+
+  for (const button of views) {
+    button.addEventListener('click', () => {
+      const view = button.dataset.view;
+      previews.dataset.view = view;
+      for (const viewButton of views) {
+        viewButton.setAttribute('aria-pressed', String(viewButton === button));
+      }
+      for (const sample of samples) {
+        sample.hidden = view !== 'all' && sample.dataset.variant !== view;
+      }
+    });
+  }
+
+  choice.addEventListener('change', () => {
+    const label = choice.selectedOptions[0].textContent;
+    summary.textContent = choice.value ? 'Выбран вариант «' + label + '».' : 'Вариант пока не выбран.';
+  });
+
+  choice.value = '';
+</script>
+</body>
+</html>

@@ -1,0 +1,3 @@
+# tmux-web/static/css/sites.css
+
+Compact theme-aware Sites workbench styling with24px desktop top controls and existing narrow-window behavior. Production agent material adds .sites-agent-motion as an absolute transparent pointer-events:none canvas over the screenshot, z-index2; selection/drag overlays retain z-index3 for visible handles. No site pixels, text, layout or input are hidden by a backing layer. .sites-motion-status displays compact11px actual batch state near Send, with muted static completion/reload-wait states. General [hidden] guards preserve layout cleanup. Rendering color/alpha comes from motion.js rather than theme-dependent opaque CSS fills; no infinite CSS animations are introduced.

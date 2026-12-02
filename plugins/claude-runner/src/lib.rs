@@ -384,7 +384,7 @@ impl ClaudeRunner {
     /// Не блокирует caller'а на permit'е — permit берётся уже внутри
     /// spawned-таски, чтобы caller сразу получил `Receiver` и подписался на
     /// первые события.
-    pub async fn stream(&self, mut req: RunRequest) -> mpsc::Receiver<ClaudeEvent> {
+    pub async fn stream(&self, req: RunRequest) -> mpsc::Receiver<ClaudeEvent> {
         let (tx, rx) = mpsc::channel::<ClaudeEvent>(64);
 
         // Глобальный выключатель: дорогие запуски `claude -p` не должны

@@ -1,0 +1,3 @@
+# sites.ui.frameUnavailable
+
+Private UI recovery helper frameUnavailable(text). If view is visible/current and no prior frameerror, cancel first-frame deadline, retain lastgood image if present, record message and show Повторить подключение button. Before any successful image the stage stays hidden and loading/error canvas text replaces broken-img alt. Button reconnects socket to same pinned preview without Page.reload, losing drafts, creating new previews or sending agent inputs. Repeated error frames do not append duplicate controls; successful later decode clears error and publishes Connected. Silent first frame is detected once after8seconds per connection, not periodic screenshot polling.

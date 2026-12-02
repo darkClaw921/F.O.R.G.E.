@@ -1,0 +1,3 @@
+# sites.ui.load
+
+Loads authoritative live preview DTOs with existing single-flight list protection. For every returned preview, remembers it and calls motion.update before rendering/activating, including after a hidden interval in which completion events may have been missed. show waits for this load before enabling graphics, preserving exact completed/pending_reload state instead of reviving a stale working animation. Remote preview records retain their separate origin routing and reconnect state feed. Errors remain visible and no independent polling or timer is added. Called before BOTH Sites-tab and document visibility restoration, with a post-await visibility/destroy guard before graphics/connect.

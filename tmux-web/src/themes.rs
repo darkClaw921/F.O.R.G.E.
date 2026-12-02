@@ -210,7 +210,7 @@ pub fn save(data_dir: &Path, state: &ThemesState) -> std::io::Result<()> {
 }
 
 // =============================================================================
-// Built-in presets — 13 тем
+// Built-in presets — 14 тем
 // =============================================================================
 
 /// Хелпер для лаконичного построения `String` из строкового литерала.
@@ -218,15 +218,16 @@ fn s(v: &str) -> String {
     v.to_string()
 }
 
-/// Возвращает 13 встроенных пресетов в фиксированном порядке.
+/// Возвращает 14 встроенных пресетов в фиксированном порядке.
 ///
 /// Список (в порядке возврата): Default, Dracula, Solarized Dark,
 /// Solarized Light, Monokai, Nord, Gruvbox Dark, One Dark, Tokyo Night,
-/// Catppuccin Latte, Catppuccin Frappé, Catppuccin Macchiato, Catppuccin Mocha.
+/// Catppuccin Latte, Catppuccin Frappé, Catppuccin Macchiato, Catppuccin Mocha,
+/// Дымчатое стекло.
 ///
 /// Для каждой темы:
 /// - `ui` — 11 цветов, подобранных под палитру (фон/текст/акцент/состояния).
-/// - `term` — 20 цветов из официальных репозиториев соответствующих тем.
+/// - `term` — 20 цветов из палитры соответствующей темы.
 ///
 /// Default — baseline tmux-web (его палитра 1:1 с текущими hex-литералами в
 /// `style.css` и xterm-конфигом в `app.js`), используется как fallback при
@@ -779,6 +780,47 @@ pub fn built_in_presets() -> Vec<Theme> {
                 bright_white: s("#a6adc8"),
             },
         },
+        // Непрозрачная палитра для карточки и запасного режима. В рабочем
+        // терминале прозрачность применяется фронтендом по id темы.
+        Theme {
+            id: s("smoky-glass"),
+            name: s("Дымчатое стекло"),
+            ui: UiColors {
+                bg: s("#161527"),
+                bg_elev: s("#201c31"),
+                fg: s("#f4efff"),
+                fg_dim: s("#c5b8e1"),
+                border: s("#625578"),
+                accent: s("#c7bbff"),
+                warn: s("#efcd94"),
+                danger: s("#ef9aaa"),
+                p0: s("#ef9aaa"),
+                p1: s("#efcd94"),
+                p2: s("#c7bbff"),
+            },
+            term: TermColors {
+                foreground: s("#f4efff"),
+                background: s("#221c32"),
+                cursor: s("#e8e2f5"),
+                selection: s("#534473"),
+                black: s("#302642"),
+                red: s("#ef9aaa"),
+                green: s("#9aeac3"),
+                yellow: s("#efcd94"),
+                blue: s("#a3c7ff"),
+                magenta: s("#c0a9ff"),
+                cyan: s("#8bd8e3"),
+                white: s("#ded6f4"),
+                bright_black: s("#a198b8"),
+                bright_red: s("#ffc0cb"),
+                bright_green: s("#b8f5d6"),
+                bright_yellow: s("#ffe0a8"),
+                bright_blue: s("#cde5ff"),
+                bright_magenta: s("#dec9ff"),
+                bright_cyan: s("#b2edf6"),
+                bright_white: s("#f4efff"),
+            },
+        },
     ]
 }
 
@@ -806,11 +848,11 @@ mod tests {
     #[test]
     fn presets_count_and_unique_ids() {
         let presets = built_in_presets();
-        assert_eq!(presets.len(), 13);
+        assert_eq!(presets.len(), 14);
         let mut ids: Vec<&str> = presets.iter().map(|t| t.id.as_str()).collect();
         ids.sort();
         ids.dedup();
-        assert_eq!(ids.len(), 13, "preset ids must be unique");
+        assert_eq!(ids.len(), presets.len(), "preset ids must be unique");
         // Default присутствует.
         assert!(presets.iter().any(|t| t.id == "default"));
         // Default = baseline tmux-web.
@@ -883,5 +925,30 @@ mod tests {
         assert!(find_preset("catppuccin-macchiato").is_some());
         assert!(find_preset("catppuccin-mocha").is_some());
         assert!(find_preset("nope").is_none());
+    }
+
+    #[test]
+    fn smoky_glass_is_opt_in_and_selection_survives_reload() {
+        let dir = tempdir("smoky-glass");
+        let previous_state = ThemesState {
+            active: "dracula".to_string(),
+            ..Default::default()
+        };
+        save(&dir, &previous_state).unwrap();
+
+        let smoky = find_preset("smoky-glass").unwrap();
+        assert_eq!(smoky.name, "Дымчатое стекло");
+        assert_eq!(load(&dir), previous_state);
+
+        let selected = ThemesState {
+            active: smoky.id.clone(),
+            ..previous_state
+        };
+        save(&dir, &selected).unwrap();
+        let reloaded = load(&dir);
+        assert_eq!(reloaded, selected);
+        assert_eq!(find_preset(&reloaded.active), Some(smoky));
+
+        let _ = std::fs::remove_dir_all(&dir);
     }
 }

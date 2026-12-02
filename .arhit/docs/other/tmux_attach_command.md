@@ -1,0 +1,3 @@
+# tmux_attach_command
+
+Приватный builder в tmux-web/src/pty.rs создаёт tmux -u attach -t <session> с TERM=xterm-256color. Обязательный -u объявляет поддержку UTF-8 в веб-терминале и SwiftTerm независимо от LANG/LC_CTYPE/LC_ALL процесса-хоста. При запуске FORGE из Finder locale часто отсутствует; без -u tmux заменяет кириллицу, Unicode-пунктуацию и другие не-ASCII символы буквальными подчёркиваниями ещё до WebSocket. Остальное окружение наследуется без изменения; не изменяются locale системы, настройки tmux, пользовательские сессии или shell. Параметр session остаётся отдельным аргументом. Builder используется spawn_tmux_attach и тестом с приватным tmux-сокетом.

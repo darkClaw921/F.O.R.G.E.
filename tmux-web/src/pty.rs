@@ -1,5 +1,5 @@
 //! PTY-обёртки над `portable-pty` для запуска интерактивных TUI-программ:
-//! `tmux attach -t <session>` ([`spawn_tmux_attach`]) и `lazygit`
+//! `tmux -u attach -t <session>` ([`spawn_tmux_attach`]) и `lazygit`
 //! ([`spawn_lazygit`]).
 //!
 //! [`PtyHandle`] инкапсулирует master-сторону псевдотерминала, дочерний процесс
@@ -261,7 +261,18 @@ impl PtyHandle {
     }
 }
 
-/// Спавнит `tmux attach -t <session>` внутри нового PTY размера `cols × rows`.
+/// Создаёт UTF-8 tmux-клиент для терминалов FORGE независимо от locale хоста.
+/// `-u` предотвращает замену Unicode подчёркиваниями при запуске из Finder.
+fn tmux_attach_command(session: &str) -> CommandBuilder {
+    let mut cmd = CommandBuilder::new("tmux");
+    cmd.args(["-u", "attach", "-t", session]);
+    cmd.env("TERM", "xterm-256color");
+    cmd
+}
+
+/// Спавнит `tmux -u attach -t <session>` внутри нового PTY размера `cols × rows`.
+/// UTF-8 вывод включён явно: веб- и нативный терминалы поддерживают Unicode,
+/// даже если приложение-хост запущено без LANG/LC_CTYPE (например, из Finder).
 ///
 /// Стартовое окружение:
 /// - `TERM=xterm-256color` — обязательно, иначе tmux зайдёт в degraded-режим.
@@ -282,14 +293,12 @@ pub fn spawn_tmux_attach(session: &str, cols: u16, rows: u16) -> Result<PtyHandl
         })
         .context("openpty failed")?;
 
-    let mut cmd = CommandBuilder::new("tmux");
-    cmd.args(["attach", "-t", session]);
-    cmd.env("TERM", "xterm-256color");
+    let cmd = tmux_attach_command(session);
 
     let child = pair
         .slave
         .spawn_command(cmd)
-        .with_context(|| format!("failed to spawn `tmux attach -t {session}`"))?;
+        .with_context(|| format!("failed to spawn `tmux -u attach -t {session}`"))?;
 
     // После spawn slave-fd нам больше не нужен в текущем процессе: ребёнок
     // унаследовал fd. Закрываем slave явно, иначе master-side EOF не
@@ -610,6 +619,120 @@ impl Drop for PtyHandle {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// Проверяет реальные байты PTY при C locale, не используя сервер пользователя.
+    /// Удаление production-флага -u превращает русские буквы и •/— в «_».
+    #[test]
+    fn tmux_attach_preserves_unicode_without_utf8_locale() {
+        use std::process::Command;
+        use std::time::Duration;
+
+        let tmux = which_in_path("tmux").expect("tmux required for UTF-8 PTY regression");
+        let dir = tempfile::tempdir().unwrap();
+        let socket = dir.path().join("tmux.sock");
+        // Always address only this test's private server, including on assertion failure.
+        struct PrivateServer<'a> {
+            tmux: &'a Path,
+            socket: &'a Path,
+        }
+        impl Drop for PrivateServer<'_> {
+            fn drop(&mut self) {
+                let _ = Command::new(self.tmux)
+                    .args(["-S"])
+                    .arg(self.socket)
+                    .arg("kill-server")
+                    .env_remove("TMUX")
+                    .output();
+            }
+        }
+        let _server = PrivateServer {
+            tmux: &tmux,
+            socket: &socket,
+        };
+        let fixture = "FORGE_UTF8 Привет мир • — END";
+        let content = dir.path().join("fixture");
+        std::fs::write(&content, format!("{fixture}\n")).unwrap();
+        let mut server = Command::new(&tmux);
+        server
+            .env_remove("TMUX")
+            .env("LC_ALL", "C")
+            .args(["-S"])
+            .arg(&socket)
+            .args([
+                "-f",
+                "/dev/null",
+                "new-session",
+                "-d",
+                "-s",
+                "utf8",
+                "-x",
+                "100",
+                "-y",
+                "24",
+            ])
+            .arg(format!("/bin/cat '{}'; /bin/sleep 30", content.display()));
+        let started = server.output().unwrap();
+        assert!(
+            started.status.success(),
+            "private tmux: {}",
+            String::from_utf8_lossy(&started.stderr)
+        );
+
+        let pair = native_pty_system()
+            .openpty(PtySize {
+                rows: 24,
+                cols: 100,
+                pixel_width: 0,
+                pixel_height: 0,
+            })
+            .unwrap();
+        let mut cmd = tmux_attach_command("utf8");
+        // Keep production args; only isolate binary/socket/environment for this test.
+        cmd.get_argv_mut()[0] = tmux.clone().into_os_string();
+        cmd.get_argv_mut().splice(
+            1..1,
+            [
+                "-S".into(),
+                socket.clone().into_os_string(),
+                "-f".into(),
+                "/dev/null".into(),
+            ],
+        );
+        cmd.env_remove("TMUX");
+        cmd.env_remove("LANG");
+        cmd.env_remove("LC_CTYPE");
+        cmd.env("LC_ALL", "C");
+        let mut child = pair.slave.spawn_command(cmd).unwrap();
+        drop(pair.slave);
+        let mut reader = pair.master.try_clone_reader().unwrap();
+        let (tx, rx) = std::sync::mpsc::channel();
+        let read = std::thread::spawn(move || {
+            let mut bytes = Vec::new();
+            let mut buf = [0; 8192];
+            while let Ok(count) = reader.read(&mut buf) {
+                if count == 0 {
+                    break;
+                }
+                bytes.extend_from_slice(&buf[..count]);
+                if bytes
+                    .windows(fixture.len())
+                    .any(|w| w == fixture.as_bytes())
+                {
+                    break;
+                }
+            }
+            let _ = tx.send(bytes);
+        });
+        let result = rx.recv_timeout(Duration::from_secs(5));
+        let _ = child.kill();
+        let _ = child.wait();
+        drop(pair.master);
+        read.join().unwrap();
+        let bytes = result.expect("UTF-8 fixture missing from PTY output with C locale");
+        assert!(bytes
+            .windows(fixture.len())
+            .any(|w| w == fixture.as_bytes()));
+    }
 
     /// Проверяет, что PTY открывается даже для несуществующей сессии:
     /// процесс tmux запустится и быстро завершится, но spawn должен пройти.

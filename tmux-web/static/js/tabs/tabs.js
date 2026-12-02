@@ -12,7 +12,7 @@ import {
     $telegramToggle, $telegram,
     $vkToggle, $vk,
     $bitrixToggle, $b24,
-    $trackerToggle, $tracker,
+    $trackerToggle, $tracker, $sitesToggle, $sitesView,
 } from '../core/dom.js';
 import { scheduleResizeFromTerm } from '../terminal/xterm.js';
 import { connectTasksWs, fetchTasks, stopTasksPolling } from '../ws/tasks-ws.js';
@@ -38,7 +38,7 @@ export function switchTab(name) {
     if (name !== 'terminal' && name !== 'tasks' && name !== 'git'
         && name !== 'docker' && name !== 'telescope' && name !== 'echo'
         && name !== 'telegram' && name !== 'vk' && name !== 'bitrix'
-        && name !== 'tracker') return;
+        && name !== 'tracker' && name !== 'sites') return;
     if (state.activeTab === name) return;
     // Заставка лежит поверх области терминала — при переключении вкладок гасим её.
     hideScreensaver();
@@ -55,6 +55,7 @@ export function switchTab(name) {
     const onVk = name === 'vk';
     const onBitrix = name === 'bitrix';
     const onTracker = name === 'tracker';
+    const onSites = name === 'sites';
     $terminalEl.hidden = !onTerminal;
     if ($placeholder) $placeholder.hidden = !onTerminal;
     if ($windowBar) $windowBar.hidden = !onTerminal || !state.currentSession;
@@ -67,6 +68,8 @@ export function switchTab(name) {
     if ($vk) $vk.hidden = !onVk;
     if ($b24) $b24.hidden = !onBitrix;
     if ($tracker) $tracker.hidden = !onTracker;
+    if ($sitesView) $sitesView.hidden = !onSites;
+    if ($sitesToggle) $sitesToggle.classList.toggle('active', onSites);
 
     $tabTerminal.classList.toggle('active', onTerminal);
     $tabTasks.classList.toggle('active', onTasks);
@@ -106,7 +109,13 @@ export function switchTab(name) {
             .catch(() => { /* модуль не грузился — закрывать нечего */ });
     }
 
-    if (onTerminal) {
+    if (prev === 'sites' && !onSites) {
+        import('../sites/main.js').then((m) => m.initSites().hide()).catch(() => {});
+    }
+
+    if (onSites) {
+        import('../sites/main.js').then((m) => m.initSites().show()).catch((e) => console.warn('[sites]', e));
+    } else if (onTerminal) {
         requestAnimationFrame(() => {
             try { state.fitAddon && state.fitAddon.fit(); } catch (_) {}
             if (state.term) {

@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FORGE · Живое поле точек</title>
+<style>
+
+:root{color-scheme:dark;--bg:#151821;--panel:#1d2230;--border:#353d51;--fg:#dce2ef;--muted:#9aa6bc;--accent:#8facf5;--apply:0;--field-opacity:0}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:13px/1.45 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,select,input{font:inherit}button,select{color:var(--fg);background:#262d3d;border:1px solid var(--border);border-radius:4px;padding:4px 9px;min-height:26px}button{cursor:pointer}button:hover{background:#333e54}button:disabled{opacity:.45;cursor:default}:focus-visible{outline:2px solid var(--accent);outline-offset:3px}h1,h2,h3,p{margin:0}header{border-bottom:1px solid var(--border);padding:13px 22px 12px;background:#1a1e29}h1{font-size:18px;font-weight:600;letter-spacing:-.25px}.intro{color:var(--muted);margin-top:5px;font-size:12px;max-width:1000px}.demo-mark{display:inline-block;border:1px solid #5b6780;color:#bdccef;border-radius:3px;padding:2px 6px;font-size:10px;margin-right:8px;vertical-align:2px}.toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:7px 13px;margin-top:12px;font:11px/1.3 ui-monospace,SFMono-Regular,Menlo,monospace}.toolbar label{display:flex;align-items:center;gap:7px}.toolbar button,.toolbar select{font-size:11px;min-height:26px}.primary{border-color:#6c8bd1;color:#e0eaff;background:#324970}.toolbar .spacer{flex:1}.choice-summary{padding:8px 22px;font:11px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;border-bottom:1px solid var(--border);color:#b8c7e2;background:#202736}.statusbar{padding:10px 22px;display:flex;align-items:center;gap:14px;border-bottom:1px solid var(--border);font-size:12px}.statusbar strong{font-weight:600;min-width:164px}.statusbar p{color:var(--muted);flex:1}.clock{color:#b1bfd9;font:11px ui-monospace,SFMono-Regular,Menlo,monospace;white-space:nowrap}.phase-steps{display:flex;gap:12px;padding:8px 22px;color:#748199;font:10px ui-monospace,SFMono-Regular,Menlo,monospace}.phase-steps [data-active="true"]{color:#e4ecff}.phase-steps [data-complete="true"]{color:#a6b9d9}.notice{padding:0 22px 10px;color:var(--muted);font-size:11px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;padding:0 22px 22px;max-width:1900px;margin:0 auto}.demo-card{min-width:0;background:var(--panel);border:1px solid var(--border);border-radius:6px;overflow:hidden}.card-head{display:flex;gap:8px;align-items:center;padding:9px 10px;border-bottom:1px solid var(--border)}.variant-id{font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace;color:#c3d5ff;width:19px}.card-head h2{font-size:12px;flex:1;font-weight:600}.card-head button{font-size:10px;min-height:23px;padding:2px 6px}.site{padding:14px 13px 17px;background:#eef1f5;color:#1e2c42;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}.site-nav{display:flex;justify-content:space-between;align-items:center;padding:0 1px 12px;font-size:10px;color:#6d7787}.site-nav b{font-size:12px;font-weight:650;color:#243a54;letter-spacing:-.35px}.site-content{position:relative;isolation:isolate;height:178px;border-radius:8px;background:#fff;border:1px solid #d9e0ea;box-shadow:0 4px 15px #233a5610;overflow:hidden}.copy{position:absolute;inset:0;padding:16px 17px;z-index:1}.copy h3{font-size:19px;line-height:1.12;letter-spacing:-.5px;font-weight:650;max-width:250px;margin-bottom:10px}.copy p{font-size:11px;color:#6e7b8d;line-height:1.45;max-width:250px}.site-cta{font-size:10px;display:inline-block;margin-top:12px;padding:5px 9px;border-radius:4px;background:#254f8b;color:#fff}.old-copy{opacity:calc(1 - var(--apply));filter:blur(calc(var(--apply)*3px))}.new-copy{opacity:var(--apply);filter:blur(calc((1 - var(--apply))*9px))}.point-canvas{background:transparent;display:block;position:absolute;inset:0;width:100%;height:100%;z-index:2;opacity:var(--field-opacity);pointer-events:none}.target-bound{position:absolute;z-index:3;inset:0;border:1px solid #466f9a44;border-radius:8px;pointer-events:none}.phase-done .target-bound{border-color:#547b6d55}.phase-wait .target-bound{border-color:#b18849}.phase-error .target-bound{border-color:#af6764}.card-foot{display:flex;align-items:center;gap:8px;justify-content:space-between;padding:8px 10px 10px;min-height:44px}.card-foot label{display:flex;align-items:center;gap:6px;font:11px ui-monospace,SFMono-Regular,Menlo,monospace;cursor:pointer;white-space:nowrap}.card-foot input{accent-color:#a7beff}.card-description{color:var(--muted);font-size:10px;line-height:1.4;padding:9px 10px 0;min-height:46px}.state-tag{font:10px ui-monospace,SFMono-Regular,Menlo,monospace;color:#b5c5df}.compatibility{font:10px ui-monospace,SFMono-Regular,Menlo,monospace;color:#d2bd91;margin:0 10px 8px}.compatibility[hidden]{display:none}.focused .grid{grid-template-columns:minmax(0,920px);justify-content:center;padding-top:10px}.focused .demo-card{width:100%}.focused .site{padding:28px 36px 30px}.focused .site-content{height:260px}.focused .copy{padding:32px 38px}.focused .copy h3{font-size:33px;max-width:440px;margin-bottom:16px}.focused .copy p{font-size:14px;max-width:430px}.focused .site-cta{font-size:12px;padding:8px 13px;margin-top:20px}.focused .site-nav{font-size:12px;padding-bottom:20px}.focused .site-nav b{font-size:16px}.focused .card-description{font-size:12px;min-height:0}.focused .card-foot{min-height:45px}.hidden{display:none!important}.reduced .copy{filter:none}.paused-note{color:#e1c78f}.footer-note{padding:0 22px 22px;color:#8a99b2;font-size:11px;max-width:1100px}.footer-note a{color:#b7cafd}@media(max-width:1260px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}.toolbar .spacer{display:none}.statusbar{align-items:flex-start;flex-wrap:wrap}.statusbar p{min-width:240px}.focused .site{padding:20px}.phase-steps{flex-wrap:wrap}.focused .copy{padding:25px}.focused .copy h3{font-size:27px}}@media(prefers-reduced-motion:reduce){.copy{filter:none!important}}
+
+</style>
+</head>
+<body class="phase-idle">
+<header>
+<h1><span class="demo-mark">Демонстрация</span>Живое поле точек на выбранном элементе</h1>
+<p class="intro">Все изменения и состояния на этой странице — демонстрационные. Выбор пока не меняет FORGE.</p>
+<div class="toolbar">
+<button id="play" class="primary">Проиграть все</button><button id="pause" disabled>Пауза</button>
+<label for="speed">Скорость <select id="speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label>
+<label for="opacity">Непрозрачность <input id="opacity" type="range" min="0" max="60" value="24" step="1" style="width:85px"><output id="opacity-value" for="opacity">24%</output></label>
+<label for="stage">Этап <select id="stage"><option value="all">Весь цикл</option><option value="scan">Анализ</option><option value="work">Работа</option><option value="apply">Применение</option></select></label>
+<label for="scenario">Сценарий <select id="scenario"><option value="flow">Обычная работа</option><option value="wait">Ожидание ответа</option><option value="error">Ошибка</option><option value="done">Готовый результат</option></select></label>
+<span class="spacer"></span><label for="focus">Фокус <select id="focus"><option value="all">Все варианты</option></select></label><button id="clear-choice">Снять выбор</button>
+</div>
+</header>
+<div id="choice-summary" class="choice-summary" aria-live="polite">Вариант не выбран. Просмотр и фокус не выбирают вариант за вас.</div>
+<div class="statusbar"><strong id="status" role="status" aria-live="polite">Элемент выбран</strong><p id="status-detail">Нажмите «Проиграть все», чтобы сравнить один и тот же демонстрационный цикл.</p><span id="clock" class="clock">0.0 / 8.3 s</span></div>
+<div class="phase-steps" aria-label="Этапы демонстрации"><span data-step="scan">Анализ · 4 s</span><span data-step="work">Работа агента · 3 s</span><span data-step="apply">Применение · 1.3 s</span><span data-step="done">Готово</span></div>
+<p id="motion-note" class="notice">Ориентир A — интерпретация сторонней реконструкции генерации изображений, не официальный интерфейс OpenAI.</p>
+<main id="variants" class="grid" aria-label="Сравнение десяти анимаций"></main>
+<p class="footer-note">Визуальный ориентир: <a href="https://www.designdrastic.com/snippet/ai-flagship-animations-collection/preview" target="_blank" rel="noopener">сторонняя авторская реконструкция</a>, ChatGPT → Image gen → First Draft. Вариант A — наша интерпретация этого материала, а не точная копия интерфейса ChatGPT.</p>
+<p class="footer-note">Выбор фиксирует только предпочтение в этом демо. Для внедрения сообщите букву. Пауза останавливает сценарий на текущем моменте; после завершения, ожидания или ошибки движение останавливается.</p>
+<script>
+'use strict';
+const VARIANTS=[
+ ['A','Дрейф света','Основной ориентир: плотные круглые точки и два больших мягких лавандовых поля. Размер и яркость текут непрерывно.'],
+ ['B','Радиальная волна','Одна широкая волна расходится от центра. Точки остаются на местах, меняется только их объём и свет.'],
+ ['C','Орбитальные облака','Два мягких облака медленно обращаются вокруг центра поля. Ровная сетка не вращается.'],
+ ['D','Диагональное течение','Плотность и яркость спокойно перетекают по диагонали, без полосы сканирования и резких вспышек.'],
+ ['E','Интерференция','Две пространственные волны перекрываются и образуют плавно меняющиеся области усиления.'],
+ ['F','Дыхание кластеров','Три устойчивых скопления поочерёдно расширяются и сжимаются. Центры остаются на месте.'],
+ ['G','Прилив','Большая мягкая волна поднимает и отпускает поле точек. Движение затрагивает всю поверхность.'],
+ ['H','Вихревое течение','Световые области закручиваются вокруг центра. Сами точки остаются круглыми и закреплёнными в сетке.'],
+ ['I','Разделение и слияние','Два облака сходятся в одно общее пятно, затем расходятся. Материал остаётся непрерывным.'],
+ ['J','Поверх контента','Самое сдержанное поле: точки мельче и спокойнее, а исходный элемент остаётся полностью видимым.'],
+];
+const SCAN=4000,WORK=3000,APPLY=1300,TOTAL=SCAN+WORK+APPLY,HALT=SCAN+1500;
+const $=id=>document.getElementById(id),root=document.documentElement,body=document.body,cards=[];
+const clock={elapsed:0,playing:false,paused:false,last:null,raf:null,lastPaint:null,speed:1,scenario:'flow',phase:'idle',choice:null,stage:'all',stageComplete:false};
+const motion=matchMedia('(prefers-reduced-motion: reduce)'),renderers=new Map();
+let fieldAlpha=.24;
+function make(tag,className,text){const el=document.createElement(tag);if(className)el.className=className;if(text!==undefined)el.textContent=text;return el;}
+function copy(updated){const el=make('div',`copy ${updated?'new-copy':'old-copy'}`);el.setAttribute('aria-hidden','true');el.append(make('h3','',updated?'Create a calmer workspace':'Build your next workspace'),make('p','',updated?'A focused place for projects, ideas and the people you work with.':'Bring your projects, notes and conversations together in one place.'),make('span','site-cta',updated?'Explore the workspace':'Discover the workspace'));return el;}
+for(const [id,name,description]of VARIANTS){
+ const card=make('article','demo-card');card.dataset.variant=id;
+ const head=make('div','card-head');head.append(make('span','variant-id',id),make('h2','',name));
+ const focusButton=make('button','','Фокус');focusButton.type='button';focusButton.setAttribute('aria-label',`Фокус: ${id} ${name}`);focusButton.addEventListener('click',()=>setFocus(id));head.append(focusButton);
+ const repeat=make('button','','Повтор');repeat.type='button';repeat.setAttribute('aria-label',`Повторить сценарий для сравнения ${id}`);repeat.addEventListener('click',replay);head.append(repeat);
+ const site=make('div','site'),nav=make('div','site-nav');nav.append(make('b','','Atelier'),make('span','','Projects     About     Contact'));
+ const target=make('div','site-content');target.append(copy(false),copy(true));const canvas=make('canvas','point-canvas');canvas.setAttribute('aria-hidden','true');target.append(canvas,make('div','target-bound'));site.append(nav,target);
+ const desc=make('p','card-description',description),foot=make('div','card-foot'),label=make('label'),radio=make('input');radio.type='radio';radio.name='effect-choice';radio.value=id;radio.id=`choose-${id}`;radio.addEventListener('change',()=>choose(id));label.append(radio,document.createTextNode(`Выбрать ${id}`));foot.append(label,make('span','state-tag','Элемент выбран'));
+ const compatibility=make('p','compatibility','Режим совместимости');compatibility.hidden=true;
+ card.append(head,site,desc,foot,compatibility);$('variants').append(card);cards.push(card);
+ const option=make('option','',`${id} · ${name}`);option.value=id;$('focus').append(option);
+}
+const VERTEX='attribute vec2 a_position;void main(){gl_Position=vec4(a_position,0.0,1.0);}';
+const FRAGMENT=`precision mediump float;
+uniform vec2 u_resolution;uniform vec2 u_css;uniform float u_time;uniform float u_variant;uniform float u_alpha;
+float bloom(vec2 p,vec2 c,float r,float aspect){vec2 d=(p-c)*vec2(aspect,1.0);return exp(-dot(d,d)/(r*r));}
+float field(vec2 p,float t,float v,float aspect){
+ vec2 c1=vec2(.34+.14*sin(t*.55),.36+.14*cos(t*.43));
+ vec2 c2=vec2(.68+.13*cos(t*.40),.64+.16*sin(t*.52));
+ float f=.72*bloom(p,c1,.43,aspect)+.75*bloom(p,c2,.37,aspect);
+ vec2 d=(p-vec2(.5))*vec2(aspect,1.0);
+ if(v>.5&&v<1.5){float r=length(d);f=.18+.64*(.5+.5*sin(r*9.0-t*1.45))*exp(-r*r*.65);}
+ else if(v<2.5&&v>1.5){c1=vec2(.5+.23*cos(t*.65),.5+.25*sin(t*.65));c2=vec2(.5+.23*cos(t*.65+3.14159),.5+.25*sin(t*.65+3.14159));f=.78*bloom(p,c1,.36,aspect)+.78*bloom(p,c2,.36,aspect);}
+ else if(v<3.5&&v>2.5){f=.16+.67*(.5+.5*sin((p.x*1.4+p.y)*4.2-t*1.0));f*=.80+.20*cos(p.y*2.0+t*.25);}
+ else if(v<4.5&&v>3.5){vec2 a=(p-vec2(.28,.35))*vec2(aspect,1.0),b=(p-vec2(.74,.67))*vec2(aspect,1.0);f=.48+.24*sin(length(a)*10.0-t*1.8)+.24*sin(length(b)*11.0+t*1.25);}
+ else if(v<5.5&&v>4.5){f=.8*bloom(p,vec2(.25,.4),.22+.10*(.5+.5*sin(t*.9)),aspect)+.7*bloom(p,vec2(.51,.65),.23+.11*(.5+.5*sin(t*.9+2.1)),aspect)+.8*bloom(p,vec2(.78,.35),.22+.10*(.5+.5*sin(t*.9+4.2)),aspect);}
+ else if(v<6.5&&v>5.5){f=.17+.73*(.5+.5*sin(p.y*4.3+t*.9+sin(p.x*3.0)*.8));}
+ else if(v<7.5&&v>6.5){float angle=atan(d.y,d.x),r=length(d);f=.38+.36*sin(angle*2.0+r*7.5-t*1.1)*exp(-r*.5)+.18*bloom(p,vec2(.5),.5,aspect);}
+ else if(v<8.5&&v>7.5){float spread=.06+.25*(.5+.5*sin(t*.72));f=.85*bloom(p,vec2(.5-spread,.46),.38,aspect)+.85*bloom(p,vec2(.5+spread,.54),.38,aspect);}
+ else if(v>8.5){f*=.66;}
+ return clamp(f,.0,1.0);
+}
+void main(){
+ vec2 pixel=vec2(gl_FragCoord.x,u_resolution.y-gl_FragCoord.y)*u_css/u_resolution;
+ float pitch=5.4;vec2 center=(floor(pixel/pitch)+.5)*pitch;
+ vec2 p=center/u_css;float f=field(p,u_time,u_variant,u_css.x/u_css.y);
+ float radius=.43+1.72*pow(f,1.12);float distanceToCenter=length(pixel-center);
+ float mask=1.0-smoothstep(radius-.28,radius+.28,distanceToCenter);
+ vec3 ink=mix(vec3(.19,.25,.44),vec3(.39,.30,.57),f);
+ float alpha=mask*u_alpha*(.5+.5*f);
+ gl_FragColor=vec4(ink*alpha,alpha);
+}`;
+function createShader(gl,type,source){const shader=gl.createShader(type);gl.shaderSource(shader,source);gl.compileShader(shader);if(!gl.getShaderParameter(shader,gl.COMPILE_STATUS)){const error=gl.getShaderInfoLog(shader)||'Shader compilation failed';gl.deleteShader(shader);throw Error(error);}return shader;}
+function fallbackSample(x,y,t,v,aspect){
+ const g=(cx,cy,r)=>Math.exp(-(((x-cx)*aspect)**2+(y-cy)**2)/(r*r));
+ let f=.72*g(.34+.14*Math.sin(t*.55),.36+.14*Math.cos(t*.43),.43)+.75*g(.68+.13*Math.cos(t*.4),.64+.16*Math.sin(t*.52),.37);
+ const dx=(x-.5)*aspect,dy=y-.5,r=Math.hypot(dx,dy);
+ if(v===1)f=.18+.64*(.5+.5*Math.sin(r*9-t*1.45))*Math.exp(-r*r*.65);
+ if(v===2)f=.78*g(.5+.23*Math.cos(t*.65),.5+.25*Math.sin(t*.65),.36)+.78*g(.5-.23*Math.cos(t*.65),.5-.25*Math.sin(t*.65),.36);
+ if(v===3)f=(.16+.67*(.5+.5*Math.sin((x*1.4+y)*4.2-t)))*(.8+.2*Math.cos(y*2+t*.25));
+ if(v===4)f=.48+.24*Math.sin(Math.hypot((x-.28)*aspect,y-.35)*10-t*1.8)+.24*Math.sin(Math.hypot((x-.74)*aspect,y-.67)*11+t*1.25);
+ if(v===5)f=.8*g(.25,.4,.22+.1*(.5+.5*Math.sin(t*.9)))+.7*g(.51,.65,.23+.11*(.5+.5*Math.sin(t*.9+2.1)))+.8*g(.78,.35,.22+.1*(.5+.5*Math.sin(t*.9+4.2)));
+ if(v===6)f=.17+.73*(.5+.5*Math.sin(y*4.3+t*.9+Math.sin(x*3)*.8));
+ if(v===7)f=.38+.36*Math.sin(Math.atan2(dy,dx)*2+r*7.5-t*1.1)*Math.exp(-r*.5)+.18*g(.5,.5,.5);
+ if(v===8){const spread=.06+.25*(.5+.5*Math.sin(t*.72));f=.85*g(.5-spread,.46,.38)+.85*g(.5+spread,.54,.38);}
+ if(v===9)f*=.66;return clamp(f);
+}
+function createRenderer(card,index){
+ let canvas=card.querySelector('canvas');const label=card.querySelector('.compatibility');let gl,program,buffer,vs,fs;
+ const fallback=(reason)=>{
+  console.warn('[Sites point-field compatibility]',card.dataset.variant,reason);label.hidden=false;card.dataset.renderer='canvas';card.dataset.renderError=String(reason).slice(0,300);
+  if(gl){if(buffer)gl.deleteBuffer(buffer);if(program)gl.deleteProgram(program);}
+  const fresh=make('canvas','point-canvas');fresh.setAttribute('aria-hidden','true');canvas.replaceWith(fresh);canvas=fresh;const ctx=canvas.getContext('2d');
+  return {draw(t){const rect=canvas.getBoundingClientRect(),w=Math.max(1,Math.round(rect.width)),h=Math.max(1,Math.round(rect.height));if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}if(!ctx)return;ctx.clearRect(0,0,w,h);const pitch=6.5;for(let y=pitch/2;y<h;y+=pitch)for(let x=pitch/2;x<w;x+=pitch){const f=fallbackSample(x/w,y/h,t,index,w/h),r=.5+2.0*f;ctx.fillStyle=`rgba(${Math.round(48+51*f)},${Math.round(64+13*f)},${Math.round(112+33*f)},${fieldAlpha*(.5+.5*f)})`;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();}},dispose(){}};
+ };
+ try{
+  gl=canvas.getContext('webgl',{alpha:true,antialias:false,preserveDrawingBuffer:true,premultipliedAlpha:true,powerPreference:'low-power'});if(!gl)throw Error('WebGL unavailable');
+  vs=createShader(gl,gl.VERTEX_SHADER,VERTEX);fs=createShader(gl,gl.FRAGMENT_SHADER,FRAGMENT);program=gl.createProgram();gl.attachShader(program,vs);gl.attachShader(program,fs);gl.linkProgram(program);gl.deleteShader(vs);gl.deleteShader(fs);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program)||'Shader linking failed');
+  buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);gl.useProgram(program);const position=gl.getAttribLocation(program,'a_position');gl.enableVertexAttribArray(position);gl.vertexAttribPointer(position,2,gl.FLOAT,false,0,0);
+  const res=gl.getUniformLocation(program,'u_resolution'),size=gl.getUniformLocation(program,'u_css'),time=gl.getUniformLocation(program,'u_time'),variant=gl.getUniformLocation(program,'u_variant'),alpha=gl.getUniformLocation(program,'u_alpha');gl.clearColor(0,0,0,0);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);card.dataset.renderer='webgl';
+  canvas.addEventListener('webglcontextlost',event=>{event.preventDefault();renderers.set(card,fallback('WebGL context lost'));render();},{once:true});
+  return {draw(t){const rect=canvas.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,1.25),w=Math.max(1,Math.round(rect.width*dpr)),h=Math.max(1,Math.round(rect.height*dpr));if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}gl.viewport(0,0,w,h);gl.clear(gl.COLOR_BUFFER_BIT);gl.useProgram(program);gl.uniform2f(res,w,h);gl.uniform2f(size,Math.max(1,rect.width),Math.max(1,rect.height));gl.uniform1f(time,t);gl.uniform1f(variant,index);gl.uniform1f(alpha,fieldAlpha);gl.drawArrays(gl.TRIANGLES,0,3);},dispose(){gl.deleteBuffer(buffer);gl.deleteProgram(program);}};
+ }catch(error){if(vs&&gl)gl.deleteShader(vs);if(fs&&gl)gl.deleteShader(fs);return fallback(error.message);}
+}
+function choose(id){clock.choice=id;$('choice-summary').textContent=`Выбран вариант ${id} · ${VARIANTS.find(v=>v[0]===id)[1]}. Это предпочтение в демо, не запуск внедрения.`;}
+function setFocus(id){$('focus').value=id;for(const card of cards)card.classList.toggle('hidden',id!=='all'&&card.dataset.variant!==id);$('play').textContent=id==='all'?'Проиграть все':'Проиграть';render();}
+function clamp(value){return Math.max(0,Math.min(1,value));}
+function ease(value){const x=clamp(value);return x*x*(3-2*x);}
+function phaseAt(ms){if(clock.scenario==='wait'&&ms>=HALT)return'wait';if(clock.scenario==='error'&&ms>=HALT)return'error';if(ms>=TOTAL)return'done';if(ms>=SCAN+WORK)return'apply';if(ms>=SCAN)return'work';return'scan';}
+function stageRange(){return clock.stage==='scan'?[0,SCAN]:clock.stage==='work'?[SCAN,SCAN+WORK]:clock.stage==='apply'?[SCAN+WORK,TOTAL]:[0,TOTAL];}
+function stopFrame(){if(clock.raf!==null)cancelAnimationFrame(clock.raf);clock.raf=null;clock.last=null;clock.lastPaint=null;}
+function updateMotion(){$('motion-note').textContent=motion.matches?'Уменьшение движения включено: поле неподвижно, этапы и смена контента остаются видимыми.':'Ориентир A — интерпретация сторонней реконструкции генерации изображений, не официальный интерфейс OpenAI.';render();}
+function render(){
+ const t=clock.elapsed,phase=clock.phase;body.className=[`phase-${phase}`,clock.paused?'paused':'',motion.matches?'reduced':'',$('focus').value!=='all'?'focused':''].filter(Boolean).join(' ');
+ const apply=ease((t-SCAN-WORK)/APPLY);root.style.setProperty('--apply',phase==='done'?1:apply);const opacity=phase==='idle'||phase==='done'?0:1-apply;root.style.setProperty('--field-opacity',opacity);
+ if(opacity>0&&!document.hidden)for(let i=0;i<cards.length;i++){const card=cards[i];if(card.classList.contains('hidden'))continue;let renderer=renderers.get(card);if(!renderer){renderer=createRenderer(card,i);renderers.set(card,renderer);}renderer.draw(motion.matches ? .8 : t/1000);}
+ const labels={idle:['Элемент выбран','Нажмите «Проиграть все», чтобы сравнить один и тот же демонстрационный цикл.'],scan:[t<180?'Элемент отправлен':'Анализ элемента','Демонстрация: живое поле собирает контекст выбранного блока. Далее — работа агента.'],work:['Агент работает · демо','Демонстрация: материал продолжает двигаться, пока агент обновляет выбранный элемент.'],apply:['Применение изменений','Демонстрация: точки растворяются, новое содержимое становится чётким.'],done:['Готово · демонстрация','Новый контент показан. Все изменения на этой странице — демонстрационные.'],wait:['Ожидает вашего ответа','Демонстрация: движение остановлено. Нужно уточнить изменение выбранного элемента.'],error:['Изменение не применено','Демонстрация ошибки: движение остановлено. Повтор запустит выбранный этап заново.']};
+ const [heading,detail]=labels[phase],suffix=clock.paused?' · пауза':clock.stageComplete?' · этап завершён':'';$('status').textContent=heading+suffix;$('status-detail').textContent=detail;$('status').classList.toggle('paused-note',clock.paused);const[start,end]=stageRange();$('clock').textContent=`${((t-start)/1000).toFixed(1)} / ${((end-start)/1000).toFixed(1)} s`;
+ for(const card of cards)card.querySelector('.state-tag').textContent=heading+suffix;
+ const phases=['scan','work','apply','done'];for(const el of document.querySelectorAll('[data-step]')){const current=phases.indexOf(phase);el.dataset.active=String(el.dataset.step===phase);el.dataset.complete=String(current>=0&&phases.indexOf(el.dataset.step)<current);}
+ $('pause').textContent=clock.paused?'Продолжить':'Пауза';$('pause').disabled=!clock.playing&&!clock.paused;body.dataset.phase=phase;body.dataset.elapsed=String(Math.round(t));body.dataset.playing=String(clock.playing);body.dataset.stage=clock.stage;body.dataset.stageComplete=String(clock.stageComplete);
+}
+function tick(now){clock.raf=null;if(!clock.playing)return;const[,end]=stageRange();if(clock.last!==null)clock.elapsed=Math.min(end,clock.elapsed+(now-clock.last)*clock.speed);clock.last=now;clock.phase=phaseAt(clock.elapsed);let final=false;if(clock.stage!=='all'&&clock.elapsed>=end){clock.phase=clock.stage;clock.stageComplete=true;clock.playing=false;stopFrame();final=true;}else if(['wait','error','done'].includes(clock.phase)){clock.playing=false;stopFrame();final=true;}if(final||clock.lastPaint===null||now-clock.lastPaint>=1000/30){clock.lastPaint=now;render();}if(clock.playing)clock.raf=requestAnimationFrame(tick);}
+function replay(){stopFrame();clock.elapsed=stageRange()[0];clock.phase=clock.stage==='all'?'scan':clock.stage;clock.stageComplete=false;clock.playing=true;clock.paused=false;render();clock.raf=requestAnimationFrame(tick);}
+$('play').addEventListener('click',replay);
+$('pause').addEventListener('click',()=>{if(clock.playing){clock.playing=false;clock.paused=true;stopFrame();}else if(clock.paused){clock.paused=false;clock.playing=true;clock.last=null;clock.raf=requestAnimationFrame(tick);}render();});
+$('speed').addEventListener('change',()=>{clock.speed=Number($('speed').value);clock.last=null;render();});
+$('opacity').addEventListener('input',()=>{fieldAlpha=Math.max(0,Math.min(.6,Number($('opacity').value)/100));$('opacity-value').textContent=`${Math.round(fieldAlpha*100)}%`;render();});
+$('focus').addEventListener('change',()=>setFocus($('focus').value));
+$('stage').addEventListener('change',()=>{clock.stage=$('stage').value;clock.scenario='flow';$('scenario').value='flow';replay();});
+$('scenario').addEventListener('change',()=>{stopFrame();clock.scenario=$('scenario').value;clock.stage='all';$('stage').value='all';clock.stageComplete=false;clock.paused=false;clock.elapsed=clock.scenario==='done'?TOTAL:clock.scenario==='flow'?0:HALT;clock.phase=clock.scenario==='flow'?'idle':phaseAt(clock.elapsed);clock.playing=false;render();});
+$('clear-choice').addEventListener('click',()=>{clock.choice=null;for(const input of document.querySelectorAll('[name="effect-choice"]'))input.checked=false;$('choice-summary').textContent='Вариант не выбран. Просмотр и фокус не выбирают вариант за вас.';});
+motion.addEventListener('change',updateMotion);
+window.addEventListener('resize',render);
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&clock.playing){clock.playing=false;clock.paused=true;stopFrame();render();}});
+window.addEventListener('pagehide',()=>{clock.paused=clock.playing;clock.playing=false;stopFrame();for(const renderer of renderers.values())renderer.dispose();renderers.clear();});
+updateMotion();
+</script>
+</body>
+</html>

@@ -1,0 +1,3 @@
+# sites-motion-demo.clock
+
+Shared bounded demo clock retained for the live-dot family: Analysis0–4000ms, Work4000–7000ms, Apply7000–8300ms; waiting/error halt at5500ms. Internal scan stage key is preserved for compatibility, but visible label is Analysis. Isolated stage replay freezes the final frame in that stage. Pause cancels rAF and preserves elapsed, resume resets timestamp without catch-up, speed scales elapsed, visibility loss pauses. tick uses one rAF clock and paints at most30fps based on lastPaint; terminal states schedule no future callback. Focus and repeat never change user radio choice. Pure Node checks verified phase boundaries, isolated holds, pause/resume, terminal cancellation and paint rate. Native CUA timing verification remains root-owned.

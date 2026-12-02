@@ -405,35 +405,7 @@ body.pwa-active.pwa-keyboard-open #terminal {
     display: none;
 }
 
-/* ──────────────── 8. Wake Lock toggle (settings-bar) ──────────── */
-
-/*
- * Кнопка «Не гасить экран» в #settings-bar (добавляется mobile.js при наличии
- * Wake Lock API). Согласована визуально с #project-settings/#screensaver-toggle.
- */
-.pwa-wakelock-toggle {
-    background: transparent;
-    border: none;
-    cursor: pointer;
-    font-size: 16px;
-    line-height: 1;
-    padding: 2px 4px;
-    color: var(--fg-dim, #8b949e);
-    opacity: 0.7;
-    transition: color 0.15s ease, opacity 0.15s ease;
-}
-
-.pwa-wakelock-toggle:hover {
-    opacity: 1;
-    color: var(--fg, #e6edf3);
-}
-
-.pwa-wakelock-toggle.active {
-    opacity: 1;
-    color: var(--warn, #d29922);
-}
-
-/* ──────────────── 9. status-dot в офлайне ─────────────────────── */
+/* ──────────────── 8. status-dot в офлайне ─────────────────────── */
 
 /*
  * Согласование status-dot с offline-баннером: в офлайне точка приглушается

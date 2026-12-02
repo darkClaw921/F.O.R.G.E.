@@ -1,0 +1,3 @@
+# projectMotionRects
+
+Project captured Sites element CSS rectangles onto screenshot display pixels. Parameters rects, original viewport(width,height) and current stage size(width,height). Returns validated/clipped disjoint geometry scaled independently in x/y exactly as the existing percentage selection overlay scales browser pixels. Invalid/zero output sizes return an empty array. No DOM access, device-pixel ratio or scroll assumptions are embedded: renderer applies its own bounded pixel ratio after projection. A changed remote viewport/navigation/scroll must invalidate the captured record rather than interpreting old bounds in a new coordinate generation.

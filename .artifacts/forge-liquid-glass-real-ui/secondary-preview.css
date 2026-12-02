@@ -1,0 +1,156 @@
+/* Fixture layout inside the original Forge pane containers. */
+.demo-tui-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: minmax(90px, 1fr);
+    gap: 8px;
+    height: 100%;
+    overflow: auto;
+    padding: 10px;
+}
+.demo-tui-panel {
+    min-width: 0;
+    border: 1px solid var(--border-input);
+    border-radius: 7px;
+    background: var(--bg);
+    color: var(--fg);
+    overflow: auto;
+    font: 12px/1.5 ui-monospace, Menlo, monospace;
+}
+.demo-tui-panel h3 {
+    margin: 0;
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--border-soft);
+    color: var(--accent);
+    font-size: inherit;
+}
+.demo-tui-panel pre {
+    margin: 0;
+    padding: 12px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font: inherit;
+}
+.demo-tui-key {
+    border: 1px solid var(--border-input);
+    border-radius: 4px;
+    background: var(--bg-input);
+    color: var(--fg);
+    min-width: 28px;
+    padding: 4px 8px;
+}
+.demo-timeline {
+    padding: 8px 12px;
+    overflow-x: auto;
+}
+.demo-timeline-lane {
+    display: grid;
+    grid-template-columns: minmax(140px, 1fr) minmax(180px, 3fr);
+    gap: 10px;
+    align-items: center;
+    padding: 7px 0;
+    border-bottom: 1px solid var(--border-soft);
+    color: var(--fg);
+    font-size: 12px;
+}
+.demo-timeline-bar {
+    width: 30%;
+    height: 9px;
+    border-radius: 99px;
+    background: var(--accent);
+}
+.demo-timeline-bar-1 { margin-inline-start: 10%; opacity: .65; }
+.demo-timeline-bar-2 { margin-inline-start: 28%; opacity: .85; }
+.demo-timeline-bar-3 { margin-inline-start: 50%; opacity: .55; }
+.demo-tracker-list { padding: 10px 12px; }
+.demo-tracker-board { display: grid; gap: 8px; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 10px; }
+.demo-tracker-list button.trk-item-title {
+    border: 0;
+    background: none;
+    color: inherit;
+    text-align: start;
+}
+.demo-sites-sample {
+    min-height: 100%;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    padding: 24px;
+    background: linear-gradient(150deg, #171f30, #252842 58%, #173840);
+    color: #eef6ff;
+    text-align: center;
+}
+.demo-sites-sample h2 { margin: 6px 0; }
+.demo-sites-sample small { color: #a7c6e7; font: 11px ui-monospace, monospace; letter-spacing: .14em; }
+.demo-meeting {
+    width: min(430px, 90vw);
+    padding: 20px;
+    border: 1px solid var(--border-input);
+    border-radius: 10px;
+    background: var(--bg-elev);
+    color: var(--fg);
+}
+.demo-meeting h2 { margin: 0; font-size: 16px; }
+.demo-meeting button { padding: 5px 8px; background: var(--bg-input); border: 1px solid var(--border-input); border-radius: 5px; color: var(--fg); }
+.demo-meeting::backdrop { background: #08101d91; }
+#ss-stage:has(.demo-tavern-scene) {
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 10px;
+    padding: 14px;
+    overflow: auto;
+}
+.demo-screensaver-note { color: var(--fg); }
+#ss-stage .demo-tavern-scene {
+    position: static;
+    transform: none;
+    font: clamp(6px, 1.2vw, 13px)/1.4 ui-monospace, Menlo, monospace;
+}
+.demo-analytics-bars {
+    display: flex;
+    align-items: end;
+    gap: 6%;
+    min-height: 130px;
+    height: 17vh;
+    padding: 8px 12px;
+    border-block-end: 1px solid var(--border-soft);
+}
+.demo-analytics-bars span {
+    flex: 1;
+    min-width: 8px;
+    border-radius: 4px 4px 0 0;
+    background: linear-gradient(var(--accent), var(--bg-input));
+}
+html[data-appearance="smoke"] :is(#telegram, #tracker) {
+    --t-panel: #1d162766;
+    --t-bar: #21192f70;
+    --t-active: #53657d59;
+}
+html[data-appearance="smoke"] #vk {
+    --v-panel: #1d162766;
+    --v-bar: #21192f70;
+    --v-active: #53657d59;
+}
+html[data-appearance="smoke"] #bitrix {
+    --b-panel: #1d162766;
+    --b-bar: #21192f70;
+    --b-active: #70625859;
+}
+html[data-appearance="smoke"] :is(#tg-session, #vk-session) {
+    background-color: transparent;
+}
+html[data-appearance="smoke"] :is(.kanban-col, .analytics-card, .analytics-tile, .home-card, .sites-inspector) {
+    border-color: #d2b4fb2e;
+    background: #211a3066;
+    box-shadow: inset 0 1px #e8ccff18;
+}
+html[data-appearance="smoke"] .demo-tui-panel {
+    background: color-mix(in srgb, var(--bg) 56%, transparent);
+    box-shadow: inset 0 1px rgb(209 224 255 / .08);
+}
+html[data-appearance="smoke"] .demo-meeting {
+    background: color-mix(in srgb, var(--bg-elev) 88%, transparent);
+    backdrop-filter: blur(14px);
+    box-shadow: inset 0 1px rgb(209 224 255 / .14), 0 22px 70px #010615aa;
+}

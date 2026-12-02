@@ -1,0 +1,3 @@
+# native_push::deliver_next
+
+Claims one due persistent APNs job only when global opt-in, pairing and the exact device environment signing scope are valid. Retires exhausted, missing/opted-out-device and >=2-hour-old events before any network request, so re-enabling after a long pause cannot emit stale alerts. Persists attempt lease before send; retries keep same eventId/createdAt/payload/APNs UUID/collapse ID and fixed APNs expiration at event creation+2hours.429/5xx backoff is bounded; uncertain network requests are not replayed. Definitive bad-token cleanup checks current token/registration timestamp; diagnostics never stringify token-bearing URLs. Source tmux-web/src/native_push/mod.rs.

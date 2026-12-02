@@ -1,0 +1,3 @@
+# sites.ui.act
+
+Typed REST action helper retaining opaque preview/server identity and updating authoritative Preview/Element replies. Before geometry-changing navigation/back/forward/viewport/edit/move/undo/redo/reset actions it invalidates any captured motion rectangles for that preview, preventing stale animations over moved elements. Draft/visibility/select operations preserve the sent snapshot; manual reload remains available for the existing pending-result flow. Error surfaces retain existing behavior. Native browse click/scroll/keyboard/paste/composition paths likewise invalidate motion before potentially changing page layout/scroll.

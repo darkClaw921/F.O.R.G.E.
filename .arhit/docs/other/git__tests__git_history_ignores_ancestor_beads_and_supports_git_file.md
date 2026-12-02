@@ -1,0 +1,3 @@
+# git::tests::git_history_ignores_ancestor_beads_and_supports_git_file
+
+Async integration regression using random tempfile root with ancestor.beads and child synthetic Git repository. fixture_repository writes fixed precomputed zlib loose objects (empty tree+synthetic fixed commit), HEAD/ref/config directly into isolated directory; no gitinit/add/commit commands, environment changes or userstore writes. Exercises list_commits and commit_detail from nested cwd, since bound, then .git-file indirection. Would fail when generic ancestor.beads resolver incorrectly selects parent. tempfile automatic cleanup.

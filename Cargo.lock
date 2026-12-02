@@ -612,7 +612,7 @@ dependencies = [
 
 [[package]]
 name = "devforge"
-version = "0.1.75"
+version = "0.1.76"
 dependencies = [
  "aes-gcm",
  "anyhow",
@@ -627,6 +627,7 @@ dependencies = [
  "forge-claude-runner",
  "forge-echo",
  "forge-meet",
+ "forge-sites",
  "forge-telegram",
  "forge-tracker",
  "forge-vk",
@@ -1012,6 +1013,26 @@ dependencies = [
  "tower",
  "tracing",
  "url",
+ "uuid",
+]
+
+[[package]]
+name = "forge-sites"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "async-trait",
+ "axum",
+ "base64",
+ "chrono",
+ "forge-atomic",
+ "forge-cdp",
+ "futures-util",
+ "serde",
+ "serde_json",
+ "tempfile",
+ "tokio",
+ "tokio-util",
  "uuid",
 ]
 
@@ -2777,6 +2798,7 @@ dependencies = [
  "bytes",
  "futures-core",
  "futures-util",
+ "h2",
  "http",
  "http-body",
  "http-body-util",

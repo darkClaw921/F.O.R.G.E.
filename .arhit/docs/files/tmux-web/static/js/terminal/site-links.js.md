@@ -1,0 +1,3 @@
+# tmux-web/static/js/terminal/site-links.js
+
+Origin-pinned link integration for the optional Sites plugin. initSitesGate probes enabled status locally and for configured remote servers using server-qualified requests, hides the navigation button when unavailable and does not launch a browser. createSiteLinkHandler validates HTTP(S), preserves modified clicks and disabled-plugin external browsing, captures a copy of source session/server before asynchronous imports, opens the Sites tab and passes the fixed context to openSite. The default handler supports both WebLinksAddon and OSC8 links; failures are shown explicitly without falling back to a different session. Dependency injection allows deterministic checks of asynchronous context changes and protocol handling.

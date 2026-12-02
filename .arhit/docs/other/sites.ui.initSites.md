@@ -1,0 +1,3 @@
+# sites.ui.initSites
+
+Lazily mounts/reuses singleton #sites-view; destroy resets singleton. Injects getContext from core state.currentSession and attachWsOrigin for already selected terminal ownership. Injects getContexts from local state.sessions and each remoteSessions map entry; explicit remote map origin is preserved even for identical names across servers. These read-only caches supply manual no-current-session choices without changing global terminal selection or importing view modules. Backend validates live agent presence and exact physical pane at open time; stale/missing sources produce normal errors instead of rebinding. Source-choice injection is independent from existing preview pinning and normal dirty navigation guard.

@@ -1,0 +1,3 @@
+# resumeSitesVisibility
+
+Small async lifecycle guard shared by Sites show() and document visibility restoration. Takes callbacks {load,mayResume,resume}. Awaits authoritative preview load, then checks the current visible/not-document-hidden/not-destroyed predicate and calls resume only if still valid, returning boolean. No timers/globals/DOM state are owned; callers decide when to enable motion and connect. A hide or destroy during pending load therefore cannot revive GPU/RAF/socket resources, and hidden completion history is observed before working feedback returns. Deterministic deferred-load tests verify both ordering and cancellation.

@@ -1,0 +1,3 @@
+# sites_host::Screen::ready
+
+Conservative native empty-composer guard used only after independently proving a controlling agent process. Rejects copy/dead/nonvisible cursor states, cursor positions beyond native prefix, unknown composers, ordinary draft text and multiline content before the recognized footer. Accepts empty native Codex/Claude ›/❯ prompts at column2 or recognized placeholder text when every visible suffix character is actually DIM. OpenCode/other unrecognized terminal layouts remain pending rather than risking overwriting input. Two matching captures and a repeated identity probe are required at delivery.

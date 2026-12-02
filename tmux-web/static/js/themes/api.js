@@ -12,7 +12,7 @@
 //   - buildThemePayload (app.js:5370)
 
 import { state } from '../core/state.js';
-import { mapTermTheme } from '../terminal/theme-mapper.js';
+import { applyTuiGlassPalette, isSmokyGlassTheme, mapTermTheme } from '../terminal/theme-mapper.js';
 
 export function applyTheme(theme) {
     if (!theme) return;
@@ -31,6 +31,11 @@ export function applyTheme(theme) {
         p2: '--p2',
     };
     const root = document.documentElement;
+    if (isSmokyGlassTheme(theme)) {
+        root.dataset.forgeTheme = theme.id;
+    } else {
+        delete root.dataset.forgeTheme;
+    }
     for (const [k, cssVar] of Object.entries(cssMap)) {
         const v = ui[k];
         if (typeof v === 'string' && v.length > 0) {
@@ -43,6 +48,9 @@ export function applyTheme(theme) {
         } catch (e) {
             console.warn('xterm options.theme assignment failed', e);
         }
+    }
+    for (const tab of [state.gitTerm, state.dockerTerm, state.telescopeTerm]) {
+        if (tab?.term) applyTuiGlassPalette(tab.term, theme);
     }
     state.activeTheme = theme;
 }

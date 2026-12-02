@@ -13,7 +13,10 @@
 //     lastResizeKey)
 //   - $terminalEl, $statusDot, $statusText, $placeholder из core/dom.js
 
+import { activateSiteLink } from './site-links.js';
+import { openArtifactPreview, registerArtifactLinks } from './artifact-links.js';
 import { state } from '../core/state.js';
+import { apiFetch } from '../core/api.js';
 import {
     $terminalEl,
     $statusDot,
@@ -62,11 +65,20 @@ export function initTerminal(termTheme) {
     });
 
     const fitAddon = new FitAddon();
-    const webLinksAddon = new WebLinksAddon();
+    const webLinksAddon = new WebLinksAddon(activateSiteLink);
     term.loadAddon(fitAddon);
     term.loadAddon(webLinksAddon);
 
     term.open($terminalEl);
+    const activateArtifactOsc = registerArtifactLinks(term, () => {
+        if (!state.currentSession || state.ws?.readyState !== WebSocket.OPEN) return null;
+        return { session: state.currentSession, origin: state.attachWsOrigin };
+    }, (context, path) => openArtifactPreview(apiFetch, context, path));
+    term.options.linkHandler = {
+        activate(event, uri, range) {
+            if (!activateArtifactOsc(range)) activateSiteLink(event, uri);
+        },
+    };
     // Первичная подгонка под контейнер.
     try {
         fitAddon.fit();

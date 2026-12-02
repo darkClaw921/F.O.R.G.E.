@@ -7,9 +7,8 @@ members = [
     "plugins/claude-runner",
     "plugins/echo",
     "plugins/echo-host-api",
-    # Листовой клиент Chrome DevTools Protocol — фундамент плагина forge-meet.
-    # Единственный потребитель — `plugins/meet`; ребро направлено только в эту
-    # сторону, чтобы подмена реализации CDP осталась работой внутри крейта.
+    # Листовой Chrome DevTools Protocol клиент для Meet и Sites.
+    # Оба плагина используют этот транспорт независимо друг от друга.
     "plugins/forge-cdp",
     # Плагин видеовстреч: бот в Chrome, запись звука, расшифровка, саммари.
     "plugins/meet",
@@ -19,6 +18,7 @@ members = [
     # Листовой крейт: ни `devforge`, ни другие плагины он не видит — перенос
     # задачи во вкладку Tasks делает фронт через существующий `POST /api/todos`.
     "plugins/tracker",
+    "plugins/sites",
     "plugins/vk",
     "plugins/bitrix",
     # Общее ядро голосовых сообщений трёх мессенджеров: движки расшифровки
@@ -88,8 +88,8 @@ async-trait = "0.1"
 #
 # Features: json — сериализация тел; stream — `Body::wrap_stream` (стриминг
 # upload/download без буферизации файла в памяти); rustls-tls — TLS без
-# OpenSSL, консистентно с tokio-tungstenite.
-reqwest = { version = "0.12", default-features = false, features = ["json", "stream", "rustls-tls"] }
+# OpenSSL, консистентно с tokio-tungstenite. http2 — обязательный APNs transport.
+reqwest = { version = "0.12", default-features = false, features = ["json", "stream", "rustls-tls", "http2"] }
 
 # --- SQLite и встраивание ассетов ------------------------------------------
 #

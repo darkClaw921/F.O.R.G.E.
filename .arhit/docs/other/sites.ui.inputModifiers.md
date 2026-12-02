@@ -1,0 +1,3 @@
+# sites.ui.inputModifiers
+
+Private helper insidecreateSitesView in tmux-web/static/js/sites/main.js. inputModifiers(event,fallback=0) maps existingDOM boolean altKey,ctrlKey,metaKey,shiftKey to CDPbits1,2,4,8; returnsfallback only if no modifierboolean fields exist. Used by browse mousepress/move/release/cancel/wheel. local.pointer.modifiers tracks latestdragstate for fieldlesscancellation; standardeventfalsefields deliberatelyyield0 toavoidsticky modifiers. ExampleactualfixturepressCtrl+Meta+Shift=>14, Altdrag=>1, plainrelease=>0, Ctrlwheel=>2. ParentSocket/action routing unchanged; backend separatelybounds0..15. ActualChrome outgoingpayload regression is in sites_browser_probe.mjs.

@@ -1,0 +1,51 @@
+{
+  "url": "http://127.0.0.1:62952/demo/index.html",
+  "browser": "installed Google Chrome on macOS, reviewed with native CUA",
+  "chrome_capture": {
+    "file": "terminal-smoky.png",
+    "viewport_css_pixels": [
+      1484,
+      889
+    ],
+    "image_pixels": [
+      2968,
+      1778
+    ]
+  },
+  "forge_entry_stylesheet_sha256": "efdc29f49e85ef40112ea55d4cbcaebe92d72beddd5c3fe96e4f5aef36bb735a",
+  "source_dom_ids_preserved": 468,
+  "browser_checks": [
+    "rendered xterm with translucent background",
+    "original and A appearance toggles",
+    "Tasks",
+    "Git",
+    "Docker",
+    "Find",
+    "Echo",
+    "Telegram",
+    "VK",
+    "Bitrix24",
+    "Sites",
+    "Tracker",
+    "Settings and Themes",
+    "Home",
+    "Daily Summary",
+    "Analytics"
+  ],
+  "fixture_scope": "Offline visual preview of web Forge. Terminal output, sessions, tasks, and plugin content are synthetic.",
+  "chat_glass_update": {
+    "verified_in": "Chrome on macOS",
+    "checked": [
+      "Compared the visible chat backgrounds of Bitrix24, VK and Telegram in Smoky",
+      "Checked both appearance toggles from Telegram"
+    ],
+    "scope": "Preview only. Telegram and VK chat sessions let the outer glass show through in Smoky."
+  },
+  "sidebar_glass_update": {
+    "verified_in": "Chrome on macOS",
+    "checked": "The sidebar backdrop continues behind the tmux-web heading and All/Local row in Smoky.",
+    "scope": "Preview only.",
+    "url": "http://127.0.0.1:62952/demo/index.html?v=sidebar-glass-2",
+    "cache": "Versioned stylesheet and Cache-Control: no-store on demo assets; checked fresh navigation and an ordinary reload in Chrome."
+  }
+}

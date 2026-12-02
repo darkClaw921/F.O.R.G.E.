@@ -1,0 +1,106 @@
+{
+  "revision": 3,
+  "timestamp": "2026-10-29T16:04:47.966728+00:00",
+  "url": "http://127.0.0.1:58905/",
+  "browser": "Native Chrome extension control through mcp__cua_repl",
+  "html_sha256": "6ed3352891dfdf19f776570f55a7392f8756c6a2caa29f69bc95eb7beca870b4",
+  "production_changed": false,
+  "choice": null,
+  "server_left_running": true,
+  "durations_seconds": {
+    "scan": 4,
+    "work": 3,
+    "apply": 1.3,
+    "full_cycle": 8.3
+  },
+  "screenshots": [
+    "scanners-comparison.jpg",
+    "scanners-desktop-1100.jpg"
+  ],
+  "checks": [
+    {
+      "name": "distinct_scanning_A_to_J",
+      "status": "pass",
+      "evidence": "Actual scan-only phase paused at2.2/4.0s, full-page CUA screenshot visually reviewed. A laser, B numbered grid rows, C contour/corners, D alternating bands, E diagonal raster cells, F broad frosted lens, G sequential connected nodes, H curved wave front, I zigzag spotlight, J staggered depth slices. No shared moving laser across B–J."
+    },
+    {
+      "name": "scan_only_control",
+      "status": "pass",
+      "evidence": "Native Этап select scan reset scenario to normal and immediately started scan from0.1/4.0s."
+    },
+    {
+      "name": "pause_and_resume",
+      "status": "pass",
+      "evidence": "Native pause held2.2/4.0s through full-page capture and review. Resume at2× advanced2.4/4.0, then stopped at4.0/4.0."
+    },
+    {
+      "name": "stage_end_hold",
+      "status": "pass",
+      "evidence": "Scan-only ended with Сканирование элемента · этап завершён. Screenshot showed final scanner shapes retained; Pause disabled."
+    },
+    {
+      "name": "work_only",
+      "status": "pass",
+      "evidence": "Native work selection started directly in Агент работает · демо at0.3/3.0s."
+    },
+    {
+      "name": "apply_only",
+      "status": "pass",
+      "evidence": "Native apply selection showed Применение изменений at0.1/1.3s, then этап завершён at1.3/1.3s with new Create a calmer workspace content."
+    },
+    {
+      "name": "focus_without_choice",
+      "status": "pass",
+      "evidence": "Native focus C displayed one large variant; returning all restored10. Variant remained unselected."
+    },
+    {
+      "name": "waiting_and_error",
+      "status": "pass",
+      "evidence": "Each scenario reset stage to full cycle and froze at5.5/8.3s. Explicit waiting/error messages appeared, working effects stopped."
+    },
+    {
+      "name": "desktop_layout",
+      "status": "pass",
+      "evidence": "Native screenshots reviewed at default1577px and1100x850. Stage control fits; narrower toolbar wraps without clipping. Temporary viewport reset."
+    },
+    {
+      "name": "selection_untouched",
+      "status": "pass",
+      "evidence": "Native AX shows ten labeled radios all unchecked; QA never selected one."
+    }
+  ],
+  "static_checks": {
+    "html": "parse passed",
+    "javascript": "node --check passed",
+    "css": "nested declarations parse passed",
+    "clock": "pure Node boundary/phase-hold checks passed by implementation agent",
+    "reduced_motion": "supported in source; OS preference not changed or live-tested"
+  },
+  "limits": [
+    "Preview simulation only. No real agent or production site invoked. Screenshots show actual visible states, not measured frame duration. Previous work-phase-only review retained as verification-v1.json and work-comparison-v1.jpg."
+  ],
+  "repeat_fix": {
+    "scope": "per-card repeat only; production unchanged",
+    "native_chrome_checks": [
+      {
+        "name": "comparison_repeat_preserves_grid",
+        "status": "pass",
+        "evidence": "Clicked Repeat B: native focus select stayed Все варианты; all ten cards remained in AX and screenshot kept three-column card dimensions; clock restarted0.1/8.3."
+      },
+      {
+        "name": "focused_repeat_preserves_focus",
+        "status": "pass",
+        "evidence": "Opened B using separate Focus, then Repeat B: native select stayed B and single large card retained dimensions, clock restarted0.1/8.3."
+      },
+      {
+        "name": "selection_untouched",
+        "status": "pass",
+        "evidence": "Native summary remained Вариант не выбран."
+      }
+    ],
+    "screenshots": [
+      "repeat-in-grid.jpg",
+      "repeat-in-focus.jpg"
+    ]
+  }
+}

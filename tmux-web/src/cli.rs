@@ -101,6 +101,8 @@ pub struct RunOptions {
     /// `devforge start` (`crate::daemon::build_daemon_args`), иначе демон
     /// молча поднимется без плагина.
     pub tracker: bool,
+    /// Enable the opt-in managed website editor.
+    pub sites: bool,
 }
 
 impl Default for RunOptions {
@@ -116,6 +118,7 @@ impl Default for RunOptions {
             bitrix: false,
             meet: false,
             tracker: false,
+            sites: false,
         }
     }
 }
@@ -207,6 +210,7 @@ pub fn parse_from(args: Vec<String>) -> Result<Mode> {
     let mut bitrix = false;
     let mut meet = false;
     let mut tracker = false;
+    let mut sites = false;
 
     while let Some(a) = iter.next() {
         match a.as_str() {
@@ -237,6 +241,7 @@ pub fn parse_from(args: Vec<String>) -> Result<Mode> {
             "--meet" => {
                 meet = true;
             }
+            "--sites" => { sites = true; }
             "--tracker" => {
                 tracker = true;
             }
@@ -285,7 +290,7 @@ pub fn parse_from(args: Vec<String>) -> Result<Mode> {
 
     let port = port.unwrap_or(DEFAULT_PORT);
     let has_run_only_flags =
-        remote || bind.is_some() || token.is_some() || pwa || telegram || vk || bitrix || meet || tracker;
+        remote || bind.is_some() || token.is_some() || pwa || telegram || vk || bitrix || meet || tracker || sites;
     let run_opts = RunOptions {
         port,
         remote,
@@ -297,6 +302,7 @@ pub fn parse_from(args: Vec<String>) -> Result<Mode> {
         bitrix,
         meet,
         tracker,
+        sites,
     };
 
     let mode = match subcmd.as_deref() {
@@ -307,7 +313,7 @@ pub fn parse_from(args: Vec<String>) -> Result<Mode> {
                 bail!("`--port` is not valid for `stop` (PID is read from pid-file)");
             }
             if has_run_only_flags {
-                bail!("`--remote`/`--bind`/`--token`/`--pwa`/`--telegram`/`--vk`/`--bitrix`/`--meet`/`--tracker` are not valid for `stop`");
+                bail!("`--remote`/`--bind`/`--token`/`--pwa`/`--telegram`/`--vk`/`--bitrix`/`--meet`/`--tracker`/`--sites` are not valid for `stop`");
             }
             Mode::Stop
         }
@@ -316,7 +322,7 @@ pub fn parse_from(args: Vec<String>) -> Result<Mode> {
                 bail!("`--port` is not valid for `status`");
             }
             if has_run_only_flags {
-                bail!("`--remote`/`--bind`/`--token`/`--pwa`/`--telegram`/`--vk`/`--bitrix`/`--meet`/`--tracker` are not valid for `status`");
+                bail!("`--remote`/`--bind`/`--token`/`--pwa`/`--telegram`/`--vk`/`--bitrix`/`--meet`/`--tracker`/`--sites` are not valid for `status`");
             }
             Mode::Status
         }
@@ -652,6 +658,7 @@ pub fn help_text() -> String {
                  --vk          Enable VK plugin (personal account messenger tab). Opt-in; off by default.\n    \
                  --bitrix      Enable Bitrix24 plugin (portal chats and task chats tab). Opt-in; off by default.\n    \
                  --meet        Enable meetings plugin (join, record, transcribe and summarise video calls). Opt-in; off by default.\n    \
+                 --sites       Enable managed website preview and visual annotations. Opt-in; off by default.\n    \
                  --tracker     Enable personal task/time tracker plugin (My tasks tab). Opt-in; off by default.\n    \
              -h, --help        Show this help message\n\
          \n\
@@ -1421,6 +1428,7 @@ mod tests {
             bitrix_enabled: false,
             meet_enabled: false,
             tracker_enabled: false,
+            sites_enabled: false,
         };
         let got = crate::server_config::finalize_token_at(&eff, &path).unwrap();
         assert_eq!(
@@ -1429,5 +1437,20 @@ mod tests {
         );
 
         let _ = std::fs::remove_dir_all(&dir);
+    }
+}
+
+#[cfg(test)]
+mod sites_flag_tests {
+    use super::*;
+    #[test]
+    fn sites_flag_is_opt_in_and_disallowed_on_stop_status(){
+        let parse=|v:&[&str]|parse_from(v.iter().map(|s|s.to_string()).collect::<Vec<_>>());
+        assert!(matches!(parse(&["run","--sites"]).unwrap(),Mode::Run(o) if o.sites));
+        assert!(matches!(parse(&["start","--sites"]).unwrap(),Mode::Start(o) if o.sites));
+        assert!(matches!(parse(&["run"]).unwrap(),Mode::Run(o) if !o.sites));
+        assert!(parse(&["stop","--sites"]).is_err());
+        assert!(parse(&["status","--sites"]).is_err());
+        assert!(help_text().contains("--sites"));
     }
 }

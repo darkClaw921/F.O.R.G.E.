@@ -4,7 +4,8 @@
 //! async-runtime. Парсинг строго по формату, заданному в `-F`.
 //!
 //! Особенность: tmux при отсутствии запущенного сервера выдаёт ошибку
-//! `"no server running on /tmp/tmux-1000/default"`. Это НЕ ошибка для
+//! `"no server running on /tmp/tmux-1000/default"` либо `"error connecting
+//! to ... (No such file or directory)"` при отсутствующем сокете. Это НЕ ошибка для
 //! нашего web-viewer — мы трактуем её как «сессий нет» и возвращаем
 //! пустой список.
 
@@ -65,10 +66,21 @@ pub async fn list_sessions() -> anyhow::Result<Vec<SessionInfo>> {
         .await
         .context("failed to spawn `tmux list-sessions` (is tmux installed?)")?;
 
+    parse_list_sessions_output(output)
+}
+
+/// Преобразует результат `list-sessions` в список, сохраняя настоящие ошибки
+/// tmux. Отсутствующий сервер или его ещё не созданный сокет означают, что
+/// активных сессий нет; ошибки доступа к сокету остаются ошибками.
+fn parse_list_sessions_output(output: std::process::Output) -> anyhow::Result<Vec<SessionInfo>> {
     if !output.status.success() {
         let stderr = String::from_utf8_lossy(&output.stderr);
-        // "no server running on /tmp/..." → это нормальная ситуация, нет сессий.
-        if stderr.contains("no server running") {
+        // На первом запуске tmux сокет может ещё не существовать (ENOENT).
+        // Проверяем и контекст подключения, и причину, чтобы не скрыть прочие сбои.
+        if stderr.contains("no server running")
+            || (stderr.contains("error connecting to")
+                && stderr.contains("(No such file or directory)"))
+        {
             tracing::debug!("tmux server not running, returning empty session list");
             return Ok(Vec::new());
         }
@@ -380,6 +392,9 @@ pub struct AgentPaneInfo {
 // Strip ASCII title control characters inside tmux, before row serialization.
 // POSIX named classes contain ':' which tmux treats as a format separator.
 const AGENT_PANE_FORMAT: &str = "#{session_name}\u{1f}#{session_id}\u{1f}#{window_id}\u{1f}#{pane_id}\u{1f}#{pane_pid}\u{1f}#{pane_tty}\u{1f}#{pane_current_path}\u{1f}#{window_active}\u{1f}#{pane_active}\u{1f}#{session_group}\u{1f}#{s|[\u{1}-\u{1f}\u{7f}]||:pane_title}";
+// Finder-launched hosts may have no UTF-8 locale. Without -u tmux replaces
+// even the U+001F field separators, invalidating every inventory row.
+const AGENT_PANE_ARGS: [&str; 5] = ["-u", "list-panes", "-a", "-F", AGENT_PANE_FORMAT];
 
 fn parse_agent_panes(output: &str) -> anyhow::Result<Vec<AgentPaneInfo>> {
     let mut panes = Vec::new();
@@ -413,7 +428,7 @@ fn valid_tmux_identifier(value: &str, prefix: char) -> bool {
 /// reliable bindings. An absent tmux server is a successful empty inventory.
 pub async fn list_agent_panes() -> anyhow::Result<Vec<AgentPaneInfo>> {
     let mut command = Command::new("tmux");
-    command.args(["list-panes", "-a", "-F", AGENT_PANE_FORMAT]).kill_on_drop(true);
+    command.args(AGENT_PANE_ARGS).kill_on_drop(true);
     let output = tokio::time::timeout(std::time::Duration::from_secs(3), command.output())
         .await.context("agent pane inventory timed out")?
         .context("agent pane inventory unavailable")?;
@@ -447,6 +462,36 @@ pub async fn list_agent_panes() -> anyhow::Result<Vec<AgentPaneInfo>> {
 #[cfg(test)]
 mod agent_inventory_tests {
     use super::*;
+    #[test]
+    fn real_tmux_inventory_preserves_separators_without_utf8_locale() {
+        use std::process::Command;
+        let executable = std::env::var_os("FORGE_TEST_TMUX").unwrap_or_else(|| "tmux".into());
+        let directory = tempfile::tempdir().unwrap();
+        let socket = directory.path().join("inventory.sock");
+        struct PrivateServer<'a> { executable: &'a std::ffi::OsStr, socket: &'a std::path::Path }
+        impl Drop for PrivateServer<'_> {
+            fn drop(&mut self) {
+                let _ = Command::new(self.executable).arg("-S").arg(self.socket)
+                    .arg("kill-server").env_remove("TMUX").output();
+            }
+        }
+        let _server = PrivateServer { executable: &executable, socket: &socket };
+        let cwd = directory.path().join("Привет");
+        std::fs::create_dir(&cwd).unwrap();
+        let start = Command::new(&executable).arg("-S").arg(&socket)
+            .args(["-f", "/dev/null", "new-session", "-d", "-s", "fixture", "-c"])
+            .arg(&cwd).arg("/bin/sleep 30").env_remove("TMUX").output().unwrap();
+        assert!(start.status.success(), "private tmux server failed to start");
+        let output = Command::new(&executable).arg("-S").arg(&socket)
+            .args(AGENT_PANE_ARGS).env_remove("LANG").env_remove("LC_CTYPE")
+            .env_remove("TMUX").env("LC_ALL", "C").output().unwrap();
+        assert!(output.status.success(), "private pane inventory command failed");
+        let panes = parse_agent_panes(std::str::from_utf8(&output.stdout).unwrap()).unwrap();
+        assert_eq!(panes.len(), 1);
+        assert_eq!(panes[0].tmux_session, "fixture");
+        assert_eq!(std::path::Path::new(&panes[0].path), cwd.canonicalize().unwrap());
+        assert!(panes[0].pid > 0 && panes[0].active);
+    }
     #[test]
     fn all_windows_have_stable_pane_and_process_ids() {
         let raw = "one\u{1f}$1\u{1f}@1\u{1f}%1\u{1f}101\u{1f}/dev/pts/1\u{1f}/same\u{1f}1\u{1f}1\u{1f}\u{1f}⠋ Task | same\n\
@@ -1232,7 +1277,7 @@ pub async fn pane_cwd(session: &str, pane_target: &str) -> anyhow::Result<String
     display_pane_current_path(&target).await
 }
 
-/// Общий хелпер: `tmux display-message -p -t <target> -F "#{pane_current_path}"`.
+/// Общий хелпер: `tmux -u display-message -p -t <target> -F "#{pane_current_path}"`.
 ///
 /// Спавнит tmux, проверяет `status.success()` и возвращает обрезанный stdout.
 /// Пустой результат (окно без панели / неожиданный вывод) трактуется как
@@ -1241,6 +1286,7 @@ pub async fn pane_cwd(session: &str, pane_target: &str) -> anyhow::Result<String
 async fn display_pane_current_path(target: &str) -> anyhow::Result<String> {
     let output = Command::new("tmux")
         .args([
+            "-u",
             "display-message",
             "-p",
             "-t",
@@ -1344,6 +1390,61 @@ pub fn is_valid_session_name(name: &str) -> bool {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[cfg(unix)]
+    fn session_output(code: i32, stdout: &str, stderr: &str) -> std::process::Output {
+        use std::os::unix::process::ExitStatusExt;
+        std::process::Output {
+            status: std::process::ExitStatus::from_raw(code << 8),
+            stdout: stdout.as_bytes().to_vec(),
+            stderr: stderr.as_bytes().to_vec(),
+        }
+    }
+
+    #[test]
+    #[cfg(unix)]
+    fn list_sessions_absent_server_returns_empty() {
+        for stderr in [
+            "no server running on /tmp/tmux-1000/default\n",
+            "error connecting to /private/tmp/tmux-501/default (No such file or directory)\n",
+            "error connecting to /tmp/tmux-1000/default (No such file or directory)\n",
+        ] {
+            assert!(parse_list_sessions_output(session_output(1, "", stderr))
+                .expect(stderr)
+                .is_empty());
+        }
+    }
+
+    #[test]
+    #[cfg(unix)]
+    fn list_sessions_real_errors_are_preserved() {
+        for stderr in [
+            "error connecting to /private/tmp/tmux-501/default (Permission denied)\n",
+            "error connecting to /private/tmp/tmux-501/default (Connection refused)\n",
+            "open config failed (No such file or directory)\n",
+            "unknown command: list-sessions\n",
+        ] {
+            let err = parse_list_sessions_output(session_output(1, "", stderr))
+                .expect_err(stderr)
+                .to_string();
+            assert!(err.contains(stderr.trim()), "{err}");
+            assert!(err.contains("exit Some(1)"), "{err}");
+        }
+    }
+
+    #[test]
+    #[cfg(unix)]
+    fn list_sessions_success_still_parses_sessions() {
+        let sessions = parse_list_sessions_output(session_output(
+            0,
+            "work|$0|1|2|1700000000|/tmp/work|\n",
+            "",
+        ))
+        .unwrap();
+        assert_eq!(sessions.len(), 1);
+        assert_eq!(sessions[0].name, "work");
+        assert_eq!(sessions[0].windows, 2);
+    }
 
     #[test]
     fn is_claude_command_matches_version_string() {

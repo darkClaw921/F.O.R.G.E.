@@ -1,0 +1,3 @@
+# tmux-web/tests/frontend/pwa_mobile_helper.test.js
+
+Existing Node assertion suite for mobile PWA helper contracts: attention count filtering, App Badge routing/deduplication/error handling, viewport keyboard heights, supported-feature early returns and safe() isolation. As before, tests use replicas of pure logic because production mobile.js imports terminal dependencies. Removed only the obsolete Wake Lock capability replica, fake navigator option and three assertions covering the removed button-owned API guard. No superficial selector-absence test was added. Run node tmux-web/tests/frontend/pwa_mobile_helper.test.js: 37 assertions pass; syntax checked separately.

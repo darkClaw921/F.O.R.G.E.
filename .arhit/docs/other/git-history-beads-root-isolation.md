@@ -1,0 +1,3 @@
+# git-history-beads-root-isolation
+
+Actual audit finding2026-11-05: native cwd has own.git directory but no.beads, while HOME ancestor has.beads. Authenticated GET commits returned200empty despite direct cwd gitlog succeeding. Generic paths::resolve_root prioritizes ancestor.beads across hierarchy before.git, so Git commands ran at wrong parent and their nonzero errors were intentionally swallowed. Fix scoped ONLY tmux-web/src/git.rs list_commits/commit_detail current directory; shared Beads/Todo root semantics unchanged. Rootactual API confirmation awaits newbackendpackage. Tests use synthetic compressedlooseobjects, never gitadd/commit. No secrets or actual commit body/history text in this record.

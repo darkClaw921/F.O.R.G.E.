@@ -90,7 +90,8 @@
 //   3) сброшен css/bitrix.css — в нём появились курсор клавиатуры, шпаргалка
 //      и мобильные правила (safe-area, схлопывание карточки задачи), а
 //      css/settings-modal.css получил селекторы .b24-visibility-*.
-const CACHE_VERSION = 'forge-pwa-v10';
+// v11: новый пресет «Дымчатое стекло» меняет CSS и модуль применения темы.
+const CACHE_VERSION = 'forge-pwa-v11';
 const SHELL_CACHE = `forge-shell-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `forge-runtime-${CACHE_VERSION}`;
 const DATA_CACHE = `forge-data-${CACHE_VERSION}`;
@@ -193,6 +194,9 @@ self.addEventListener('fetch', (event) => {
 
     // Перехватываем только same-origin (CDN/внешние ресурсы — мимо).
     if (url.origin !== self.location.origin) return;
+
+    // A ticketed report must never replace the cached application shell.
+    if (url.pathname.startsWith('/terminal-preview/')) return;
 
     // WebSocket-апгрейды и /ws/* НИКОГДА не перехватываем.
     if (url.pathname.startsWith('/ws/') || url.pathname === '/ws') return;

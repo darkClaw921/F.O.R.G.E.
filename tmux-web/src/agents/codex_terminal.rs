@@ -13,7 +13,16 @@ use std::time::Duration;
 
 fn terminal_name<'a>(title: &'a str, path: &str) -> Option<&'a str> {
     let project = Path::new(path).file_name()?.to_str()?;
-    let mut name = title.strip_suffix(&format!(" | {project}"))?;
+    let mut name = title.strip_suffix(&format!(" | {project}")).or_else(|| {
+        let (name, displayed_project) = title.rsplit_once(" | ")?;
+        let prefix = displayed_project.strip_suffix("...")?;
+        // The observed Codex TUI retains 21 basename characters before "...".
+        // Shorter prefixes are unverified display formats, not identity evidence.
+        (prefix.chars().count() >= 21
+            && prefix.len() < project.len()
+            && project.starts_with(prefix))
+        .then_some(name)
+    })?;
     if let Some(first) = name
         .chars()
         .next()
@@ -152,6 +161,78 @@ mod tests {
         );
         assert_eq!(terminal_name("⠋ Native name | other", "/tmp/project"), None);
         assert_eq!(terminal_name("MacBook.local", "/tmp/project"), None);
+    }
+    #[test]
+    fn observed_truncated_basename_requires_a_long_matching_prefix() {
+        let path = "/private/tmp/forge-sites-interference-20261029-191018";
+        assert_eq!(
+            terminal_name("⠋ Native name | forge-sites-interfere...", path),
+            Some("Native name")
+        );
+        assert_eq!(
+            terminal_name("Native | name | forge-sites-interfere...", path),
+            Some("Native | name")
+        );
+        assert_eq!(
+            terminal_name(
+                "Native name | forge-sites-interference-20261029-191018",
+                path
+            ),
+            Some("Native name")
+        );
+        for title in [
+            "Native name | others-sites-interfer...",
+            "Native name | ...",
+            "Native name | forge-sites-interfer...", // Only 20 prefix characters.
+            "Native name | forge-sites-interfere…",
+            "Native name | forge-sites-interference-20261029-191018...",
+            " | forge-sites-interfere...",
+            "Native\nname | forge-sites-interfere...",
+        ] {
+            assert_eq!(terminal_name(title, path), None, "{title:?}");
+        }
+    }
+    #[test]
+    fn truncated_title_keeps_exact_name_cwd_and_profile_ambiguity_checks() {
+        let path = "/private/tmp/forge-sites-interference-20261029-191018";
+        let directories = [tempfile::tempdir().unwrap(), tempfile::tempdir().unwrap()];
+        let mut roots = Vec::new();
+        let mut writers = Vec::new();
+        for directory in &directories {
+            let db = Connection::open(directory.path().join("state_5.sqlite")).unwrap();
+            db.execute_batch("CREATE TABLE threads(id TEXT,cwd TEXT,name TEXT);")
+                .unwrap();
+            db.execute(
+                "INSERT INTO threads VALUES('native-id',?1,'Native name')",
+                [path],
+            )
+            .unwrap();
+            roots.push(AgentRoot::new(
+                AgentProvider::Codex,
+                directory.path().join("sessions"),
+                directory.path().into(),
+            ));
+            writers.push(db);
+        }
+        let mut selected = pane(path);
+        selected.title = "⠋ Native name | forge-sites-interfere...".into();
+        let panes = [selected.clone()];
+        assert_eq!(evidence(&panes, &roots[..1])["%1"].native_id, "native-id");
+        assert!(evidence(&panes, &roots).is_empty());
+
+        selected.title = "Different name | forge-sites-interfere...".into();
+        assert!(evidence(&[selected.clone()], &roots[..1]).is_empty());
+        selected.title = "Native name | forge-sites-interfere...".into();
+        selected.path = "/private/tmp/forge-sites-interference-different".into();
+        assert!(evidence(&[selected], &roots[..1]).is_empty());
+
+        writers[0]
+            .execute(
+                "INSERT INTO threads VALUES('another-id',?1,'Native name')",
+                [path],
+            )
+            .unwrap();
+        assert!(evidence(&panes, &roots[..1]).is_empty());
     }
     #[test]
     fn exact_name_is_scoped_by_cwd_and_duplicates_are_retained() {

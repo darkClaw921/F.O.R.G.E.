@@ -1,3 +1,3 @@
 # tmux-web/static/js/tabs/tabs.js
 
-Tab dispatcher. switchTab(name) переключает active tab между terminal/tasks/git/docker/telescope/echo. Управляет .hidden и .active классами, лайфциклом WS соединений: tasks→connectTasksWs/stopTasksPolling, git/docker/telescope→TUI terms, echo→initEcho+connectEchoWs/disconnectEchoWs. Phase 5c добавлен 'echo' и lifecycle import из echo/main.js.
+Tab dispatcher includes optional Sites pane and button. Entering Sites lazily imports the editor and shows its controller; leaving hides it so the controller suspends streaming. Existing terminal and other plugins retain their lifecycle. Root shell visibility is controlled by #sites-view.hidden.

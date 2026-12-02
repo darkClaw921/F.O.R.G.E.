@@ -1,0 +1,3 @@
+# native_push::Config
+
+Private native_push.json camelCase schema: shared enabled/teamId/topic, independent optional sandbox:{keyId,keyPath} and production:{keyId,keyPath}, with local absolute0600 PKCS8 P8 paths. New Apple keys are environment-scoped. Legacy flat keyId/keyPath is ignored unless explicit legacyBothEnvironments:true; compatibility is for an existing legacy both-environment key only. Native API never writes/returns key bytes or paths. Per-device environment selects exact scope; absent/invalid scopes cannot borrow another signer. Status.environments reports each scope independently, top configured means any valid scope.

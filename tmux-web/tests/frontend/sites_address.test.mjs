@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+const data = (s) => `data:text/javascript;base64,${Buffer.from(s).toString('base64')}`;
+const model = data(await readFile(new URL('../../static/js/sites/model.js', import.meta.url), 'utf8'));
+const source = await readFile(new URL('../../static/js/sites/address.js', import.meta.url), 'utf8');
+const { submitSiteAddress } = await import(data(source.replace("'./model.js'", JSON.stringify(model))));
+let context = { session: 'first', origin: 'remote-a' }, captured, release;
+const request = new Promise((resolve) => { release = resolve; });
+const promise = submitSiteAddress('localhost:5173', { hasPreview: () => false, getContext: () => context, async open(url, options) { captured = { url, options }; await request; return options; } });
+context.session = 'second'; context.origin = 'remote-b'; release();
+assert.deepEqual(await promise, { session: 'first', origin: 'remote-a' });
+assert.deepEqual(captured, { url: 'http://localhost:5173/', options: { session: 'first', origin: 'remote-a' } });
+let navigated;
+await submitSiteAddress('https://example.org/path', { hasPreview: () => true, getContext() { throw Error('Existing preview must keep its pinned source'); }, navigate(...args) { navigated = args; } });
+assert.deepEqual(navigated, ['navigate', { url: 'https://example.org/path' }]);
+await assert.rejects(submitSiteAddress('https://example.org', { hasPreview: () => false, getContext: () => ({}) }), /выберите сессию/);
+await assert.rejects(submitSiteAddress('javascript:alert(1)', { hasPreview: () => false, getContext: () => ({session:'p'}) }), /HTTP/);
+console.log('sites_address: empty open captures session+origin before await, existing navigation stays pinned, missing session and invalid URL are clear failures PASS');

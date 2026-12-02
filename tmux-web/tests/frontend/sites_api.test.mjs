@@ -1,0 +1,26 @@
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+const calls=[];
+globalThis.__sitesFixtureFetch=async(path,init)=>{
+    calls.push({path,init});
+    if(path.includes('unavailable'))return new Response('{"error":"not ready"}',{status:404});
+    if(path.includes('ambiguous'))return new Response('{"error":"Choose pane","panes":[{"pane_id":"%1"}]}',{status:409});
+    if(init.method==='DELETE')return new Response(null,{status:204});
+    return new Response('{"id":"preview"}');
+};
+let source=await readFile(new URL('../../static/js/sites/api.js',import.meta.url),'utf8');
+source=source.replace(/^import .*;\n/,`const apiFetch=globalThis.__sitesFixtureFetch; const withServerParam=(p,o)=>o&&o!=='local'?p+(p.includes('?')?'&':'?')+'server='+encodeURIComponent(o):p; const parseGlobalId=(id)=>({id:id.includes('::')?id.split('::').slice(1).join('::'):id});\n`);
+const api=await import(`data:text/javascript;base64,${Buffer.from(source).toString('base64')}`);
+await api.openPreview({url:'https://example.com',session:'origin',server:'remote-a',pane_id:'%1'});
+assert.equal(calls.at(-1).path,'/api/sites/previews?server=remote-a');
+assert.equal(JSON.parse(calls.at(-1).init.body).server,undefined,'upstream pin never receives proxy server id');
+await api.action('remote-a::preview',{type:'edit',property:'color',value:'red'},'remote-a');
+assert.equal(calls.at(-1).path,'/api/sites/previews/preview/action?server=remote-a');
+await api.sendBatch('preview','intent','remote-a');
+assert.deepEqual(JSON.parse(calls.at(-1).init.body),{comment:'intent'});assert.equal(calls.at(-1).path,'/api/sites/previews/preview/send?server=remote-a');
+await api.sendBatch('preview','old request','remote-a','old-batch');assert.deepEqual(JSON.parse(calls.at(-1).init.body),{comment:'old request',batch_id:'old-batch'});
+assert.equal(await api.closePreview('preview','remote-a'),null);
+await assert.rejects(api.getPreview('ambiguous'),e=>e.status===409&&e.panes[0].pane_id==='%1');
+await assert.rejects(api.getPreview('unavailable'),/not ready/);
+await api.listHistory('remote-a');assert.equal(calls.at(-1).path,'/api/sites/history?server=remote-a');
+console.log('sites_api: proxy query/body separation, scoped ids, delivery payload, errors and archive PASS');

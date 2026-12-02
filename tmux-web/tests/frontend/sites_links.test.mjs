@@ -1,0 +1,44 @@
+import assert from 'node:assert/strict';
+import {state} from '../../static/js/core/state.js';
+import {createSiteLinkHandler, initSitesGate} from '../../static/js/terminal/site-links.js';
+
+const external = [], opened = [], tabs = [], errors = [];
+let context = {session: 'first', origin: 'local'}, enabled = true, release;
+const load = new Promise((resolve) => { release = resolve; });
+const handler = createSiteLinkHandler({getContext: () => context, isEnabled: () => enabled,
+    load: () => load, external: (url) => external.push(url), report: (e) => errors.push(e)});
+let prevented = 0;
+handler({preventDefault: () => prevented++}, 'http://localhost:5173/path');
+context = {session: 'second', origin: 'other-server'};
+release({switchTab: (name) => tabs.push(name), openSite: async (...args) => opened.push(args)});
+await new Promise(setImmediate);
+assert.equal(prevented, 1);
+assert.deepEqual(opened, [['http://localhost:5173/path', {session: 'first', origin: 'local'}]], 'asynchronous opening retains the clicked terminal origin');
+assert.deepEqual(tabs, ['sites']);
+for (const key of ['metaKey', 'ctrlKey', 'shiftKey', 'altKey']) handler({[key]: true}, 'https://example.org/');
+enabled = false;
+handler({}, 'https://example.org/disabled');
+assert.equal(external.length, 5, 'disabled plugin and modified clicks retain external browsing');
+for (const url of ['javascript:alert(1)', 'file:///etc/passwd', 'data:text/html,unsafe', 'broken']) handler({}, url);
+assert.equal(external.length, 5, 'terminal output cannot open unsafe protocols');
+assert.deepEqual(errors, []);
+
+const toggle = {hidden: false};
+globalThis.document = {getElementById: () => toggle};
+globalThis.fetch = async () => ({ok: false, status: 404});
+assert.equal(await initSitesGate(), false);
+assert.equal(toggle.hidden, true);
+globalThis.fetch = async () => ({ok: true, json: async () => ({enabled: true})});
+assert.equal(await initSitesGate(), true);
+assert.equal(toggle.hidden, false);
+globalThis.fetch = async () => { throw new Error('offline'); };
+assert.equal(await initSitesGate(), false);
+assert.equal(toggle.hidden, true);
+state.remoteMode = true; state.remoteServers = [{id: 'remote-a'}];
+const queried = [];
+globalThis.fetch = async (url) => { queried.push(url); return {ok: url.includes('server=remote-a'), json: async () => ({enabled:true})}; };
+assert.equal(await initSitesGate(), true, 'remote-only plugin remains discoverable');
+assert.deepEqual(queried, ['/api/sites/status', '/api/sites/status?server=remote-a']);
+assert.equal(toggle.hidden, false);
+state.remoteMode = false; state.remoteServers = [];
+console.log('sites_links: pinned origin, modifier fallback, URL protocols and disabled/offline gate PASS');

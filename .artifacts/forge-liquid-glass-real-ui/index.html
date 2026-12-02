@@ -1,0 +1,1310 @@
+<!DOCTYPE html>
+<html lang="ru" data-appearance="smoke">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' file: data:; script-src 'self' file: 'unsafe-inline'; style-src 'self' file: 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+    <title>Forge Web · Дымчатое стекло</title>
+    <script>
+        const assetRoot = location.protocol === 'file:' ? '../../tmux-web/static/' : '/forge-static/';
+        for (const path of ['vendor/xterm/xterm.min.css', 'style.css']) {
+            const sheet = document.createElement('link');
+            sheet.rel = 'stylesheet';
+            sheet.href = assetRoot + path;
+            document.head.append(sheet);
+        }
+    </script>
+    <link rel="stylesheet" href="secondary-preview.css">
+    <link rel="stylesheet" href="overlay-preview.css">
+    <link rel="stylesheet" href="preview.css?v=sidebar-glass-2">
+</head>
+<body>
+    <header class="preview-toolbar">
+        <div>
+            <strong class="preview-title">Forge Web · A Дымчатое</strong>
+            <span class="preview-context">Демо оформления. Сессии и вывод для примера.</span>
+        </div>
+        <nav class="preview-workspace-options" aria-label="Дополнительные экраны Forge">
+            <button id="preview-home" type="button">Главная</button>
+            <button id="preview-daily-summary" type="button">Сводка дня</button>
+            <button id="preview-analytics" type="button">Аналитика</button>
+        </nav>
+        <div class="preview-options" role="group" aria-label="Оформление">
+            <button type="button" data-theme-option="original" aria-pressed="false">Исходное</button>
+            <button type="button" data-theme-option="smoke" aria-pressed="true">A Дымчатое</button>
+        </div>
+    </header>
+    <!-- Snapshot of tmux-web/static/index.html, using Forge's local stylesheet and vendored xterm.
+         All runtime content below is a fixture. Application bootstrap scripts are omitted. -->
+    <div id="layout">
+        <aside id="sidebar">
+            <div id="settings-bar">
+                <button id="project-settings" type="button" title="Settings">⚙</button>
+                <button id="screensaver-toggle" type="button" title="Заставка — таверна дворфов" aria-label="Заставка">🍺</button>
+                <!-- Telegram-вкладка (плагин forge-telegram, opt-in `--telegram`).
+                     hidden снимается из JS, когда GET /api/telegram/status
+                     ответил {enabled:true}; бейдж — счётчик непрочитанного. -->
+                <button id="telegram-toggle" type="button" title="Telegram" aria-label="Telegram">✈<span id="tg-unread-badge" hidden></span></button>
+                <!-- VK-вкладка (плагин forge-vk, opt-in `--vk`). hidden
+                     снимается из JS, когда GET /api/vk/status ответил
+                     {enabled:true}; 404 = плагин выключен, и тогда кнопка
+                     остаётся скрытой, а в консоль ничего не пишется.
+                     Глиф Ⓥ (U+24CB) — один кодпоинт, монохромный во всех
+                     системных шрифтах и не путается с ✈. -->
+                <button id="vk-toggle" type="button" title="VK" aria-label="VK">Ⓥ<span id="vk-unread-badge" hidden></span></button>
+                <!-- Bitrix24-вкладка (плагин forge-bitrix, opt-in `--bitrix`).
+                     hidden снимается из JS, когда GET /api/bitrix/status
+                     ответил 200; 404 = плагин выключен, и тогда кнопка
+                     остаётся скрытой, а в консоль ничего не пишется.
+                     Глиф Ⓑ (U+24B7) — один кодпоинт, монохромный во всех
+                     системных шрифтах, не путается ни с ✈, ни с Ⓥ.
+                     id кнопки `bitrix-toggle`, а DOM-префикс панели `b24-` —
+                     ровно как у Telegram (`telegram-toggle` + `tg-*`). -->
+                <button id="bitrix-toggle" type="button" title="Битрикс24" aria-label="Битрикс24">Ⓑ<span id="b24-unread-badge" hidden></span></button>
+                <!-- Вкладка «Мои задачи» (плагин forge-tracker, opt-in
+                     `--tracker`). hidden снимается из JS, когда
+                     GET /api/tracker/status ответил 200; 404 = плагин выключен,
+                     и тогда кнопка остаётся скрытой, а в консоль ничего не
+                     пишется.
+
+                     Глиф ✇ (U+2707, tape drive) — один кодпоинт, монохромный
+                     во всех системных шрифтах и не путается ни с ✈, ни с Ⓥ,
+                     ни с Ⓑ. Бейдж показывает число ИДУЩИХ таймеров (фаза 5),
+                     а не непрочитанного: у трекера читать нечего.
+
+                     Кнопка стоит ПОСЛЕ плагинов соцсетей — трекер к ним не
+                     относится и замыкает ряд плагинов. -->
+                <button id="sites-toggle" type="button" title="Сайты" aria-label="Сайты">◈</button>
+                <button id="tracker-toggle" type="button" title="Мои задачи" aria-label="Мои задачи">✇<span id="trk-running-badge" hidden></span></button>
+            </div>
+            <header class="sidebar-header">
+                <h1>tmux-web</h1>
+                <div class="sidebar-header-actions">
+                    <button id="btn-new" type="button" title="Создать новую сессию">+ new</button>
+                    <button id="btn-new-path" type="button" title="Создать сессию в выбранной папке" aria-label="Создать сессию в выбранной папке">📁</button>
+                </div>
+            </header>
+            <!-- Phase 5: origin-табы (показываются только при remote_mode=true) -->
+            <div id="origin-tabs" class="origin-tabs" aria-label="Серверы">
+                <button type="button" class="origin-tab active" aria-pressed="true">All</button>
+                <button type="button" class="origin-tab" aria-pressed="false">Local</button>
+                <!-- Заполняется JS: [All] [Local] [server-1] ... [+] -->
+            </div>
+            <ul id="session-list" class="session-list" aria-label="Сессии">
+                <li class="origin-group-header"><span class="origin-caret">▾</span> <span class="origin-dot online"></span> <span class="origin-label">Local</span> <span class="origin-meta">4</span></li>
+                <li class="project-sub-header">F.O.R.G.E.</li>
+                <li class="session-item active in-origin" data-session="forge-main">
+                    <div class="session-meta"><div class="session-name">forge-main</div><div class="session-sub">2 windows · <span class="attached-flag">attached(1)</span></div></div>
+                    <div class="session-actions"><button class="btn-rename" type="button">rename</button><button class="btn-kill" type="button">kill</button></div>
+                </li>
+                <li class="session-item in-origin" data-session="forge-web">
+                    <div class="session-meta"><div class="session-name">forge-web</div><div class="session-sub">1 window</div></div>
+                    <div class="session-actions"><button class="btn-rename" type="button">rename</button><button class="btn-kill" type="button">kill</button></div>
+                    <span class="claude-spark" title="Агент работает в демонстрационной сессии">✶</span>
+                </li>
+                <li class="project-sub-header">family</li>
+                <li class="session-item in-origin" data-session="family">
+                    <div class="session-meta"><div class="session-name">family</div><div class="session-sub">2 windows</div></div>
+                    <div class="session-actions"><button class="btn-rename" type="button">rename</button><button class="btn-kill" type="button">kill</button></div>
+                </li>
+                <li class="project-sub-header">All sessions</li>
+                <li class="session-item in-origin needs-attention" data-session="sandbox" title="Агент ожидает ответ в демонстрационной сессии">
+                    <div class="session-meta"><div class="session-name">sandbox</div><div class="session-sub">1 window</div></div>
+                    <div class="session-actions"><button class="btn-rename" type="button">rename</button><button class="btn-kill" type="button">kill</button></div>
+                </li>
+            </ul>
+            <footer class="sidebar-footer">
+                <span id="status-dot" class="status-dot status-connected" title="WS статус"></span>
+                <span id="status-text">demo session</span>
+                <span id="app-version" class="app-version">PREVIEW</span>
+            </footer>
+        </aside>
+        <div id="sidebar-overlay" hidden></div>
+        <main id="main">
+            <div id="tab-bar">
+                <button id="btn-sidebar-toggle" class="sidebar-toggle-btn" type="button" title="Скрыть/показать сайдбар (Cmd/Ctrl+B)" aria-label="Toggle sidebar">☰</button>
+                <button id="tab-terminal" class="tab-btn active" type="button">Terminal</button>
+                <button id="tab-tasks" class="tab-btn" type="button">Tasks</button>
+                <button id="tab-git" class="tab-btn" type="button">Git</button>
+                <button id="tab-docker" class="tab-btn" type="button">Docker</button>
+                <button id="tab-telescope" class="tab-btn" type="button">Find</button>
+                <button id="tab-echo" class="tab-btn" type="button">Э.Х.О</button>
+                <span id="git-status-meta" class="tab-meta"></span>
+                <span id="tasks-status" class="tab-meta"></span>
+                <button id="claude-memory-btn" class="claude-memory-btn" type="button" title="Память Claude и Codex" aria-label="Память Claude и Codex">🧠</button>
+            </div>
+            <div id="window-bar" class="window-bar">
+                <div id="window-tabs" class="window-tabs">
+                    <button class="window-tab active" type="button" aria-current="page"><span class="window-tab-idx">1</span> codex</button>
+                    <button class="window-tab" type="button"><span class="window-tab-idx">2</span> zsh</button>
+                </div>
+                <button id="window-new" class="window-new-btn" type="button" title="Создать новое окно tmux">+</button>
+                <button id="window-new-worktree" class="window-worktree-btn" type="button" title="Новое окно в изолированном git worktree (для агента)">⑂</button>
+            </div>
+            <div id="terminal">
+                <div id="demo-xterm" aria-label="Пример вывода терминала"></div>
+                <p id="terminal-unavailable" hidden>Не удалось загрузить локальный xterm.</p>
+                <div id="quick-cmd-bar" class="quick-cmd-bar" hidden>
+                    <div class="quick-cmd-keys" id="quick-cmd-keys"><button class="quick-cmd-key" type="button" aria-disabled="true">Esc</button><button class="quick-cmd-key" type="button" aria-disabled="true">Tab</button><button class="quick-cmd-key" type="button" aria-disabled="true">^C</button></div>
+                    <div class="quick-cmd-cmds" id="quick-cmd-cmds"><button class="quick-cmd-cmd" type="button" aria-disabled="true">git status</button><button class="quick-cmd-cmd" type="button" aria-disabled="true">clear</button></div>
+                    <button id="quick-cmd-edit" class="quick-cmd-edit" type="button" title="Edit commands">✎</button>
+                </div>
+            </div>
+            <!-- Command dock (desktop): часто набираемые команды + пользовательские
+                 сниппеты с drag-and-drop. Flex-сиблинг #terminal — ужимает сессию,
+                 а не перекрывает её. Наполняется command-dock.js. -->
+            <div id="cmd-dock" class="cmd-dock">
+                <div class="cmd-dock-header">
+                    <span class="cmd-dock-title">⌘ Команды</span>
+                    <div class="cmd-dock-header-actions">
+                        <button id="cmd-dock-add" class="cmd-dock-hbtn" type="button" title="Добавить команду или текст">+ Добавить</button>
+                        <button id="cmd-dock-collapse" class="cmd-dock-hbtn cmd-dock-collapse" type="button" title="Свернуть/развернуть">▾</button>
+                    </div>
+                </div>
+                <div class="cmd-dock-body" id="cmd-dock-body">
+                    <div class="cmd-dock-pinned" id="cmd-dock-pinned"><button type="button" class="cmd-chip" aria-disabled="true"><span class="cmd-chip-label">git status</span></button><button type="button" class="cmd-chip" aria-disabled="true"><span class="cmd-chip-label">clear</span></button></div>
+                    <div class="cmd-dock-frequent" id="cmd-dock-frequent"><button type="button" class="cmd-chip" aria-disabled="true"><span class="cmd-chip-label">cargo check -p devforge</span></button></div>
+                </div>
+            </div>
+            <div id="placeholder" class="placeholder" hidden style="display:none">
+                <p>Выберите сессию слева или создайте новую.</p>
+            </div>
+            <div id="home" class="home" style="display:none">
+                <div class="home-head">
+                    <h2 class="home-title">Недавние сессии</h2>
+                    <div class="home-head-actions">
+                        <button id="home-restore-selected" class="home-restore-selected" type="button" title="Открыть выбранные сессии" hidden>Открыть выбранные</button>
+                        <button id="home-restore-all" class="home-restore-all" type="button" title="Восстановить все недавние сессии">Открыть все</button>
+                    </div>
+                </div>
+                <div id="home-cards" class="home-cards"></div>
+                <div id="home-empty" class="home-empty" hidden>История пуста</div>
+            </div>
+            <div id="daily-summary" class="daily-summary" style="display:none">
+                <div class="daily-summary-head">
+                    <button id="daily-summary-back" class="daily-summary-back" type="button" title="Закрыть сводку">← Назад</button>
+                    <div class="daily-summary-nav">
+                        <button id="daily-summary-prev" class="daily-summary-nav-btn" type="button" title="Предыдущий день">←</button>
+                        <button id="daily-summary-today" class="daily-summary-today" type="button" title="Сегодня">Сегодня</button>
+                        <button id="daily-summary-next" class="daily-summary-nav-btn" type="button" title="Следующий день">→</button>
+                    </div>
+                    <button id="daily-summary-regen" class="daily-summary-regen" type="button" title="Сгенерировать сводку заново">↻ Сгенерировать заново</button>
+                </div>
+                <div class="daily-summary-hero">
+                    <div class="daily-summary-eyebrow">Сводка дня</div>
+                    <h1 id="daily-summary-day" class="daily-summary-day"></h1>
+                </div>
+                <div id="daily-summary-status" class="daily-summary-status" hidden></div>
+                <div id="daily-summary-content" class="daily-summary-content echo-md"></div>
+                <div id="daily-summary-suggestions" class="daily-summary-suggestions" hidden></div>
+                <div id="daily-summary-empty" class="daily-summary-empty" hidden>
+                    <span class="daily-summary-empty-icon">🗓️</span>
+                    <p>За этот день сводки ещё нет.</p>
+                    <button id="daily-summary-generate" class="daily-summary-generate" type="button">Сгенерировать</button>
+                </div>
+            </div>
+            <div id="analytics" class="analytics" style="display:none">
+                <div class="analytics-head">
+                    <button id="analytics-back" class="analytics-back" type="button" title="Закрыть аналитику (Esc)">← Назад</button>
+                    <div class="analytics-modes" role="tablist" aria-label="Режим аналитики">
+                        <button id="analytics-mode-agents" class="agent-button" type="button" role="tab" aria-selected="true">Агенты</button>
+                        <button id="analytics-mode-claude" class="agent-button" type="button" role="tab" aria-selected="false">Работа с Claude</button>
+                    </div>
+                    <div class="analytics-filters analytics-claude-control">
+                        <label class="analytics-filter">
+                            <span class="analytics-filter-label">Период</span>
+                            <select id="analytics-range" class="analytics-select" title="Период выборки">
+                                <option value="7">7 дней</option>
+                                <option value="30" selected>30 дней</option>
+                                <option value="90">90 дней</option>
+                                <option value="all">Всё время</option>
+                            </select>
+                        </label>
+                        <label class="analytics-filter">
+                            <span class="analytics-filter-label">Проект</span>
+                            <select id="analytics-project" class="analytics-select" title="Проект">
+                                <option value="">Все проекты</option>
+                            </select>
+                        </label>
+                    </div>
+                    <button id="analytics-rescan" class="analytics-rescan analytics-claude-control" type="button" title="Пересобрать индекс транскриптов">↻ Пересобрать индекс</button>
+                </div>
+                <div id="analytics-agents" class="analytics-agents" role="tabpanel" aria-labelledby="analytics-mode-agents"></div>
+                <div id="analytics-claude" class="analytics-claude" role="tabpanel" aria-labelledby="analytics-mode-claude" hidden>
+                <div class="analytics-hero">
+                    <div class="analytics-eyebrow">Аналитика Claude Code</div>
+                    <h1 id="analytics-title" class="analytics-title">Как я работаю с ассистентом</h1>
+                    <div id="analytics-meta" class="analytics-meta"></div>
+                </div>
+                <div id="analytics-progress" class="analytics-progress" hidden></div>
+                <div id="analytics-error" class="analytics-error" hidden></div>
+                <div id="analytics-kpi" class="analytics-kpi"></div>
+                <div id="analytics-grid" class="analytics-grid"></div>
+                </div>
+            </div>
+            <div id="screensaver" class="screensaver" style="display:none">
+                <div class="ss-head">
+                    <button id="screensaver-back" class="ss-back" type="button" title="Закрыть заставку (Esc)">← Назад</button>
+                    <span class="ss-title">🍺 Таверна «Сломанный Билд»</span>
+                    <span class="ss-hint">кликни по дворфу — он поднимет кружку</span>
+                </div>
+                <div id="ss-stage" class="ss-stage">
+                    <!-- Заполняется JS: фон-таверна + спрайты дворфов с облачками -->
+                </div>
+            </div>
+            <div id="tasks" hidden>
+                <div id="tasks-toolbar">
+                    <button id="tasks-reload" type="button" title="Перезагрузить">↻</button>
+                    <button id="tasks-new" class="primary" type="button" title="Создать новую задачу">+ New task</button>
+                    <span id="tasks-meta"></span>
+                </div>
+                <div id="tasks-board"></div>
+                <div id="tasks-gantt" class="collapsed">
+                    <div id="gantt-toolbar">
+                        <button id="gantt-toggle" class="gantt-title" type="button" aria-expanded="false" aria-controls="gantt-canvas" title="Свернуть/развернуть Timeline">
+                            <span class="gantt-toggle-caret" aria-hidden="true">▸</span>
+                            <span>Timeline</span>
+                        </button>
+                        <div id="gantt-range" class="gantt-range">
+                            <button type="button" data-range="today">Сегодня</button>
+                            <button type="button" data-range="yesterday">Вчера</button>
+                            <button type="button" data-range="7" class="active">7д</button>
+                            <button type="button" data-range="30">30д</button>
+                            <button type="button" data-range="all">Всё</button>
+                        </div>
+                    </div>
+                    <div id="gantt-canvas"></div>
+                </div>
+            </div>
+            <div id="echo" class="tab-pane" hidden>
+                <aside id="echo-sidebar">
+                    <div id="echo-sidebar-tabs">
+                        <button id="echo-sidebar-tab-chats" class="echo-sidebar-tab active" type="button">Chats</button>
+                        <button id="echo-sidebar-tab-auto" class="echo-sidebar-tab" type="button">Auto</button>
+                        <button id="echo-sidebar-tab-memory" class="echo-sidebar-tab" type="button">Memory</button>
+                    </div>
+                    <div id="echo-conversations" class="echo-sidebar-pane">
+                        <div id="echo-conversations-head">
+                            <button id="echo-new-chat" type="button" title="Новый чат">+ New chat</button>
+                        </div>
+                        <ul id="echo-conversations-list"></ul>
+                    </div>
+                    <div id="echo-autonomous" class="echo-sidebar-pane" hidden>
+                        <div id="echo-autonomous-head">
+                            <button id="echo-new-auto" type="button" title="Новая автозадача">+ New</button>
+                        </div>
+                        <ul id="echo-autonomous-list"></ul>
+                    </div>
+                    <div id="echo-memory" class="echo-sidebar-pane" hidden>
+                        <div id="echo-memory-tabs">
+                            <button class="echo-mem-tab active" data-scope="global_day" type="button">Day</button>
+                            <button class="echo-mem-tab" data-scope="project" type="button">Project</button>
+                            <button class="echo-mem-tab" data-scope="project_day" type="button">Project/Day</button>
+                        </div>
+                        <ul id="echo-memory-list"></ul>
+                        <button id="echo-memory-regen" type="button" title="Перегенерировать">↻ Regenerate</button>
+                    </div>
+                </aside>
+                <main id="echo-main">
+                    <header id="echo-header">
+                        <select id="echo-model-picker" title="Модель Claude"></select>
+                        <span id="echo-status" class="echo-status"></span>
+                        <canvas id="echo-stats-canvas" width="160" height="36" title="tokens/min"></canvas>
+                        <span id="echo-stats-text" class="echo-stats-text"></span>
+                    </header>
+                    <div id="echo-messages" class="echo-messages" role="log" aria-live="polite"></div>
+                    <footer id="echo-input-wrap" class="echo-input-wrap">
+                        <textarea id="echo-input" rows="2" placeholder="Сообщение Э.Х.О... (Enter — отправить, Shift+Enter — перенос)"></textarea>
+                        <button id="echo-send" type="button" title="Отправить">↑</button>
+                    </footer>
+                </main>
+            </div>
+            <div id="git" hidden>
+                <!-- lazygit-tab: xterm-терминал подключён к /ws/lazygit
+                     (см. mountGitTerm/connectGitWs в app.js). Placeholder
+                     показывается до выбора проекта, error-banner — при
+                     WS-error / lazygit-not-found. -->
+                <div class="git-placeholder" id="git-placeholder">Select a session to open lazygit</div>
+                <div class="git-error" id="git-error" hidden>
+                    <span class="git-error-text" id="git-error-text"></span>
+                    <button type="button" class="git-error-retry" id="git-error-retry">Retry</button>
+                    <button type="button" class="git-error-close" id="git-error-close" title="Dismiss">×</button>
+                    <div class="git-install-help" id="git-install-help" hidden>
+                        <div class="git-install-title">Install lazygit:</div>
+                        <ul class="git-install-list" id="git-install-list"></ul>
+                        <a class="git-install-link" href="https://github.com/jesseduffield/lazygit#installation" target="_blank" rel="noopener noreferrer">Full installation guide →</a>
+                    </div>
+                </div>
+                <div id="git-term" class="git-term"></div>
+                <div id="git-quick-bar" class="tui-quick-bar" data-target="git" hidden></div>
+            </div>
+            <div id="docker" hidden>
+                <!-- lazydocker-tab: xterm-терминал подключён к /ws/lazydocker.
+                     Структура зеркальна #git (см. createTuiTab factory в app.js). -->
+                <div class="tui-placeholder" id="docker-placeholder">Select a session to open lazydocker</div>
+                <div class="tui-error" id="docker-error" hidden>
+                    <span class="tui-error-text" id="docker-error-text"></span>
+                    <button type="button" class="tui-error-retry" id="docker-error-retry">Retry</button>
+                    <button type="button" class="tui-error-close" id="docker-error-close" title="Dismiss">×</button>
+                    <div class="tui-install-help" id="docker-install-help" hidden>
+                        <div class="tui-install-title">Install lazydocker:</div>
+                        <ul class="tui-install-list" id="docker-install-list"></ul>
+                        <a class="tui-install-link" href="https://github.com/jesseduffield/lazydocker#installation" target="_blank" rel="noopener noreferrer">Full installation guide →</a>
+                    </div>
+                </div>
+                <div id="docker-term" class="tui-term"></div>
+                <div id="docker-quick-bar" class="tui-quick-bar" data-target="docker" hidden></div>
+            </div>
+            <div id="telescope" hidden>
+                <!-- telescope-tab: xterm-терминал подключён к /ws/telescope (tv).
+                     Структура зеркальна #git (см. createTuiTab factory в app.js). -->
+                <div class="tui-channel-bar" id="telescope-channel-bar">
+                    <button type="button" class="tui-channel-btn active" id="telescope-ch-files" data-channel="files" title="Поиск по именам файлов">Files</button>
+                    <button type="button" class="tui-channel-btn" id="telescope-ch-text" data-channel="text" title="Поиск по содержимому файлов (ripgrep)">Content</button>
+                    <button type="button" class="tui-channel-btn" id="telescope-ch-dirs" data-channel="dirs" title="Поиск директорий">Dirs</button>
+                    <button type="button" class="tui-channel-btn" id="telescope-ch-git" data-channel="git-log" title="Git log">Git log</button>
+                </div>
+                <div class="tui-placeholder" id="telescope-placeholder">Select a session to open telescope</div>
+                <div class="tui-error" id="telescope-error" hidden>
+                    <span class="tui-error-text" id="telescope-error-text"></span>
+                    <button type="button" class="tui-error-retry" id="telescope-error-retry">Retry</button>
+                    <button type="button" class="tui-error-close" id="telescope-error-close" title="Dismiss">×</button>
+                    <div class="tui-install-help" id="telescope-install-help" hidden>
+                        <div class="tui-install-title">Install television (tv):</div>
+                        <ul class="tui-install-list" id="telescope-install-list"></ul>
+                        <a class="tui-install-link" href="https://github.com/alexpasmantier/television" target="_blank" rel="noopener noreferrer">Full installation guide →</a>
+                    </div>
+                </div>
+                <div id="telescope-term" class="tui-term"></div>
+                <div id="telescope-quick-bar" class="tui-quick-bar" data-target="telescope" hidden></div>
+            </div>
+            <!-- Telegram-вкладка (плагин forge-telegram). Терминальная
+                 стилистика: titlebar → contacts + session → statusbar, плюс
+                 оверлеи логина, drag&drop и лайтбокса. Весь контент
+                 наполняется из js/telegram/* ЧЕРЕЗ textContent — никакого
+                 innerHTML с данными от собеседника (XSS). -->
+            <div id="telegram" class="tab-pane" hidden data-tg-theme="dark">
+                <div id="tg-titlebar">
+                    <!-- ☰ виден только на узких экранах (CSS .tg-mobile-only):
+                         там колонка контактов уезжает за левый край и
+                         открывается поверх ленты (js/telegram/mobile.js). -->
+                    <button id="tg-contacts-toggle" class="tg-icon-btn tg-mobile-only" type="button" title="Список контактов" aria-label="Список контактов" aria-expanded="false" aria-controls="tg-contacts">☰</button>
+                    <span class="tg-dots" aria-hidden="true">
+                        <span class="tg-dot tg-dot-red"></span>
+                        <span class="tg-dot tg-dot-amber"></span>
+                        <span class="tg-dot tg-dot-green"></span>
+                    </span>
+                    <span class="tg-title">FORGE://telegram</span>
+                    <span class="tg-enc">
+                        <span class="tg-pulse" aria-hidden="true"></span>
+                        <span class="tg-enc-text">CONNECTION ENCRYPTED — MTPROTO 2.0</span>
+                    </span>
+                    <span id="tg-self-user" class="tg-self-user"></span>
+                    <!-- Анализ переписки через Claude CLI. Кнопка стоит ПЕРЕД
+                         тумблером темы (как в панели VK): это действие над
+                         содержимым чата, а тема и выход — служебные. -->
+                    <button id="tg-analysis-toggle" class="tg-icon-btn" type="button" title="Анализ чата (Claude)" aria-label="Анализ чата через Claude">✦</button>
+                    <button id="tg-theme-toggle" class="tg-icon-btn" type="button" title="Тема панели: авто / тёмная / светлая" aria-label="Переключить тему панели">◐</button>
+                    <button id="tg-logout" class="tg-icon-btn" type="button" title="Выйти из аккаунта Telegram" aria-label="Выйти из аккаунта Telegram" hidden>⏻</button>
+                </div>
+                <div id="tg-body">
+                    <!-- tabindex=-1: на мобильных фокус переносится сюда при
+                         открытии панели по ☰ (js/telegram/mobile.js). -->
+                    <aside id="tg-contacts" tabindex="-1">
+                        <div class="tg-section-title">// DIRECTORIES</div>
+                        <!-- Заглушка до загрузки данных: renderDirs
+                             (js/telegram/dialogs.js) пересобирает список
+                             целиком — ~/inbox, реальные папки аккаунта
+                             (GET /api/telegram/folders), ~/archive. -->
+                        <ul id="tg-dir-list" class="tg-list">
+                            <li class="tg-dir active" data-dir="inbox"><span class="tg-dir-name">~/inbox</span><span class="tg-dir-count" id="tg-dir-inbox-count"></span></li>
+                            <li class="tg-dir" data-dir="archive"><span class="tg-dir-name">~/archive</span><span class="tg-dir-count" id="tg-dir-archive-count"></span></li>
+                        </ul>
+                        <div class="tg-section-title" id="tg-nodes-title">// ~/inbox — 0 NODES</div>
+                        <ul id="tg-dialog-list" class="tg-list"></ul>
+                        <div class="tg-section-title">// CHANNELS</div>
+                        <ul id="tg-channel-list" class="tg-list"></ul>
+                    </aside>
+                    <!-- Подложка под выехавшей колонкой контактов: существует
+                         только на мобильных, клик по ней закрывает панель. -->
+                    <div id="tg-contacts-scrim" hidden></div>
+                    <section id="tg-session">
+                        <div id="tg-session-head">SESSION ▸ —</div>
+                        <div id="tg-log">
+                            <!-- Спейсер прижимает первые строки лога к низу
+                                 (flex:1), как в терминале. -->
+                            <div class="tg-log-spacer"></div>
+                        </div>
+                        <div id="tg-typing"></div>
+                        <form id="tg-prompt" autocomplete="off">
+                            <span class="tg-prompt-sign">tg:~$</span>
+                            <span class="tg-input-wrap">
+                                <!-- placeholder=" " (пробел, не пустая строка)
+                                     нужен CSS: по `:placeholder-shown` мигающая
+                                     каретка .tg-caret гаснет, как только в поле
+                                     что-то набрали. Пустой placeholder этот
+                                     селектор в части браузеров не включает. -->
+                                <input id="tg-input" type="text" autocomplete="off" spellcheck="false" placeholder=" " aria-label="Сообщение">
+                                <span class="tg-caret" aria-hidden="true"></span>
+                            </span>
+                            <button id="tg-attach" class="tg-icon-btn" type="button" title="Прикрепить файл" aria-label="Прикрепить файл">⇪</button>
+                            <!-- Скрытый picker: кнопка ⇪ кликает по нему.
+                                 hidden (а не display:none в CSS) — поле не
+                                 участвует в layout и не ловится Tab'ом. -->
+                            <input id="tg-file-input" type="file" multiple hidden aria-hidden="true" tabindex="-1">
+                            <button id="tg-send" class="tg-send-btn" type="submit">TRANSMIT ⏎</button>
+                        </form>
+                    </section>
+                </div>
+                <div id="tg-statusbar">
+                    <span id="tg-mode" class="tg-mode tg-mode-offline">OFFLINE</span>
+                    <span class="tg-status-center">UTF-8 · MTPROTO · LAT <span id="tg-lat">—</span></span>
+                    <span class="tg-status-right" id="tg-status-right"></span>
+                </div>
+
+                <!-- Оверлей логина: 3 шага терминального wizard'а. -->
+                <div id="tg-login" hidden>
+                    <div class="tg-login-box">
+                        <div class="tg-login-title">// TELEGRAM AUTH</div>
+                        <div id="tg-login-step-creds" class="tg-login-step">
+                            <p class="tg-login-hint">Получите api_id и api_hash на <a href="https://my.telegram.org/apps" target="_blank" rel="noopener noreferrer">my.telegram.org</a> → API development tools. Это НЕ бот-токен: подключается ваш личный аккаунт. Креды хранятся локально в ~/.config/forge/telegram.toml (права 0600).</p>
+                            <label class="tg-field"><span>api_id</span><input id="tg-api-id" type="text" inputmode="numeric" autocomplete="off" spellcheck="false"></label>
+                            <label class="tg-field"><span>api_hash</span><input id="tg-api-hash" type="password" autocomplete="off" spellcheck="false"></label>
+                            <label class="tg-field"><span>phone</span><input id="tg-phone" type="tel" autocomplete="off" spellcheck="false" placeholder="+70000000000"></label>
+                            <button id="tg-login-creds-submit" class="tg-login-btn" type="button">CONNECT ⏎</button>
+                        </div>
+                        <div id="tg-login-step-code" class="tg-login-step" hidden>
+                            <p class="tg-login-hint">Код отправлен в Telegram <span id="tg-login-phone"></span>.</p>
+                            <label class="tg-field"><span>code</span><input id="tg-code" type="text" inputmode="numeric" autocomplete="one-time-code" spellcheck="false"></label>
+                            <button id="tg-login-code-submit" class="tg-login-btn" type="button">SIGN IN ⏎</button>
+                            <button id="tg-login-code-back" class="tg-login-btn tg-login-btn-ghost" type="button">BACK</button>
+                        </div>
+                        <div id="tg-login-step-password" class="tg-login-step" hidden>
+                            <p class="tg-login-hint">Включена двухфакторная защита. <span id="tg-login-hint-text"></span></p>
+                            <label class="tg-field"><span>password</span><input id="tg-password" type="password" autocomplete="current-password"></label>
+                            <button id="tg-login-password-submit" class="tg-login-btn" type="button">UNLOCK ⏎</button>
+                            <button id="tg-login-password-back" class="tg-login-btn tg-login-btn-ghost" type="button">BACK</button>
+                        </div>
+                        <div id="tg-login-status" class="tg-login-status" hidden></div>
+                        <div id="tg-login-error" class="tg-login-error" hidden></div>
+                        <div id="tg-login-countdown" class="tg-login-countdown" hidden></div>
+                    </div>
+                </div>
+
+                <!-- АНАЛИЗ ЧАТА ЧЕРЕЗ CLAUDE.
+                     Разметка СТАТИЧНА (как и остальные оверлеи панели), а не
+                     собирается в JS: core/dom.js резолвит все ref'ы ОДИН раз
+                     на верхнем уровне, и динамический попап заставил бы модуль
+                     ходить через querySelector в обход конвенции, а заодно
+                     сломал бы фейковый DOM тестов и e2e-селекторы. Динамически
+                     растут только строки вывода и тред Q&A.
+                     Слой: z-index 6 — выше #tg-login (5) и НИЖЕ dropzone и
+                     лайтбокса (7): эти два модальны и несут свои кнопки. -->
+                <div id="tg-analysis" hidden>
+                    <div class="tg-analysis-box">
+                        <div class="tg-analysis-head">
+                            <div class="tg-analysis-title">// АНАЛИЗ ЧАТА</div>
+                            <span id="tg-analysis-target" class="tg-analysis-target"></span>
+                            <button id="tg-analysis-close" class="tg-icon-btn tg-analysis-close" type="button" title="Закрыть (Esc)" aria-label="Закрыть анализ">✕</button>
+                        </div>
+                        <div class="tg-analysis-tabs" role="tablist">
+                            <button id="tg-analysis-tab-run" class="tg-analysis-tab" type="button" role="tab" aria-selected="true">АНАЛИЗ</button>
+                            <button id="tg-analysis-tab-ctx" class="tg-analysis-tab" type="button" role="tab" aria-selected="false">КОНТЕКСТ ЧАТА</button>
+                        </div>
+
+                        <div id="tg-analysis-pane-run" class="tg-analysis-pane">
+                            <div class="tg-analysis-controls">
+                                <label class="tg-field tg-analysis-depth-field"><span>глубина</span>
+                                    <select id="tg-analysis-depth">
+                                        <option value="50">50 сообщений</option>
+                                        <option value="200" selected>200 сообщений</option>
+                                        <option value="500">500 сообщений</option>
+                                    </select>
+                                </label>
+                                <button id="tg-analysis-start" class="tg-login-btn tg-analysis-btn" type="button">ANALYZE ✦</button>
+                                <button id="tg-analysis-refresh" class="tg-login-btn tg-analysis-btn" type="button" title="Дочитать новые сообщения и обновить разбор" disabled>REFRESH ↻</button>
+                                <button id="tg-analysis-cancel" class="tg-login-btn tg-login-btn-ghost tg-analysis-btn" type="button" hidden>STOP</button>
+                                <button id="tg-analysis-clear" class="tg-login-btn tg-login-btn-ghost tg-analysis-btn" type="button" title="Стереть сохранённый разбор">CLEAR ✕</button>
+                                <button id="tg-analysis-clear-thread" class="tg-login-btn tg-login-btn-ghost tg-analysis-btn" type="button" title="Очистить вопросы и ответы">CLEAR Q&amp;A</button>
+                            </div>
+                            <div id="tg-analysis-status" class="tg-analysis-status"></div>
+                            <div id="tg-analysis-updated" class="tg-analysis-updated"></div>
+                            <!-- Шапка разбора: сворачивает ТОЛЬКО #tg-analysis-out.
+                                 Статус, строка «разобрано до …» и тред стоят
+                                 СНАРУЖИ сворачиваемого узла намеренно — свёрнутый
+                                 разбор не должен уносить с экрана ни метку, ни
+                                 вопросы, ради которых его и сворачивают.
+                                 Настоящая <button>, а не div с onclick: шапка
+                                 обязана фокусироваться и срабатывать по
+                                 Enter/Space без единой строки кода. -->
+                            <button id="tg-analysis-out-toggle" class="tg-analysis-out-toggle" type="button" aria-expanded="true" aria-controls="tg-analysis-out" title="Свернуть или развернуть разбор"><span class="tg-analysis-out-caret" aria-hidden="true">▾</span><span>РАЗБОР</span></button>
+                            <div id="tg-analysis-out" class="tg-analysis-out"></div>
+                            <div id="tg-analysis-thread" class="tg-analysis-thread"></div>
+                            <form id="tg-analysis-ask" class="tg-analysis-ask">
+                                <textarea id="tg-analysis-question" class="tg-analysis-question" rows="2" spellcheck="false" placeholder="Спросить по этой переписке…"></textarea>
+                                <button id="tg-analysis-send" class="tg-login-btn tg-analysis-btn" type="submit">ASK ⏎</button>
+                            </form>
+                            <div id="tg-analysis-error" class="tg-login-error" hidden></div>
+                        </div>
+
+                        <div id="tg-analysis-pane-ctx" class="tg-analysis-pane" hidden>
+                            <p class="tg-analysis-hint">Заметка о собеседнике: кто он вам, о чём договаривались, на что смотреть. Подставляется в каждый анализ этого чата.</p>
+                            <textarea id="tg-analysis-prompt" class="tg-analysis-prompt" rows="8" spellcheck="false" placeholder="Например: подрядчик по ремонту, следи за сроками и суммами."></textarea>
+                            <div id="tg-analysis-prompt-count" class="tg-analysis-prompt-count"></div>
+                            <div class="tg-analysis-controls">
+                                <button id="tg-analysis-prompt-save" class="tg-login-btn tg-analysis-btn" type="button">SAVE ⌘⏎</button>
+                                <button id="tg-analysis-prompt-clear" class="tg-login-btn tg-login-btn-ghost tg-analysis-btn" type="button">CLEAR</button>
+                            </div>
+                            <div id="tg-analysis-prompt-status" class="tg-analysis-prompt-status"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Оверлей drag&drop файлов. -->
+                <div id="tg-dropzone" hidden>
+                    <div class="tg-dropzone-box">DROP FILE TO TRANSMIT</div>
+                </div>
+
+                <!-- Лайтбокс просмотра медиа. -->
+                <div id="tg-lightbox" hidden>
+                    <button id="tg-lightbox-close" class="tg-icon-btn" type="button" title="Закрыть" aria-label="Закрыть">×</button>
+                    <img id="tg-lightbox-img" alt="">
+                    <div id="tg-lightbox-caption" class="tg-lightbox-caption"></div>
+                </div>
+            </div>
+            <!-- VK-вкладка (плагин forge-vk). Структурный близнец панели
+                 Telegram — ради того, чтобы `diff js/telegram/chat.js
+                 js/vk/chat.js` оставался осмысленным, — но в собственной
+                 (синей) палитре: две одинаково-зелёные панели опасны
+                 функционально, пользователь отправил бы сообщение не в тот
+                 чат. Присутствует в DOM ВСЕГДА, даже при выключенном
+                 плагине. Весь контент наполняется из js/vk/* ЧЕРЕЗ
+                 textContent — никакого innerHTML с данными собеседника. -->
+            <div id="vk" class="tab-pane" hidden data-vk-theme="dark">
+                <div id="vk-titlebar">
+                    <!-- ☰ виден только на узких экранах (CSS .vk-mobile-only):
+                         там колонка бесед уезжает за левый край и открывается
+                         поверх ленты (js/vk/mobile.js). -->
+                    <button id="vk-contacts-toggle" class="vk-icon-btn vk-mobile-only" type="button" title="Список бесед" aria-label="Список бесед" aria-expanded="false" aria-controls="vk-contacts">☰</button>
+                    <span class="vk-dots" aria-hidden="true">
+                        <span class="vk-dot vk-dot-red"></span>
+                        <span class="vk-dot vk-dot-amber"></span>
+                        <span class="vk-dot vk-dot-green"></span>
+                    </span>
+                    <span class="vk-title">FORGE://vk</span>
+                    <!-- НЕ пишем «CONNECTION ENCRYPTED», как телеграмный
+                         близнец: у VK нет сквозного шифрования обычных
+                         бесед, и такая надпись была бы враньём в интерфейсе,
+                         показывающем переписку. Говорим ровно то, что есть:
+                         версия API и TLS до api.vk.com. -->
+                    <span class="vk-enc">
+                        <span class="vk-pulse" aria-hidden="true"></span>
+                        <span class="vk-enc-text">VK API 5.199 · TLS</span>
+                    </span>
+                    <span id="vk-self-user" class="vk-self-user"></span>
+                    <!-- Анализ переписки через Claude CLI. Кнопка стоит ПЕРЕД
+                         тумблером темы: это действие над содержимым беседы, а
+                         тема и отвязка токена — служебные. -->
+                    <button id="vk-analysis-toggle" class="vk-icon-btn" type="button" title="Анализ чата (Claude)" aria-label="Анализ чата через Claude">✦</button>
+                    <button id="vk-theme-toggle" class="vk-icon-btn" type="button" title="Тема панели: авто / тёмная / светлая" aria-label="Переключить тему панели">◐</button>
+                    <button id="vk-logout" class="vk-icon-btn" type="button" title="Отвязать токен VK" aria-label="Отвязать токен VK" hidden>⏻</button>
+                </div>
+                <div id="vk-body">
+                    <!-- tabindex=-1: на мобильных фокус переносится сюда при
+                         открытии панели по ☰ (js/vk/mobile.js). -->
+                    <aside id="vk-contacts" tabindex="-1">
+                        <!-- ЧЕТЫРЕ СЕРВЕРНЫХ ФИЛЬТРА вместо телеграмных папок:
+                             у VK папок нет, а all/unread/important/unanswered
+                             — это параметр `filter` метода
+                             messages.getConversations, то есть переключение
+                             пункта = СЕТЕВОЙ ЗАПРОС, а не фильтрация уже
+                             загруженного списка. Состав константен, поэтому
+                             пункты статичны в разметке. -->
+                        <div class="vk-section-title">// FILTERS</div>
+                        <ul id="vk-dir-list" class="vk-list">
+                            <li class="vk-dir active" data-dir="all"><span class="vk-dir-name">~/all</span><span class="vk-dir-count" id="vk-dir-all-count"></span></li>
+                            <li class="vk-dir" data-dir="unread"><span class="vk-dir-name">~/unread</span><span class="vk-dir-count" id="vk-dir-unread-count"></span></li>
+                            <li class="vk-dir" data-dir="important"><span class="vk-dir-name">~/important</span><span class="vk-dir-count"></span></li>
+                            <li class="vk-dir" data-dir="unanswered"><span class="vk-dir-name">~/unanswered</span><span class="vk-dir-count"></span></li>
+                        </ul>
+                        <div class="vk-section-title" id="vk-nodes-title">// ~/all — 0 NODES</div>
+                        <ul id="vk-dialog-list" class="vk-list"></ul>
+                        <!-- COMMUNITIES, а не CHANNELS: у VK сообщество это
+                             peer_id < 0, и оно же «бот» с точки зрения UI. -->
+                        <div class="vk-section-title">// COMMUNITIES</div>
+                        <ul id="vk-community-list" class="vk-list"></ul>
+                    </aside>
+                    <div id="vk-contacts-scrim" hidden></div>
+                    <section id="vk-session">
+                        <div id="vk-session-head">SESSION ▸ —</div>
+                        <div id="vk-log"><div class="vk-log-spacer"></div></div>
+                        <div id="vk-typing"></div>
+                        <form id="vk-prompt" autocomplete="off">
+                            <span class="vk-prompt-sign">vk:~$</span>
+                            <span class="vk-input-wrap">
+                                <input id="vk-input" type="text" autocomplete="off" spellcheck="false" placeholder=" " aria-label="Сообщение">
+                                <span class="vk-caret" aria-hidden="true"></span>
+                            </span>
+                            <button id="vk-attach" class="vk-icon-btn" type="button" title="Прикрепить файл" aria-label="Прикрепить файл">⇪</button>
+                            <input id="vk-file-input" type="file" multiple hidden aria-hidden="true" tabindex="-1">
+                            <button id="vk-send" class="vk-send-btn" type="submit">TRANSMIT ⏎</button>
+                        </form>
+                    </section>
+                </div>
+                <div id="vk-statusbar">
+                    <span id="vk-mode" class="vk-mode vk-mode-offline">OFFLINE</span>
+                    <span class="vk-status-center">UTF-8 · VK API · LAT <span id="vk-lat">—</span></span>
+                    <span class="vk-status-right" id="vk-status-right"></span>
+                </div>
+
+                <!-- Оверлей логина: ОДИН шаг — вставка access_token. Никакого
+                     wizard'а: VK не шлёт код и не спрашивает пароль, токен
+                     пользователь добывает сам. -->
+                <div id="vk-login" hidden>
+                    <div class="vk-login-box">
+                        <div class="vk-login-title">// VK AUTH</div>
+                        <div id="vk-login-step-token" class="vk-login-step">
+                            <!-- Текст подсказки заменяется на пришедший с
+                                 бэкенда: правила выдачи scope `messages` у VK
+                                 меняются, и хардкод в разметке устарел бы
+                                 между релизами. Здесь — безопасный дефолт. -->
+                            <p class="vk-login-hint" id="vk-login-hint">Вставьте адресную строку целиком со страницы blank.html после входа (она начинается с https://oauth.vk.ru/blank.html#access_token=…) — разбор сделает сервер. Токен хранится локально в ~/.config/forge/vk.toml с правами 0600 и уходит только на api.vk.com.</p>
+                            <label class="vk-field"><span>access_token</span><input id="vk-token" type="password" autocomplete="off" spellcheck="false"></label>
+                            <button id="vk-login-token-submit" class="vk-login-btn" type="button">CONNECT ⏎</button>
+                        </div>
+                        <div id="vk-login-status" class="vk-login-status" hidden></div>
+                        <div id="vk-login-error" class="vk-login-error" hidden></div>
+                        <div id="vk-login-countdown" class="vk-login-countdown" hidden></div>
+                    </div>
+                </div>
+
+                <!-- CAPTCHA: ОТДЕЛЬНЫЙ оверлей, НЕ внутри #vk-login. Код 14 у
+                     VK прилетает на любой метод, в том числе посреди уже
+                     идущей переписки, — внутри оверлея логина он был бы
+                     недостижим. Картинка берётся через прокси бэкенда, а не
+                     по прямому captcha_img: браузер на серверы VK не ходит. -->
+                <div id="vk-captcha" hidden>
+                    <div class="vk-captcha-box">
+                        <div class="vk-captcha-title">// CAPTCHA</div>
+                        <p class="vk-captcha-hint">ВКонтакте просит подтвердить, что вы человек.</p>
+                        <img id="vk-captcha-img" alt="Проверочное изображение">
+                        <label class="vk-field"><span>код</span><input id="vk-captcha-key" type="text" autocomplete="off" spellcheck="false" inputmode="latin"></label>
+                        <button id="vk-captcha-submit" class="vk-login-btn" type="button">SEND ⏎</button>
+                        <button id="vk-captcha-cancel" class="vk-login-btn vk-login-btn-ghost" type="button">CANCEL</button>
+                        <div id="vk-captcha-error" class="vk-login-error" hidden></div>
+                    </div>
+                </div>
+
+                <!-- АНАЛИЗ ЧАТА ЧЕРЕЗ CLAUDE.
+                     Разметка СТАТИЧНА (как у #vk-captcha), а не собирается в
+                     JS: core/dom.js резолвит все ref'ы ОДИН раз на верхнем
+                     уровне, и динамический попап заставил бы модуль ходить
+                     через querySelector в обход конвенции, а заодно сломал бы
+                     фейковый DOM тестов и e2e-селекторы. Динамически растут
+                     только строки вывода и тред Q&A.
+                     Слой: z-index 6 — выше #vk-login (5) и НИЖЕ #vk-captcha
+                     (7): код 14 может прилететь во время выгрузки истории и
+                     обязан перекрыть попап. -->
+                <div id="vk-analysis" hidden>
+                    <div class="vk-analysis-box">
+                        <div class="vk-analysis-head">
+                            <div class="vk-analysis-title">// АНАЛИЗ ЧАТА</div>
+                            <span id="vk-analysis-target" class="vk-analysis-target"></span>
+                            <button id="vk-analysis-close" class="vk-icon-btn vk-analysis-close" type="button" title="Закрыть (Esc)" aria-label="Закрыть анализ">✕</button>
+                        </div>
+                        <div class="vk-analysis-tabs" role="tablist">
+                            <button id="vk-analysis-tab-run" class="vk-analysis-tab" type="button" role="tab" aria-selected="true">АНАЛИЗ</button>
+                            <button id="vk-analysis-tab-ctx" class="vk-analysis-tab" type="button" role="tab" aria-selected="false">КОНТЕКСТ ЧАТА</button>
+                        </div>
+
+                        <div id="vk-analysis-pane-run" class="vk-analysis-pane">
+                            <div class="vk-analysis-controls">
+                                <label class="vk-field vk-analysis-depth-field"><span>глубина</span>
+                                    <select id="vk-analysis-depth">
+                                        <option value="50">50 сообщений</option>
+                                        <option value="200" selected>200 сообщений</option>
+                                        <option value="500">500 сообщений</option>
+                                    </select>
+                                </label>
+                                <button id="vk-analysis-start" class="vk-login-btn vk-analysis-btn" type="button">ANALYZE ✦</button>
+                                <button id="vk-analysis-refresh" class="vk-login-btn vk-analysis-btn" type="button" title="Дочитать новые сообщения и обновить разбор" disabled>REFRESH ↻</button>
+                                <button id="vk-analysis-cancel" class="vk-login-btn vk-login-btn-ghost vk-analysis-btn" type="button" hidden>STOP</button>
+                                <button id="vk-analysis-clear" class="vk-login-btn vk-login-btn-ghost vk-analysis-btn" type="button" title="Стереть сохранённый разбор">CLEAR ✕</button>
+                                <button id="vk-analysis-clear-thread" class="vk-login-btn vk-login-btn-ghost vk-analysis-btn" type="button" title="Очистить вопросы и ответы">CLEAR Q&amp;A</button>
+                            </div>
+                            <div id="vk-analysis-status" class="vk-analysis-status"></div>
+                            <div id="vk-analysis-updated" class="vk-analysis-updated"></div>
+                            <!-- Шапка разбора: сворачивает ТОЛЬКО #vk-analysis-out.
+                                 Статус, строка «разобрано до …» и тред стоят
+                                 СНАРУЖИ сворачиваемого узла намеренно — свёрнутый
+                                 разбор не должен уносить с экрана ни метку, ни
+                                 вопросы, ради которых его и сворачивают.
+                                 Настоящая <button>, а не div с onclick: шапка
+                                 обязана фокусироваться и срабатывать по
+                                 Enter/Space без единой строки кода. -->
+                            <button id="vk-analysis-out-toggle" class="vk-analysis-out-toggle" type="button" aria-expanded="true" aria-controls="vk-analysis-out" title="Свернуть или развернуть разбор"><span class="vk-analysis-out-caret" aria-hidden="true">▾</span><span>РАЗБОР</span></button>
+                            <div id="vk-analysis-out" class="vk-analysis-out"></div>
+                            <div id="vk-analysis-thread" class="vk-analysis-thread"></div>
+                            <form id="vk-analysis-ask" class="vk-analysis-ask">
+                                <textarea id="vk-analysis-question" class="vk-analysis-question" rows="2" spellcheck="false" placeholder="Спросить по этой переписке…"></textarea>
+                                <button id="vk-analysis-send" class="vk-login-btn vk-analysis-btn" type="submit">ASK ⏎</button>
+                            </form>
+                            <div id="vk-analysis-error" class="vk-login-error" hidden></div>
+                        </div>
+
+                        <div id="vk-analysis-pane-ctx" class="vk-analysis-pane" hidden>
+                            <p class="vk-analysis-hint">Заметка о собеседнике: кто он вам, о чём договаривались, на что смотреть. Подставляется в каждый анализ этой беседы.</p>
+                            <textarea id="vk-analysis-prompt" class="vk-analysis-prompt" rows="8" spellcheck="false" placeholder="Например: подрядчик по ремонту, следи за сроками и суммами."></textarea>
+                            <div id="vk-analysis-prompt-count" class="vk-analysis-prompt-count"></div>
+                            <div class="vk-analysis-controls">
+                                <button id="vk-analysis-prompt-save" class="vk-login-btn vk-analysis-btn" type="button">SAVE ⌘⏎</button>
+                                <button id="vk-analysis-prompt-clear" class="vk-login-btn vk-login-btn-ghost vk-analysis-btn" type="button">CLEAR</button>
+                            </div>
+                            <div id="vk-analysis-prompt-status" class="vk-analysis-prompt-status"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Оверлей drag&drop файлов. -->
+                <div id="vk-dropzone" hidden>
+                    <div class="vk-dropzone-box">DROP FILE TO TRANSMIT</div>
+                </div>
+
+                <!-- Лайтбокс просмотра медиа. Стрелки ‹ › — новые против
+                     Telegram: у сообщения VK до 10 вложений, поэтому лайтбокс
+                     листает альбом. -->
+                <div id="vk-lightbox" hidden>
+                    <button id="vk-lightbox-close" class="vk-icon-btn" type="button" title="Закрыть" aria-label="Закрыть">×</button>
+                    <button id="vk-lightbox-prev" class="vk-icon-btn" type="button" title="Предыдущее вложение" aria-label="Предыдущее вложение" hidden>‹</button>
+                    <img id="vk-lightbox-img" alt="">
+                    <button id="vk-lightbox-next" class="vk-icon-btn" type="button" title="Следующее вложение" aria-label="Следующее вложение" hidden>›</button>
+                    <div id="vk-lightbox-caption" class="vk-lightbox-caption"></div>
+                </div>
+            </div>
+
+            <!-- ========================= Bitrix24 ==========================
+                 Плагин forge-bitrix, opt-in `--bitrix`. Разметка присутствует
+                 ВСЕГДА, даже когда плагин выключен: все DOM-ref'ы панели
+                 резолвятся один раз при импорте js/core/dom.js, и отсутствие
+                 узлов обнулило бы их навсегда. Гейтится ТОЛЬКО видимость
+                 кнопки Ⓑ в #settings-bar (по 200/404 от GET
+                 /api/bitrix/status).
+
+                 DOM-префикс `b24-`, атрибут темы `data-b24-theme` — панель не
+                 наследует токены приложения, у неё своя палитра (css/bitrix.css).
+
+                 Отличие от Telegram и VK: диалог может быть ЧАТОМ ЗАДАЧИ
+                 (entity_type="TASKS_TASK"), поэтому над лентой живёт
+                 контейнер карточки задачи #b24-task-card, а директорий в
+                 колонке четыре: ~/all, ~/chats, ~/tasks, ~/unread. Второй
+                 вкладки под задачи НЕТ намеренно: комментарии задачи и
+                 сообщения её чата — один и тот же поток. -->
+            <div id="bitrix" class="tab-pane" hidden data-b24-theme="dark">
+                <div id="b24-titlebar">
+                    <!-- ☰ виден только на узких экранах (CSS .b24-mobile-only):
+                         там колонка диалогов уезжает за левый край и
+                         открывается поверх ленты. -->
+                    <button id="b24-contacts-toggle" class="b24-icon-btn b24-mobile-only" type="button" title="Список диалогов" aria-label="Список диалогов" aria-expanded="false" aria-controls="b24-contacts">☰</button>
+                    <span class="b24-dots" aria-hidden="true">
+                        <span class="b24-dot b24-dot-red"></span>
+                        <span class="b24-dot b24-dot-amber"></span>
+                        <span class="b24-dot b24-dot-green"></span>
+                    </span>
+                    <span class="b24-title">FORGE://bitrix</span>
+                    <!-- Ни слова про сквозное шифрование: у портала его нет.
+                         Говорим ровно то, что есть — REST по TLS через
+                         входящий вебхук. -->
+                    <span class="b24-enc">
+                        <span class="b24-pulse" aria-hidden="true"></span>
+                        <span class="b24-enc-text">REST WEBHOOK · TLS</span>
+                    </span>
+                    <span id="b24-self-user" class="b24-self-user"></span>
+                    <!-- ✦ — попап «Анализ чата» (js/bitrix/analysis.js). Стоит
+                         в титлбаре, а не у строки ввода, по образцу Telegram и
+                         VK: кнопка относится к ОТКРЫТОМУ диалогу целиком, а не
+                         к отправке сообщения. -->
+                    <button id="b24-analysis-toggle" class="b24-icon-btn" type="button" title="Анализ чата (Claude)" aria-label="Анализ чата через Claude">✦</button>
+                    <button id="b24-theme-toggle" class="b24-icon-btn" type="button" title="Тема панели: авто / тёмная / светлая" aria-label="Переключить тему панели">◐</button>
+                    <button id="b24-logout" class="b24-icon-btn" type="button" title="Отвязать вебхук Битрикс24" aria-label="Отвязать вебхук Битрикс24" hidden>⏻</button>
+                </div>
+                <!-- СТРОКА ВКЛАДОК ПОРТАЛОВ (мультипортальность).
+
+                     Отдельный ряд ПОД титлбаром и НАД телом панели. Видна
+                     всегда, включая мобильную раскладку, где колонка
+                     #b24-contacts уезжает под ☰: на узком экране вкладка
+                     портала — единственный способ понять, в чей чат уйдёт
+                     сообщение.
+
+                     Ряд статичен и не прячется даже пустым: кнопка `+` —
+                     единственный вход в добавление ВТОРОГО портала, а `id`
+                     резолвятся один раз при импорте js/core/dom.js. -->
+                <div id="b24-portals">
+                    <ul id="b24-portal-tabs" class="b24-portal-tabs"></ul>
+                    <button id="b24-portal-add" class="b24-icon-btn b24-portal-add" type="button" title="Подключить ещё один портал" aria-label="Подключить ещё один портал">+</button>
+                    <!-- Контекстное меню вкладки. Живёт ВНУТРИ ряда, потому что
+                         позиционируется от его угла: панель не обязана занимать
+                         весь экран (remote-режим показывает её в сетке). -->
+                    <div id="b24-portal-menu" class="b24-portal-menu" hidden>
+                        <button id="b24-portal-rename" class="b24-portal-menu-item" type="button">переименовать</button>
+                        <button id="b24-portal-remove" class="b24-portal-menu-item b24-portal-menu-danger" type="button">отвязать</button>
+                    </div>
+                </div>
+                <div id="b24-body">
+                    <!-- tabindex=-1: на мобильных фокус переносится сюда при
+                         открытии панели по ☰. -->
+                    <aside id="b24-contacts" tabindex="-1">
+                        <!-- ЧЕТЫРЕ ДИРЕКТОРИИ ОДНОГО СПИСКА. В отличие от VK
+                             это НЕ серверные фильтры: портал отдаёт один
+                             список `im.recent.get`, а разделение
+                             чаты/задачи/непрочитанные делается по полям
+                             строки (entity_type, unread_count). Поэтому
+                             переключение директории — локальная операция,
+                             сетевого запроса не требует. -->
+                        <div class="b24-section-title">// DIRS</div>
+                        <ul id="b24-dir-list" class="b24-list">
+                            <li class="b24-dir active" data-dir="all"><span class="b24-dir-name">~/all</span><span class="b24-dir-count" id="b24-dir-all-count"></span></li>
+                            <li class="b24-dir" data-dir="chats"><span class="b24-dir-name">~/chats</span><span class="b24-dir-count" id="b24-dir-chats-count"></span></li>
+                            <li class="b24-dir" data-dir="tasks"><span class="b24-dir-name">~/tasks</span><span class="b24-dir-count" id="b24-dir-tasks-count"></span></li>
+                            <li class="b24-dir" data-dir="unread"><span class="b24-dir-name">~/unread</span><span class="b24-dir-count" id="b24-dir-unread-count"></span></li>
+                        </ul>
+                        <div class="b24-section-title" id="b24-nodes-title">// ~/all — 0 NODES</div>
+                        <ul id="b24-dialog-list" class="b24-list"></ul>
+                    </aside>
+                    <!-- Подложка под off-canvas колонкой на узких экранах. -->
+                    <div id="b24-contacts-scrim" hidden></div>
+                    <div id="b24-session">
+                        <div id="b24-session-head">SESSION ▸ —</div>
+                        <!-- Шапка-карточка задачи. Показывается только когда
+                             открытый диалог — чат задачи; для обычного чата
+                             остаётся hidden. Наполняется в Ф10. -->
+                        <div id="b24-task-card" class="b24-task-card" hidden></div>
+                        <ul id="b24-log" class="b24-log">
+                            <li class="b24-log-spacer" aria-hidden="true"></li>
+                        </ul>
+                        <div id="b24-typing" class="b24-typing" hidden></div>
+                        <!-- Очередь отправляемых файлов (Ф9). Живёт НАД полем
+                             ввода, а не в ленте: `renderHistory()` пересобирает
+                             `#b24-log` целиком на каждой правке и на каждом
+                             сообщении, вставшем не в конец, — карточка отправки
+                             исчезала бы вместе с прогрессом. Да и по существу
+                             это состояние строки ввода, а не история: в
+                             переписке файл появляется только после того, как
+                             портал его принял. -->
+                        <div id="b24-uploads" class="b24-uploads" hidden></div>
+                        <!-- Строка режима ввода: цитата ответа (Р10) либо
+                             правка сообщения. Одна на оба режима — они
+                             взаимоисключающие, а два узла означали бы
+                             состояние «правлю и одновременно отвечаю»,
+                             которого не существует. -->
+                        <div id="b24-prompt-note" class="b24-prompt-note" hidden></div>
+                        <form id="b24-prompt" autocomplete="off">
+                            <span class="b24-prompt-sign">&gt;</span>
+                            <span class="b24-input-wrap">
+                                <input id="b24-input" type="text" autocomplete="off" placeholder="сообщение">
+                                <span class="b24-caret" aria-hidden="true"></span>
+                            </span>
+                            <!-- Счётчик символов (Р12). Появляется только у
+                                 длинного текста: у портала жёсткий лимит
+                                 20 000 символов, и превышение он режет МОЛЧА —
+                                 пользователь обязан узнать об этом до
+                                 отправки, а не после. -->
+                            <span id="b24-charcount" class="b24-charcount" hidden></span>
+                            <button id="b24-attach" class="b24-icon-btn" type="button" title="Прикрепить файл" aria-label="Прикрепить файл">⇪</button>
+                            <input id="b24-file-input" type="file" hidden>
+                            <button id="b24-send" class="b24-send-btn" type="submit">SEND</button>
+                        </form>
+                    </div>
+                </div>
+                <div id="b24-statusbar">
+                    <span id="b24-mode" class="b24-mode b24-mode-offline">OFFLINE</span>
+                    <span class="b24-status-center"><span id="b24-lat"></span></span>
+                    <span id="b24-status-right" class="b24-status-right"></span>
+                </div>
+
+                <!-- Оверлей подключения. Один шаг: вставка URL входящего
+                     вебхука. Разбор трёх форм ввода живёт ТОЛЬКО на бэкенде
+                     (Ф3) — секрет не должен задерживаться во фронте. -->
+                <div id="b24-login" hidden>
+                    <div class="b24-login-box">
+                        <!-- Заголовок переключается между «CONNECT» и «ADD
+                             PORTAL»: экран подключения ПЕРЕИСПОЛЬЗУЕТСЯ для
+                             добавления второго и последующих порталов (Ф8).
+                             Второго места, где через фронт проходит секрет, в
+                             проекте не заводится. -->
+                        <div id="b24-login-title" class="b24-login-title">BITRIX24 // CONNECT</div>
+                        <div id="b24-login-step-webhook">
+                            <!-- Текст подсказки приходит С БЭКЕНДА (поле
+                                 `hint` в /api/bitrix/status): интерфейс
+                                 портала меняется, а разметку браузер держит
+                                 в кэше PWA неделями. Здесь — только
+                                 безопасный дефолт. -->
+                            <div id="b24-login-hint" class="b24-login-hint">Вставьте адрес входящего вебхука Битрикс24.</div>
+                            <!-- Инструкция «как создать вебхук». Статична и
+                                 продублирована к серверной подсказке: разметка
+                                 приезжает из кэша PWA и обязана оставаться
+                                 полезной даже с пустым `hint`. Ссылка идёт с
+                                 rel="noopener noreferrer" — панель не
+                                 сообщает документации, откуда пришёл клик. -->
+                            <ol class="b24-login-steps">
+                                <li>В Битрикс24: <b>Разработчикам → Другое → Входящий вебхук</b>.</li>
+                                <li>Отметьте права <b>«Чат и уведомления» (im)</b> и <b>«Задачи» (task)</b>.</li>
+                                <li>Сохраните и вставьте сюда адрес целиком — можно вместе с именем метода и без хвостового слэша.</li>
+                            </ol>
+                            <a class="b24-login-doc" href="https://helpdesk.bitrix24.ru/open/17280012/" target="_blank" rel="noopener noreferrer">документация: входящие вебхуки ↗</a>
+                            <label class="b24-field">
+                                <span class="b24-field-label">WEBHOOK URL</span>
+                                <input id="b24-webhook" type="password" autocomplete="off" spellcheck="false" placeholder="https://портал.bitrix24.ru/rest/1/код/">
+                            </label>
+                            <button id="b24-login-webhook-submit" class="b24-login-btn" type="button">CONNECT</button>
+                            <!-- Виден только в режиме добавления портала: у
+                                 первого подключения отменять нечего — без
+                                 вебхука панель всё равно пуста. -->
+                            <button id="b24-login-cancel" class="b24-login-btn b24-login-btn-ghost" type="button" hidden>CANCEL</button>
+                            <div id="b24-login-status" class="b24-login-status"></div>
+                            <div id="b24-login-error" class="b24-login-error" hidden></div>
+                            <div id="b24-login-countdown" class="b24-login-countdown" hidden></div>
+                            <!-- Что именно делает ⏻. Текст приходит с бэкенда
+                                 (`logout_hint`), здесь безопасный дефолт. -->
+                            <div id="b24-logout-note" class="b24-logout-note">Выход удаляет вебхук только из этого devforge — на портале он продолжит действовать.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- АНАЛИЗ ЧАТА ЧЕРЕЗ CLAUDE.
+                     Разметка СТАТИЧНА (как и остальные оверлеи панели), а не
+                     собирается в JS: core/dom.js резолвит все ref'ы ОДИН раз
+                     на верхнем уровне, и динамический попап заставил бы модуль
+                     ходить через querySelector в обход конвенции, а заодно
+                     сломал бы фейковый DOM тестов и e2e-селекторы. Динамически
+                     растут только строки вывода и тред Q&A.
+                     Слой: z-index 6 — выше #b24-login (5) и НИЖЕ dropzone и
+                     лайтбокса (7): эти два модальны и несут свои кнопки. -->
+                <div id="b24-analysis" hidden>
+                    <div class="b24-analysis-box">
+                        <div class="b24-analysis-head">
+                            <div class="b24-analysis-title">// АНАЛИЗ ЧАТА</div>
+                            <span id="b24-analysis-target" class="b24-analysis-target"></span>
+                            <button id="b24-analysis-close" class="b24-icon-btn b24-analysis-close" type="button" title="Закрыть (Esc)" aria-label="Закрыть анализ">✕</button>
+                        </div>
+                        <div class="b24-analysis-tabs" role="tablist">
+                            <button id="b24-analysis-tab-run" class="b24-analysis-tab" type="button" role="tab" aria-selected="true">АНАЛИЗ</button>
+                            <button id="b24-analysis-tab-ctx" class="b24-analysis-tab" type="button" role="tab" aria-selected="false">КОНТЕКСТ ЧАТА</button>
+                        </div>
+
+                        <div id="b24-analysis-pane-run" class="b24-analysis-pane">
+                            <div class="b24-analysis-controls">
+                                <!-- ГЛУБИНА У ПОРТАЛА СВОЯ: 50 / 100 / 200, а
+                                     не 50 / 200 / 500, как у Telegram и VK.
+                                     `im.dialog.messages.get` отдаёт максимум 50
+                                     сообщений за вызов при бюджете 2 rps, то
+                                     есть 500 сообщений — это десять запросов и
+                                     пять секунд ожидания ПЕРЕД первым словом
+                                     модели. Тот же список стоит потолком на
+                                     бэкенде: селект не обещает того, чего
+                                     сервер не сделает. -->
+                                <label class="b24-field b24-analysis-depth-field"><span>глубина</span>
+                                    <select id="b24-analysis-depth">
+                                        <option value="50">50 сообщений</option>
+                                        <option value="100" selected>100 сообщений</option>
+                                        <option value="200">200 сообщений</option>
+                                    </select>
+                                </label>
+                                <button id="b24-analysis-start" class="b24-login-btn b24-analysis-btn" type="button">ANALYZE ✦</button>
+                                <button id="b24-analysis-refresh" class="b24-login-btn b24-analysis-btn" type="button" title="Дочитать новые сообщения и обновить разбор" disabled>REFRESH ↻</button>
+                                <button id="b24-analysis-cancel" class="b24-login-btn b24-login-btn-ghost b24-analysis-btn" type="button" hidden>STOP</button>
+                                <button id="b24-analysis-clear" class="b24-login-btn b24-login-btn-ghost b24-analysis-btn" type="button" title="Стереть сохранённый разбор">CLEAR ✕</button>
+                                <button id="b24-analysis-clear-thread" class="b24-login-btn b24-login-btn-ghost b24-analysis-btn" type="button" title="Очистить вопросы и ответы">CLEAR Q&amp;A</button>
+                            </div>
+                            <div id="b24-analysis-status" class="b24-analysis-status"></div>
+                            <div id="b24-analysis-updated" class="b24-analysis-updated"></div>
+                            <!-- Шапка разбора: сворачивает ТОЛЬКО #b24-analysis-out.
+                                 Статус, строка «разобрано до …» и тред стоят
+                                 СНАРУЖИ сворачиваемого узла намеренно — свёрнутый
+                                 разбор не должен уносить с экрана ни метку, ни
+                                 вопросы, ради которых его и сворачивают.
+                                 Настоящая <button>, а не div с onclick: шапка
+                                 обязана фокусироваться и срабатывать по
+                                 Enter/Space без единой строки кода. -->
+                            <button id="b24-analysis-out-toggle" class="b24-analysis-out-toggle" type="button" aria-expanded="true" aria-controls="b24-analysis-out" title="Свернуть или развернуть разбор"><span class="b24-analysis-out-caret" aria-hidden="true">▾</span><span>РАЗБОР</span></button>
+                            <div id="b24-analysis-out" class="b24-analysis-out"></div>
+                            <div id="b24-analysis-thread" class="b24-analysis-thread"></div>
+                            <form id="b24-analysis-ask" class="b24-analysis-ask">
+                                <textarea id="b24-analysis-question" class="b24-analysis-question" rows="2" spellcheck="false" placeholder="Спросить по этой переписке…"></textarea>
+                                <button id="b24-analysis-send" class="b24-login-btn b24-analysis-btn" type="submit">ASK ⏎</button>
+                            </form>
+                            <div id="b24-analysis-error" class="b24-login-error" hidden></div>
+                        </div>
+
+                        <div id="b24-analysis-pane-ctx" class="b24-analysis-pane" hidden>
+                            <p class="b24-analysis-hint">Заметка о собеседнике или задаче: кто он вам, о чём договаривались, на что смотреть. Подставляется в каждый анализ этого чата.</p>
+                            <textarea id="b24-analysis-prompt" class="b24-analysis-prompt" rows="8" spellcheck="false" placeholder="Например: подрядчик по внедрению, следи за сроками и суммами."></textarea>
+                            <div id="b24-analysis-prompt-count" class="b24-analysis-prompt-count"></div>
+                            <div class="b24-analysis-controls">
+                                <button id="b24-analysis-prompt-save" class="b24-login-btn b24-analysis-btn" type="button">SAVE ⌘⏎</button>
+                                <button id="b24-analysis-prompt-clear" class="b24-login-btn b24-login-btn-ghost b24-analysis-btn" type="button">CLEAR</button>
+                            </div>
+                            <div id="b24-analysis-prompt-status" class="b24-analysis-prompt-status"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Оверлей drag&drop файлов. -->
+                <div id="b24-dropzone" hidden>
+                    <div class="b24-dropzone-box">DROP FILE TO TRANSMIT</div>
+                </div>
+
+                <!-- Лайтбокс просмотра медиа. -->
+                <div id="b24-lightbox" hidden>
+                    <button id="b24-lightbox-close" class="b24-icon-btn" type="button" title="Закрыть" aria-label="Закрыть">×</button>
+                    <button id="b24-lightbox-prev" class="b24-icon-btn" type="button" title="Предыдущее вложение" aria-label="Предыдущее вложение" hidden>‹</button>
+                    <img id="b24-lightbox-img" alt="">
+                    <button id="b24-lightbox-next" class="b24-icon-btn" type="button" title="Следующее вложение" aria-label="Следующее вложение" hidden>›</button>
+                    <div id="b24-lightbox-caption" class="b24-lightbox-caption"></div>
+                </div>
+            </div>
+
+            <!-- ==== Вкладка «Мои задачи» (плагин forge-tracker) ============
+
+                 Личный слой задач и времени. Разметка присутствует в
+                 index.html ВСЕГДА — как у Telegram, VK и Битрикса: ref'ы
+                 резолвятся один раз при импорте js/core/dom.js, а показ
+                 вкладки решает гейт по 200/404 от GET /api/tracker/status.
+
+                 DOM-префикс `trk-`, атрибут темы `data-tracker-theme` —
+                 панель не наследует токены приложения, у неё своя палитра
+                 (css/tracker.css). Значение атрибута в разметке —
+                 стартовое: настоящее ставит js/tracker/theme.js по режиму
+                 тумблера ◐ (auto/dark/light) сразу на загрузке страницы.
+
+                 ГЛАВНОЕ ОТЛИЧИЕ ОТ TODO-КАРТОЧЕК ВКЛАДКИ TASKS: задачи
+                 трекера ГЛОБАЛЬНЫЕ для всего F.O.R.G.E. и не привязаны ни к
+                 какому корню. Стор один — ~/.config/forge/tracker.json, и
+                 надпись «GLOBAL STORE» в титлбаре про это, а не для красоты.
+
+                 Динамически растут только левая колонка (списки и теги),
+                 лента задач и блок отрезков в карточке. Всё остальное
+                 статично: обход конвенции через querySelector сломал бы и
+                 фейковый DOM тестов, и e2e-селекторы. -->
+            <section id="sites-view" class="tab-pane" aria-label="Сайты" hidden></section>
+            <div id="tracker" class="tab-pane" hidden data-tracker-theme="dark">
+                <div id="trk-titlebar">
+                    <span class="trk-dots" aria-hidden="true">
+                        <span class="trk-dot trk-dot-red"></span>
+                        <span class="trk-dot trk-dot-amber"></span>
+                        <span class="trk-dot trk-dot-green"></span>
+                    </span>
+                    <span class="trk-title">FORGE://tracker</span>
+                    <span id="trk-store" class="trk-store">● 0 TIMERS · GLOBAL STORE</span>
+                    <span id="trk-today" class="trk-today"></span>
+                    <button id="trk-theme-toggle" class="trk-icon-btn" type="button" title="Тема панели" aria-label="Тема панели">◐</button>
+                    <button id="trk-reload" class="trk-icon-btn" type="button" title="Перечитать состояние" aria-label="Перечитать состояние">⏻</button>
+                </div>
+                <div id="trk-body">
+                    <aside id="trk-sidebar">
+                        <!-- ЧЕТЫРЕ ВИРТУАЛЬНЫЕ ДИРЕКТОРИИ. Это ФИЛЬТРЫ
+                             ВЫБОРКИ, а не каталоги на диске и не серверные
+                             запросы: сервер отдаёт снимок целиком
+                             (GET /api/tracker/state), а ~/today, ~/week,
+                             ~/inbox и ~/all — четыре предиката поверх него.
+                             Поэтому переключение директории сетевой операцией
+                             не является. -->
+                        <div class="trk-section-title">// DIRS</div>
+                        <ul id="trk-dirs" class="trk-list">
+                            <li class="trk-nav active" data-dir="today"><span class="trk-nav-name">~/today</span><span class="trk-nav-count" id="trk-dir-today-count"></span></li>
+                            <li class="trk-nav" data-dir="week"><span class="trk-nav-name">~/week</span><span class="trk-nav-count" id="trk-dir-week-count"></span></li>
+                            <li class="trk-nav" data-dir="inbox"><span class="trk-nav-name">~/inbox</span><span class="trk-nav-count" id="trk-dir-inbox-count"></span></li>
+                            <li class="trk-nav" data-dir="all"><span class="trk-nav-name">~/all</span><span class="trk-nav-count" id="trk-dir-all-count"></span></li>
+                        </ul>
+                        <div class="trk-section-head">
+                            <div class="trk-section-title" id="trk-lists-title">// LISTS</div>
+                            <button id="trk-list-add" class="trk-mini-btn" type="button" title="Создать список" aria-label="Создать список">+</button>
+                        </div>
+                        <ul id="trk-lists" class="trk-list"></ul>
+                        <div class="trk-section-title">// TAGS</div>
+                        <div id="trk-tags"></div>
+                        <div id="trk-sidebar-grow"></div>
+                        <ul class="trk-list">
+                            <li class="trk-nav" data-mode="report"><span class="trk-nav-name">~/report</span><span class="trk-nav-count">▸</span></li>
+                        </ul>
+                    </aside>
+                    <div id="trk-main">
+                        <div id="trk-session-header">
+                            <span id="trk-session-line">TRACKER ▸ ~/today</span>
+                            <!-- Управление окном диаграммы Гантта. Видно
+                                 ТОЛЬКО в режиме gantt (hidden снимает
+                                 js/tracker/main.js): в ленте и на доске окна
+                                 нет, и кнопки листания периода там ничего не
+                                 значат. [◀] и [▶] двигают окно ровно на его
+                                 длину, [today] возвращает к сегодняшнему дню,
+                                 7/14/30 меняют длину окна. -->
+                            <div id="trk-gantt-nav" hidden>
+                                <button class="trk-gnav" type="button" data-gnav="prev" title="период назад">◀</button>
+                                <button class="trk-gnav" type="button" data-gnav="today" title="к сегодняшнему дню">today</button>
+                                <button class="trk-gnav" type="button" data-gnav="next" title="период вперёд">▶</button>
+                                <span class="trk-gnav-sep"></span>
+                                <button class="trk-gnav" type="button" data-gspan="7" title="окно 7 дней">7д</button>
+                                <button class="trk-gnav active" type="button" data-gspan="14" title="окно 14 дней">14д</button>
+                                <button class="trk-gnav" type="button" data-gspan="30" title="окно 30 дней">30д</button>
+                            </div>
+                            <!-- Управление периодом сводки. Видно ТОЛЬКО в
+                                 режиме report (hidden снимает
+                                 js/tracker/main.js). [◀] [today] [▶] двигают
+                                 период на его длину, day/week/month меняют
+                                 длину, [EXPORT CSV] выгружает показанное. -->
+                            <div id="trk-report-nav" hidden>
+                                <button class="trk-gnav" type="button" data-rnav="prev" title="период назад">◀</button>
+                                <button class="trk-gnav" type="button" data-rnav="today" title="к текущему периоду">today</button>
+                                <button class="trk-gnav" type="button" data-rnav="next" title="период вперёд">▶</button>
+                                <span class="trk-gnav-sep"></span>
+                                <button class="trk-gnav" type="button" data-rperiod="day" title="сводка за день">day</button>
+                                <button class="trk-gnav active" type="button" data-rperiod="week" title="сводка за неделю">week</button>
+                                <button class="trk-gnav" type="button" data-rperiod="month" title="сводка за месяц">month</button>
+                                <span class="trk-gnav-sep"></span>
+                                <button class="trk-gnav" id="trk-report-csv" type="button" data-rnav="csv" title="выгрузить показанное в CSV">EXPORT CSV</button>
+                            </div>
+                            <!-- Режимы list · kanban · gantt · report. -->
+                            <div id="trk-modes">
+                                <button class="trk-mode active" type="button" data-mode="list">list</button>
+                                <button class="trk-mode" type="button" data-mode="kanban" title="доска по колонкам статуса">kanban</button>
+                                <button class="trk-mode" type="button" data-mode="gantt" title="диаграмма Гантта и вехи">gantt</button>
+                                <button class="trk-mode" type="button" data-mode="report" title="сводка времени за период">report</button>
+                            </div>
+                        </div>
+                        <!-- Блок идущих таймеров `// RUNNING — N`. Наполняет
+                             js/tracker/timer.js; пустой блок скрыт. Таймеров
+                             может идти несколько сразу — по разным задачам. -->
+                        <div id="trk-running" hidden></div>
+                        <div id="trk-content"></div>
+                        <div id="trk-prompt-preview" hidden></div>
+                        <!-- Нижняя строка ввода. Грамматика разбирается на
+                             фронте (js/tracker/parse.js): !N приоритет,
+                             #тег, ~2ч оценка, @список, due:18:00. -->
+                        <form id="trk-prompt" autocomplete="off">
+                            <span class="trk-prompt-sign">tracker:~$</span>
+                            <input id="trk-prompt-input" type="text" spellcheck="false" placeholder="новая задача…  !1 приоритет · #тег · ~2ч оценка · @work список · due:18:00">
+                            <button id="trk-create" type="submit">CREATE ⏎</button>
+                        </form>
+                        <div id="trk-statusbar">
+                            <span id="trk-conn">OFFLINE</span>
+                            <span id="trk-status-info">UTF-8 · GLOBAL JSON</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Карточка задачи. Живёт ВНУТРИ панели, а не в общем слое
+                     модалок: панель не обязана занимать весь экран
+                     (remote-режим показывает её в сетке), и оверлей должен
+                     затемнять именно её. -->
+                <div id="trk-modal" hidden>
+                    <div id="trk-modal-card">
+                        <div class="trk-modal-bar">
+                            <span class="trk-title">FORGE://tracker</span>
+                            <span id="trk-modal-node"></span>
+                            <button id="trk-modal-close" class="trk-icon-btn" type="button" title="Закрыть (Esc)" aria-label="Закрыть карточку">[esc]</button>
+                        </div>
+                        <div id="trk-modal-body"></div>
+                        <div id="trk-modal-error" hidden></div>
+                        <div class="trk-modal-footer">
+                            <button id="trk-modal-delete" class="trk-btn trk-btn-danger" type="button">DELETE</button>
+                            <button id="trk-modal-push" class="trk-btn" type="button" title="Скопировать в колонку TODO вкладки Tasks">→ tasks/todo</button>
+                            <span class="trk-grow"></span>
+                            <button id="trk-modal-done" class="trk-btn trk-btn-ok" type="button">MARK DONE</button>
+                            <button id="trk-modal-save" class="trk-btn trk-btn-primary" type="button">SAVE ⏎</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Диалог переноса задачи в TODO вкладки Tasks («PUSH ▸
+                     tasks/todo» из макета, экран «Состояния и перенос»).
+
+                     ЗАЧЕМ ОТДЕЛЬНОЕ ОКНО, А НЕ МОЛЧАЛИВЫЙ ПЕРЕНОС. Задачи
+                     трекера ГЛОБАЛЬНЫЕ (в модели нет никакого root_path), а
+                     TODO вкладки Tasks привязан к корню проекта. Взять корень
+                     автоматически неоткуда — его выбирает человек, и ровно
+                     здесь.
+
+                     Лежит РЯДОМ с #trk-modal и перекрывает её (z-index выше):
+                     перенос вызывается и из ленты, и из карточки задачи, а
+                     карточка при этом не закрывается — вернуться к правке
+                     после отмены переноса важнее, чем сэкономить слой. -->
+                <div id="trk-push" hidden>
+                    <div id="trk-push-card">
+                        <div class="trk-modal-bar">
+                            <span class="trk-title">PUSH ▸ tasks/todo</span>
+                            <span id="trk-push-hint">подтверждение</span>
+                            <button id="trk-push-close" class="trk-icon-btn" type="button" title="Отмена (Esc)" aria-label="Отменить перенос">[esc]</button>
+                        </div>
+                        <div id="trk-push-body">
+                            <div class="trk-push-cap">// COPY NODE → вкладка Tasks, колонка TODO</div>
+                            <div id="trk-push-node"></div>
+                            <div class="trk-push-why">задачи трекера глобальные, а TODO живёт в корне проекта —
+поэтому корень выбирается здесь:</div>
+                            <ul id="trk-push-roots"></ul>
+                            <div class="trk-push-note">копия: задача остаётся в трекере, таймеры и время не трогаются</div>
+                        </div>
+                        <div id="trk-push-error" hidden></div>
+                        <div class="trk-modal-footer">
+                            <span class="trk-grow"></span>
+                            <button id="trk-push-cancel" class="trk-btn" type="button">CANCEL</button>
+                            <button id="trk-push-ok" class="trk-btn trk-btn-primary" type="button">PUSH ⏎</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Диалог вехи Гантта (js/tracker/milestone.js).
+
+                     ЗАЧЕМ ОТДЕЛЬНОЕ ОКНО. До этого веха заводилась двумя
+                     window.prompt подряд, и дату приходилось НАБИРАТЬ руками —
+                     единственное место панели без пикера. Браузерная модалка
+                     вдобавок невидима для автоматизации.
+
+                     Форма повторяет #trk-push намеренно: это один язык
+                     диалогов панели. Отличие — DELETE в подвале, он виден
+                     только при правке существующей вехи. -->
+                <div id="trk-ms" hidden>
+                    <div id="trk-ms-card">
+                        <div class="trk-modal-bar">
+                            <span class="trk-title">MILESTONE ▸ gantt</span>
+                            <span id="trk-ms-hint">новая веха</span>
+                            <button id="trk-ms-close" class="trk-icon-btn" type="button" title="Отмена (Esc)" aria-label="Закрыть диалог вехи">[esc]</button>
+                        </div>
+                        <div id="trk-ms-body">
+                            <div class="trk-ms-cap">// ВЕХА — отметка ◆ на дорожке диаграммы</div>
+                            <label class="trk-ms-field">
+                                <span class="trk-ms-key">подпись</span>
+                                <input id="trk-ms-title" type="text" spellcheck="false" placeholder="например: релиз 0.9">
+                            </label>
+                            <label class="trk-ms-field">
+                                <span class="trk-ms-key">дата</span>
+                                <input id="trk-ms-date" type="date">
+                            </label>
+                        </div>
+                        <div id="trk-ms-error" hidden></div>
+                        <div class="trk-modal-footer">
+                            <button id="trk-ms-delete" class="trk-btn trk-btn-danger" type="button" hidden>DELETE</button>
+                            <span class="trk-grow"></span>
+                            <button id="trk-ms-cancel" class="trk-btn" type="button">CANCEL</button>
+                            <button id="trk-ms-ok" class="trk-btn trk-btn-primary" type="button">ADD ⏎</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Phase 5: Echo toast уведомления (общий компонент, доступен из любой вкладки) -->
+    <div id="echo-toasts" class="echo-toasts" role="status" aria-live="polite"></div>
+
+    <dialog id="terminal-report-demo">
+        <form method="dialog">
+            <h2>Демонстрационная ссылка</h2>
+            <p><code>build/verification/isometric-comparison/comparison.html</code></p>
+            <button type="submit">Закрыть</button>
+        </form>
+    </dialog>
+
+    <script defer src="preview.js"></script>
+    <script defer src="secondary-preview.js"></script>
+    <script defer src="overlay-preview.js"></script>
+</body>
+</html>

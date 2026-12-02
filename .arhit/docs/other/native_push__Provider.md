@@ -1,0 +1,3 @@
+# native_push::Provider
+
+Loads private shared configuration and distinct optional environment SigningScopes. Validates owner-only config/P8 files, Apple team/key/topic identifiers and each local key; malformed/missing environment remains unconfigured. Detects duplicate same key IDs across new environment slots unless explicit legacy compatibility is enabled. Each scope constructs an independent HTTP2 pool; reload always creates new pools for key/topic/team configuration revision and only reuses same-identity JWT cache. Safe environments status exposes configured/p8Present/sanitized lastError, no secrets/paths. Source tmux-web/src/native_push/transport.rs.

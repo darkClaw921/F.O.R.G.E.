@@ -32,3 +32,6 @@ Feature `testing` (по умолчанию выключена) открывае�
 ## Список методов CDP, который придётся поддержать при подмене реализации
 
 Target: createTarget, attachToTarget, setAutoAttach, closeTarget, событие attachedToTarget. Page: enable, navigate, setBypassCSP, addScriptToEvaluateOnNewDocument, captureScreenshot, события loadEventFired/frameNavigated. Runtime: enable, evaluate, addBinding, runIfWaitingForDebugger, событие bindingCalled. Input: dispatchMouseEvent, insertText. Browser: grantPermissions, getWindowForTarget, setWindowBounds, getWindowBounds. Log: enable, событие entryAdded.
+
+## Sites consumer
+forge-sites now also consumes this leaf CDP transport independently from forge-meet. Sites owns its own lazy browser/profile and permissions; it does not use Meet fake-media defaults or depend on forge-meet. The shared generic call/subscribe transport supports native browser preview streaming and typed editing actions.

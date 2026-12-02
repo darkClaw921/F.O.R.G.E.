@@ -1,0 +1,79 @@
+{
+  "timestamp": "2026-10-29T15:38:38.332047+00:00",
+  "url": "http://127.0.0.1:58905/",
+  "browser": "Chrome extension through mcp__cua_repl",
+  "html_sha256": "ec0e7f6ca6b5279ff801c3e7ecca28ad325a39543b8f691baf285dd73f8a1f57",
+  "production_changed": false,
+  "choice": null,
+  "server_left_running": true,
+  "screenshots": [
+    "comparison.jpg",
+    "desktop-1100.jpg"
+  ],
+  "checks": [
+    {
+      "name": "ten_variants",
+      "status": "pass",
+      "evidence": "Native AX listed A–J; full-page screenshot visually reviewed, ten distinct effects visible."
+    },
+    {
+      "name": "replay",
+      "status": "pass",
+      "evidence": "Play immediately changed stage to Элемент отправлен and clock to 0.2 / 6.3 s."
+    },
+    {
+      "name": "pause",
+      "status": "pass",
+      "evidence": "Pause showed 4.4 / 6.3 s; time and effect positions stayed unchanged through subsequent screenshot and focus interaction."
+    },
+    {
+      "name": "resume",
+      "status": "pass",
+      "evidence": "Second run resumed from paused4.6 to4.7/4.8, then finished6.3. Paused and running states were observed natively."
+    },
+    {
+      "name": "speed",
+      "status": "pass",
+      "evidence": "Native speed control applied2×,0.5× and1×; normal cycle replayed at0.5× and1×."
+    },
+    {
+      "name": "focus",
+      "status": "pass",
+      "evidence": "C and J displayed individually at large size; returned to all variants. Choice remained unselected."
+    },
+    {
+      "name": "waiting",
+      "status": "pass",
+      "evidence": "Waiting control showed Ожидает вашего ответа and stopped at3.5 /6.3s."
+    },
+    {
+      "name": "error",
+      "status": "pass",
+      "evidence": "Error control showed Изменение не применено, stopped at3.5, with inactive effects and red outline."
+    },
+    {
+      "name": "completed",
+      "status": "pass",
+      "evidence": "Normal replay ended with Готово and changed example content from Build your next workspace to Create a calmer workspace."
+    },
+    {
+      "name": "desktop_layout",
+      "status": "pass",
+      "evidence": "Actual Chrome rendering visually checked at default1577px width and1100×850 override. Three and two columns respectively, no clipping of controls. Override reset."
+    },
+    {
+      "name": "selection",
+      "status": "pass",
+      "evidence": "All ten labeled radio controls available; none chosen during QA. Фокус did not select."
+    }
+  ],
+  "static_checks": {
+    "html": "passed by implementation agent",
+    "inline_javascript": "node --check passed",
+    "css": "parse passed",
+    "reduced_motion": "supported in source; OS preference was not changed or live-tested"
+  },
+  "limits": [
+    "Screenshots prove visible states, not exact frame timing. No production agent, remote site or live update was invoked; all effects here are explicitly simulated."
+  ]
+}

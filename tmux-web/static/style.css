@@ -5,7 +5,8 @@
  *
  * Порядок @import соответствует исходному порядку секций в монолитном
  * style.css (до Phase 2 рефакторинга) — критично для каскада. Базовые
- * стили (variables + reset) идут первыми, mobile @media — последним.
+ * стили (variables + reset) идут первыми, mobile @media — после общих
+ * компонентов. Оформление отдельных тем применяется в конце.
  *
  * index.html по-прежнему ссылается на /style.css; браузер сам подтянет
  * остальные файлы через @import.
@@ -136,4 +137,8 @@
 
 /* === 17. Mobile layout: @media (max-width: 768px / 480px) (2914-3197)
  *        ВАЖНО: должен быть последним, чтобы перекрывать desktop-правила. === */
+@import url('./css/sites.css');
 @import url('./css/mobile.css');
+
+/* === 18. Optional Smoky Glass theme === */
+@import url('./css/smoky-glass.css');

@@ -1,0 +1,3 @@
+# plugins/sites/src/browser.rs
+
+Owned headless Chromium manager using forge-cdp transport/browser sessions. Launch lazily resolves Chrome or configured executable, creates dedicated 0700 browser profile, exposes CDP only on loopback and passes no fake-media or automatic permission flags. Startup is bounded and child is kill-on-drop; close attempts Browser.close then kills/waits owned process. evaluate creates an isolated world in the main frame and calls bundled editor with JSON-serialized arguments. screenshot hides sensitive fields and iframes through editor mask, captures PNG and restores visibility even after capture failure. Input coordinates must be finite and bounded.

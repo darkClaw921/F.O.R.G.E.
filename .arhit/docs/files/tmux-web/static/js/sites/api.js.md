@@ -1,0 +1,3 @@
+# tmux-web/static/js/sites/api.js
+
+Origin-aware thin REST client for /api/sites. Uses the existing auth-aware fetch path; explicitly adds server query even if remote mode is not initialized, preventing accidental fallback to local. openPreview removes server from JSON before the upstream host sees it. ID helpers strip server-qualified UI identity before route encoding. APIs cover status, live previews, close, typed actions, batch send with optional original batch_id, and persisted-history reads. Errors carry HTTP status and ambiguous-origin panes; 204 is null. No direct arbitrary external URL fetch or website proxying occurs in this module.

@@ -51,6 +51,7 @@
 
                      Кнопка стоит ПОСЛЕ плагинов соцсетей — трекер к ним не
                      относится и замыкает ряд плагинов. -->
+                <button id="sites-toggle" type="button" title="Сайты" aria-label="Сайты" hidden>◈</button>
                 <button id="tracker-toggle" type="button" title="Мои задачи" aria-label="Мои задачи" hidden>✇<span id="trk-running-badge" hidden></span></button>
             </div>
             <header class="sidebar-header">
@@ -1034,6 +1035,7 @@
                  лента задач и блок отрезков в карточке. Всё остальное
                  статично: обход конвенции через querySelector сломал бы и
                  фейковый DOM тестов, и e2e-селекторы. -->
+            <section id="sites-view" class="tab-pane" aria-label="Сайты" hidden></section>
             <div id="tracker" class="tab-pane" hidden data-tracker-theme="dark">
                 <div id="trk-titlebar">
                     <span class="trk-dots" aria-hidden="true">

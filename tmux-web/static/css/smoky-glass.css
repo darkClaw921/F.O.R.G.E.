@@ -1,0 +1,193 @@
+/* Optional glass surfaces for the built-in Smoky Glass palette. */
+html[data-forge-theme="smoky-glass"] {
+    --fg-on-accent: #1d1730;
+    --smoky-glass-surface: #221c32;
+    --smoky-glass-dialog: #242840;
+    --smoky-glass-filter: none;
+    --smoky-glass-rim: #e3d1ff57;
+    --smoky-glass-shine: linear-gradient(145deg, #dea9ff12, transparent 42%, #eec3ff0c);
+    --smoky-glass-edge: inset 0 1px #f0dbff38, inset 0 -1px #c995ff26, 0 5px 15px #140d2859;
+}
+
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+    html[data-forge-theme="smoky-glass"] {
+        --smoky-glass-surface: #161527b8;
+        --smoky-glass-dialog: #252840e8;
+        --smoky-glass-filter: blur(17px) saturate(118%);
+    }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+    html[data-forge-theme="smoky-glass"] {
+        --smoky-glass-surface: #221c32;
+        --smoky-glass-dialog: #242840;
+        --smoky-glass-filter: none;
+    }
+}
+
+html[data-forge-theme="smoky-glass"] #layout {
+    background:
+        repeating-radial-gradient(ellipse at 9% 113%, transparent 0 38px, #b3cbff24 41px, transparent 43px 55px),
+        radial-gradient(ellipse at 97% 18%, #9483d9 1%, transparent 49%),
+        radial-gradient(ellipse at 10% 86%, #58b2a6 2%, transparent 53%),
+        conic-gradient(from 242deg at 73% 52%, #2b467c 4%, #78a1e1 15%, #373860 29%, #758dc3 38%, #445c93 57%, #596eb2 75%, #203a58);
+}
+
+html[data-forge-theme="smoky-glass"] #main {
+    min-width: 0;
+    background: transparent;
+}
+
+html[data-forge-theme="smoky-glass"] :is(
+    #sidebar, #tab-bar, #window-bar, #terminal, #cmd-dock, #home, #daily-summary, #analytics,
+    #screensaver, #tasks, #echo, #git, #docker, #telescope, #telegram, #vk, #bitrix, #tracker, #sites-view
+) {
+    border: 1px solid var(--smoky-glass-rim);
+    border-radius: 12px;
+    background-color: var(--smoky-glass-surface);
+    background-image: var(--smoky-glass-shine);
+    box-shadow: var(--smoky-glass-edge);
+    -webkit-backdrop-filter: var(--smoky-glass-filter);
+    backdrop-filter: var(--smoky-glass-filter);
+}
+
+@media (min-width: 769px) {
+    html[data-forge-theme="smoky-glass"] #layout { gap: 9px; padding: 10px; }
+    html[data-forge-theme="smoky-glass"] #layout.sidebar-collapsed { gap: 0; }
+    html[data-forge-theme="smoky-glass"] #main { gap: 8px; }
+    html[data-forge-theme="smoky-glass"] #tab-bar { flex-basis: 40px; }
+}
+
+html[data-forge-theme="smoky-glass"] #sidebar {
+    background-image: linear-gradient(160deg, #bfa5ff25, transparent 42%, #8bd8e313);
+}
+
+/* One pane under the toolbar, heading and filters, including the collapsed sections. */
+html[data-forge-theme="smoky-glass"] #sidebar :is(#settings-bar, .sidebar-header, #origin-tabs, #project-bar, .sidebar-footer) {
+    background: transparent;
+    border-color: #e3d1ff26;
+}
+
+html[data-forge-theme="smoky-glass"] #terminal {
+    background-image: linear-gradient(140deg, #210e4430, transparent 54%, #e3a9ff0b);
+}
+
+/* xterm paints its logical theme background inline on the viewport. */
+html[data-forge-theme="smoky-glass"] :is(#terminal, .git-term, .tui-term) .xterm-viewport {
+    background-color: transparent !important;
+}
+
+html[data-forge-theme="smoky-glass"] :is(.tab-btn.active, .window-tab.active, .session-item.active:not(.needs-attention), .origin-tab.active) {
+    border-color: #d7baff5c;
+    background-color: #d7baff27;
+    color: var(--fg);
+}
+
+html[data-forge-theme="smoky-glass"] :is(.tab-btn.active, .window-tab.active) {
+    border-radius: 7px;
+    box-shadow: inset 0 1px #ffffff3b, 0 2px 6px #1713235c;
+}
+
+html[data-forge-theme="smoky-glass"] #project-settings {
+    appearance: none;
+    border: 1px solid var(--smoky-glass-rim);
+    border-radius: 5px;
+    background-color: var(--bg-input);
+    color: var(--fg);
+    cursor: pointer;
+}
+
+html[data-forge-theme="smoky-glass"] #project-settings:hover {
+    background-color: var(--bg-input-hover);
+}
+
+html[data-forge-theme="smoky-glass"] #settings-bar button.active {
+    border-color: var(--smoky-glass-rim);
+    background-color: #d7baff27;
+    color: var(--fg);
+}
+
+html[data-forge-theme="smoky-glass"] #sites-toggle {
+    color: var(--fg);
+    background-color: transparent;
+    border: 1px solid transparent;
+    border-radius: 6px;
+}
+
+html[data-forge-theme="smoky-glass"] :is(
+    #tasks-toolbar, .git-channel-bar, .tui-channel-bar, #echo-header, #echo-sidebar,
+    #tg-titlebar, #vk-titlebar, #b24-titlebar, #trk-titlebar, #trk-sidebar
+) {
+    border-color: var(--smoky-glass-rim);
+    background-color: transparent;
+    background-image: linear-gradient(145deg, #1e172d30, #1b162627);
+    box-shadow: inset 0 1px #f0dbff24;
+}
+
+/* Let the messenger shell show through the session, including behind the input. */
+html[data-forge-theme="smoky-glass"] :is(.git-term, .tui-term, #echo-main, #tg-session, #vk-session, .sites-workbench) {
+    background-color: transparent;
+}
+
+html[data-forge-theme="smoky-glass"] #telegram:not([data-tg-theme="light"]) {
+    --t-panel: #1d162766;
+    --t-bar: #21192f70;
+    --t-active: #53657d59;
+    --t-grn-dim: #8bd7ab;
+    --t-faint-text: #b0c0b8;
+    --t-faint-text-hi: #becfc5;
+}
+
+html[data-forge-theme="smoky-glass"] #vk:not([data-vk-theme="light"]) {
+    --v-panel: #1d162766;
+    --v-bar: #21192f70;
+    --v-active: #53657d59;
+    --v-acc-dim: #91bee9;
+    --v-faint-text: #acc0d5;
+}
+
+html[data-forge-theme="smoky-glass"] #bitrix:not([data-b24-theme="light"]) {
+    --b-panel: #1d162766;
+    --b-bar: #21192f70;
+    --b-active: #70625859;
+    --b-acc-dim: #e9ba86;
+    --b-faint-text: #cabaaa;
+}
+
+html[data-forge-theme="smoky-glass"] #tracker:not([data-tracker-theme="light"]) {
+    --t-panel: #1d162766;
+    --t-bar: #21192f70;
+    --t-active: #53657d59;
+    --t-acc-dim: #8bd7ab;
+    --t-muted: #b0c0b8;
+}
+
+/* The light palettes selected in plugin settings still need a light base. */
+html[data-forge-theme="smoky-glass"] #telegram[data-tg-theme="light"] { --smoky-glass-surface: var(--t-bg); }
+html[data-forge-theme="smoky-glass"] #vk[data-vk-theme="light"] { --smoky-glass-surface: var(--v-bg); }
+html[data-forge-theme="smoky-glass"] #bitrix[data-b24-theme="light"] { --smoky-glass-surface: var(--b-bg); }
+html[data-forge-theme="smoky-glass"] #tracker[data-tracker-theme="light"] { --smoky-glass-surface: var(--t-bg); }
+
+html[data-forge-theme="smoky-glass"] :is(.kanban-col, .analytics-card, .analytics-tile, .home-card, .sites-inspector) {
+    border-color: #d2b4fb2e;
+    background-color: #211a3066;
+    box-shadow: inset 0 1px #e8ccff18;
+}
+
+html[data-forge-theme="smoky-glass"] :is(
+    .quick-cmd-bar, .tui-quick-bar, .quick-cmd-editor-card, .modal-card, .echo-modal, .next-step-popup, .gantt-commit-popover
+) {
+    border-color: var(--smoky-glass-rim);
+    background-color: var(--smoky-glass-dialog);
+    -webkit-backdrop-filter: var(--smoky-glass-filter);
+    backdrop-filter: var(--smoky-glass-filter);
+}
+
+html[data-forge-theme="smoky-glass"] .meet-card {
+    background-color: var(--m-surface);
+    background-color: color-mix(in srgb, var(--m-surface) 95%, transparent);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+    html[data-forge-theme="smoky-glass"] .meet-card { background-color: var(--m-surface); }
+}

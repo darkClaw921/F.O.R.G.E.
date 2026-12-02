@@ -1,0 +1,3 @@
+# sites_host::proxy
+
+Axum route-layer middleware attached only to registered Sites plugin routes, underneath ordinary global bearer/CSRF protection. With ?server=<id>, rejects legacy mode and unknown remotes; resolves the remote under a short store lock, then forwards HTTP bodies (max2MiB) or upgrades WebSocket and delegates the existing bidirectional proxy. Strips server and downstream token query fields, uses the upstream stored bearer credential, preserves other query fields and never falls through to local browser/agent on failure. HTTP and actual WebSocket fixture tests verify selection, auth, echo and routing-secret removal.
